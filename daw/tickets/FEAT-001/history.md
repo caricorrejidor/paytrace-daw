@@ -1,0 +1,6 @@
+# History of FEAT-001
+
+Written by DAW from `journal.jsonl` at every transition; never edit it. Any difference from the journal is refused.
+
+- 2026-12-28T02:49:53Z · IDLE → CLASSIFY · Carina Correjidor <carinacorrejidor@outlook.com> · attended
+- 2026-12-28T02:54:37Z · CLASSIFY → DEFINE · Carina Correjidor <carinacorrejidor@outlook.com> · attended

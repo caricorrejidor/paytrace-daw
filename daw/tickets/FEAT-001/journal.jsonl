@@ -1,0 +1,5 @@
+{"at": "2026-12-28T02:54:37Z", "digest": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738", "file": "config-FEAT-001.json", "name": "config-FEAT-001.json", "record": "receipt", "ticket": "FEAT-001"}
+{"action": "clasificar: diagnosticar rechazo AM04 con evidencia del trace", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "IDLE", "ticket": "FEAT-001", "timestamp": "2026-12-28T02:49:53Z", "to": "CLASSIFY"}
+{"action": "FEATURE: agrega el diagn\u00f3stico AM04 con evidencia del trace", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "CLASSIFY", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T02:54:37Z", "to": "DEFINE", "what": "openspec"}
+{"at": "2026-12-28T02:54:38Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-001"}
+{"at": "2026-12-28T02:54:38Z", "digest": "dab2d6bbce01", "name": "context-check-FEAT-001.md", "record": "evidence", "ticket": "FEAT-001"}
