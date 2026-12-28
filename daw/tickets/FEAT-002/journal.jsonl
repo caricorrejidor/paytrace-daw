@@ -18,3 +18,7 @@
 {"at": "2026-12-28T04:28:52Z", "digest": "3f99533c7946", "name": "review-block-1.md", "record": "evidence", "ticket": "FEAT-002"}
 {"at": "2026-12-28T04:44:43Z", "block": "2/3", "phase": "CODE", "record": "block", "ticket": "FEAT-002"}
 {"at": "2026-12-28T04:44:43Z", "digest": "0c210b85ebf0", "name": "review-block-2.md", "record": "evidence", "ticket": "FEAT-002"}
+{"action": "correcci\u00f3n: el Block 3 de la spec contradice el dise\u00f1o final aprobado por la usuaria", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "CODE", "ticket": "FEAT-002", "tier": "FEATURE", "timestamp": "2026-12-28T14:21:24Z", "to": "PLAN", "what": "openspec"}
+{"at": "2026-12-28T14:21:24Z", "block": null, "phase": "PLAN", "record": "block", "ticket": "FEAT-002"}
+{"at": "2026-12-28T14:21:24Z", "gates": ["spec", "threat"], "phase": "PLAN", "record": "spent", "ticket": "FEAT-002"}
+{"at": "2026-12-28T14:21:24Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-002"}

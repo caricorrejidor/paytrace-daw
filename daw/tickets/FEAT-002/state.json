@@ -1,11 +1,9 @@
 {
   "tier": "FEATURE",
-  "phase": "CODE",
+  "phase": "PLAN",
   "autonomy": "assisted",
   "gates": {
-    "define": true,
-    "spec": true,
-    "threat": true
+    "define": true
   },
   "history": [
     {
@@ -45,6 +43,16 @@
       "tier": "FEATURE",
       "ticket": "FEAT-002",
       "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-28T14:21:24Z",
+      "from": "CODE",
+      "to": "PLAN",
+      "action": "corrección: el Block 3 de la spec contradice el diseño final aprobado por la usuaria",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-002",
+      "what": "openspec"
     }
   ],
   "config": {
@@ -54,5 +62,5 @@
   "what": "openspec",
   "ticket": "FEAT-002",
   "title": "Consultar y diagnosticar transferencias simuladas desde la web",
-  "block": "2/3"
+  "block": null
 }
