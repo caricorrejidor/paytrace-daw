@@ -3,3 +3,7 @@
 {"action": "FEATURE: agrega una API y una pantalla web para consultar y diagnosticar", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "CLASSIFY", "ticket": "FEAT-002", "tier": "FEATURE", "timestamp": "2026-12-28T03:59:46Z", "to": "DEFINE", "what": "openspec"}
 {"at": "2026-12-28T03:59:48Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-002"}
 {"at": "2026-12-28T03:59:48Z", "digest": "dab2d6bbce01", "name": "context-check-FEAT-002.md", "record": "evidence", "ticket": "FEAT-002"}
+{"at": "2026-12-28T04:00:59Z", "detail": "", "key": "openspec/changes/feat-002-consulta-web", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-002"}
+{"at": "2026-12-28T04:00:59Z", "file": "proposal.md", "name": "prd-validated-23047e238763", "openspec": "openspec/changes/feat-002-consulta-web", "record": "receipt", "ticket": "FEAT-002", "tier": "FEATURE"}
+{"action": "requisitos aprobados: 6 FR, 3 NFR, 12 AC en un solo ticket", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "DEFINE", "ticket": "FEAT-002", "tier": "FEATURE", "timestamp": "2026-12-28T04:09:23Z", "to": "PLAN", "what": "openspec"}
+{"at": "2026-12-28T04:09:23Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-002"}
