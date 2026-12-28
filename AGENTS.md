@@ -27,6 +27,10 @@ Todos los datos son simulados.
 | Test runner | Pytest + HTTPX |
 | Linter / formatter | Ruff (por incorporar) |
 | Package manager | uv |
+| Frontend | React + TypeScript + Vite, compilado y servido por FastAPI |
+| Frontend runtime | Node 22 (desde 22.22.2), 24 (desde 24.15) o 26 en adelante, solo para compilar y probar |
+| Frontend test runner | Vitest + Testing Library |
+| Frontend package manager | npm |
 | Deployment | Docker Compose (por implementar) |
 
 ## Testing
@@ -37,6 +41,7 @@ Todos los datos son simulados.
 | Coverage floor — branch | 80% |
 | Coverage floor — function | 80% |
 | How the suite is run | `uv run pytest` |
+| How the frontend suite is run | `npm --prefix frontend test` |
 | What a skipped test owes | Motivo documentado |
 
 Configurar y verificar la medición de cobertura antes
@@ -44,7 +49,7 @@ de evaluar el cumplimiento de los umbrales.
 
 ## Architecture conventions
 
-- **Folder structure:** `app/` y `tests/`.
+- **Folder structure:** `app/`, `tests/` y `frontend/`.
 - **Layer separation:** API, diagnóstico, simulación,
   almacenamiento y dominio.
 - **Error handling:** errores explícitos, sin ocultar fallos.
