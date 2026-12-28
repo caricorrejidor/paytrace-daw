@@ -1,0 +1,5 @@
+{"at": "2026-12-28T03:59:46Z", "digest": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738", "file": "config-FEAT-002.json", "name": "config-FEAT-002.json", "record": "receipt", "ticket": "FEAT-002"}
+{"action": "clasificar: primera versi\u00f3n visual de PayTrace con API, operaciones simuladas y web", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "IDLE", "ticket": "FEAT-002", "timestamp": "2026-12-28T03:56:18Z", "to": "CLASSIFY"}
+{"action": "FEATURE: agrega una API y una pantalla web para consultar y diagnosticar", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "CLASSIFY", "ticket": "FEAT-002", "tier": "FEATURE", "timestamp": "2026-12-28T03:59:46Z", "to": "DEFINE", "what": "openspec"}
+{"at": "2026-12-28T03:59:48Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-002"}
+{"at": "2026-12-28T03:59:48Z", "digest": "dab2d6bbce01", "name": "context-check-FEAT-002.md", "record": "evidence", "ticket": "FEAT-002"}
