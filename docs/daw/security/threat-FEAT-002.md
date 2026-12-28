@@ -50,9 +50,9 @@
 
 ### `frontend/src/App.tsx`
 - **Spoofing:** `frame-ancestors 'none'` impide mostrar la pantalla dentro de otro sitio.
-- **Tampering:** React escapa los textos y no se usa `dangerouslySetInnerHTML`; la CSP bloquea scripts de otro origen o escritos en la página (R-04).
+- **Tampering:** React escapa los textos y no se usa `dangerouslySetInnerHTML`; los enlaces a la evidencia son siempre `#` más el ID del evento, así que no pueden abrir otra dirección ni ejecutar código; la CSP bloquea scripts de otro origen o escritos en la página (R-04).
 - **Repudiation:** la pantalla no modifica datos.
-- **Information Disclosure:** no guarda nada en el navegador, y la CSP limita las conexiones y los formularios al propio origen.
+- **Information Disclosure:** no guarda nada en el navegador, y la CSP limita las conexiones, los formularios y las fuentes al propio origen: abrir la pantalla no contacta a terceros.
 - **Denial of Service:** una consulta nueva descarta la respuesta de la anterior; no hay reintentos automáticos.
 - **Elevation of Privilege:** no hay roles; la pantalla solo llama a tres rutas de lectura.
 
@@ -76,6 +76,9 @@ Dependencias nuevas de uso: FastAPI, Uvicorn, react y react-dom. De desarrollo: 
 frontend que enumera Block 3. Quedan fijas con sus hashes en `uv.lock` y `package-lock.json`. Los
 scripts de instalación de npm no se ejecutan. La compilación sí ejecuta Vite y sus plugins: ese
 riesgo queda cubierto por las versiones fijas y la auditoría (R-05).
+
+Las tipografías IBM Plex se copian al repositorio, sin sumar paquetes: son seis archivos `.woff2`
+idénticos a los de `@fontsource/ibm-plex-sans` y `@fontsource/ibm-plex-mono` 6.0.1, con su licencia.
 
 ## Availability
 Uso local de una persona. Los datos son cinco operaciones en memoria y no hay servicios externos en

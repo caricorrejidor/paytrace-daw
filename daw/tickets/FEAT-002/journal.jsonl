@@ -22,3 +22,12 @@
 {"at": "2026-12-28T14:21:24Z", "block": null, "phase": "PLAN", "record": "block", "ticket": "FEAT-002"}
 {"at": "2026-12-28T14:21:24Z", "gates": ["spec", "threat"], "phase": "PLAN", "record": "spent", "ticket": "FEAT-002"}
 {"at": "2026-12-28T14:21:24Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-002"}
+{"at": "2026-12-28T14:22:46Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-002.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-002"}
+{"at": "2026-12-28T14:22:46Z", "file": "spec-FEAT-002.md", "name": "spec-validated-4893f3286256", "openspec": "openspec/changes/feat-002-consulta-web", "record": "receipt", "ticket": "FEAT-002", "tier": "FEATURE"}
+{"at": "2026-12-28T14:22:47Z", "file": "threat-FEAT-002.md", "name": "threat-validated-72ad129bfc36", "record": "receipt", "ticket": "FEAT-002", "tier": "FEATURE"}
+{"at": "2026-12-28T14:23:53Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-002.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-002"}
+{"at": "2026-12-28T14:23:53Z", "file": "spec-FEAT-002.md", "name": "spec-validated-4893f3286256", "openspec": "openspec/changes/feat-002-consulta-web", "record": "receipt", "ticket": "FEAT-002", "tier": "FEATURE"}
+{"at": "2026-12-28T14:23:53Z", "file": "threat-FEAT-002.md", "name": "threat-validated-72ad129bfc36", "record": "receipt", "ticket": "FEAT-002", "tier": "FEATURE"}
+{"at": "2026-12-28T14:24:04Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-002.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-002"}
+{"at": "2026-12-28T14:24:04Z", "file": "spec-FEAT-002.md", "name": "spec-validated-ab0141baa09b", "openspec": "openspec/changes/feat-002-consulta-web", "record": "receipt", "ticket": "FEAT-002", "tier": "FEATURE"}
+{"at": "2026-12-28T14:24:04Z", "file": "threat-FEAT-002.md", "name": "threat-validated-72ad129bfc36", "record": "receipt", "ticket": "FEAT-002", "tier": "FEATURE"}

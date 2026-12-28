@@ -7,7 +7,7 @@
 | Ticket | FEAT-002 |
 | Tier | FEATURE |
 | Date | 2026-12-28 |
-| Spec loops | 1 |
+| Spec loops | 3 |
 | Loops since last human decision | 1 |
 
 ## Summary
@@ -15,6 +15,9 @@ Un solo proceso FastAPI carga las operaciones desde un JSON a memoria, expone tr
 y sirve la pantalla React ya compilada. El diagnóstico sale de `diagnosticar`, que no se modifica.
 Son tres bloques: datos, API y pantalla con su arranque. La elección del frontend está en
 `docs/adr/adr-001-frontend-react-servido-por-fastapi.md`.
+
+Corrección desde CODE, 2026-12-28: la usuaria aprobó el diseño visual final, que reemplaza al que fijaba
+Block 3. Solo cambia la presentación; Block 1, Block 2 y la API quedan igual.
 
 ## Coverage: change → blocks
 | Requirement | Covered by |
@@ -142,7 +145,8 @@ Pasan todos los tests de Python y la cobertura de líneas, ramas y funciones es 
 - `frontend/src/main.tsx`, `frontend/src/App.tsx` (new) — entrada y estado de la pantalla
 - `frontend/src/api.ts` (new) — tipos y llamadas a la API
 - `frontend/src/componentes/ListaOperaciones.tsx`, `frontend/src/componentes/Buscador.tsx`, `frontend/src/componentes/Trace.tsx`, `frontend/src/componentes/Diagnostico.tsx` (new) — partes de la pantalla
-- `frontend/src/estilos.css` (new) — estilos y adaptación a celular
+- `frontend/src/estilos.css` (new) — estilos y adaptación a cada ancho
+- `frontend/src/fuentes/` (new) — IBM Plex Sans y Mono en pesos 400, 500 y 600 (seis `.woff2`) y sus dos licencias OFL
 - `frontend/src/App.test.tsx` (new) — tests de la pantalla con la API simulada
 - `README.md` (new) — requisitos previos, comando, dirección, uso, tests y problemas frecuentes
 - `AGENTS.md` (modified) — filas del frontend en Stack, `frontend/` en Folder structure y comando de sus tests en Testing
@@ -152,13 +156,31 @@ Pasan todos los tests de Python y la cobertura de líneas, ramas y funciones es 
 Implements FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, NFR-01 and NFR-03.
 - La pantalla no contiene reglas de diagnóstico ni de formato del ID: muestra lo que responde la API.
 - Al consultar se borra lo anterior, y la respuesta de una consulta vieja se descarta si ya hay otra.
-- El diagnóstico se pide con un botón. Los eventos citados se señalan en el trace con texto, borde y
-  color. Los campos vacíos dicen "Sin eventos".
-- La hora se muestra como está en los datos, sin convertirla a la zona del navegador.
-- Estilo: tema oscuro azul noche, acento índigo, estado OK en celeste, fallida en coral y avisos en
-  ámbar; tipografía del sistema. El estado nunca depende solo del color. Contraste de texto 4,5:1 o más.
-- Desde 900 px, lista a la izquierda y detalle a la derecha; en pantallas menores, el detalle debajo de la lista,
-  sin desplazamiento horizontal desde 360 px.
+- La hora y la fecha se recortan del texto de los datos, sin convertirlas a la zona del navegador. La fecha
+  se escribe como "5 de enero de 2026".
+- **Dirección visual:** los valores (colores, tamaños, medidas y movimiento) están en
+  `docs/daw/specs/decisions-FEAT-002.md`. Fondo casi negro, texto claro, fallida en coral y OK en
+  celeste, siempre con ícono y texto. El amarillo se usa solo en la evidencia citada. Contraste de
+  texto 4,5:1 o más y texto de 14 px o más.
+- **Tipografía:** IBM Plex, servida desde el propio origen, sin paquetes nuevos. Mono solo para datos.
+- **Encabezado de la operación:** ID, estado, fecha, cantidad de eventos y segundos entre el primero y el último.
+  Sin eventos, dice solo "Sin eventos".
+- **Diagnóstico:** va arriba del trace y se pide con un botón, que desaparece al llegar la respuesta. La
+  causa es el título, con su rótulo: "Causa: no concluyente". Siguen la recomendación, los eventos citados
+  y la evidencia de la recomendación. Los IDs son enlaces amarillos al evento en el trace. Los campos vacíos dicen "Sin eventos".
+- **Avisos:** en color neutro. Si el texto tiene ": ", se ve como título y párrafo, sin perder ninguna
+  palabra ni signo para el lector de pantalla. No se muestran los rótulos de los cuatro campos.
+- **Trace:** se titula "Recorrido por emisor". Tres carriles del mismo ancho, en orden origen, proveedor
+  y banco destino; el que no tiene eventos dice "Sin eventos". Los eventos siguen en orden cronológico, unidos
+  por una línea, con los segundos desde el anterior. Solo los eventos citados se señalan, con fondo
+  amarillo y el texto oculto "(evento citado)"; un ID que esté solo en la evidencia de la recomendación no
+  se señala en el trace.
+- **Foco:** pasa al título de la operación al abrirla, al título del resultado al llegar el diagnóstico y al
+  título de la lista al volver. Vale para todos los anchos.
+- **Anchos:** desde 1100 px, lista a la izquierda y operación a la derecha. Por debajo se ve la lista o la
+  operación, con "Volver a operaciones", que descarta también un pedido en curso. Por debajo de 760 px
+  el trace es una sola línea y el emisor se lee como texto. Sin desplazamiento horizontal desde 320 px.
+- Si una consulta falla, la lista y el buscador siguen visibles en todos los anchos.
 - `start`: `npm ci --ignore-scripts --prefer-offline && npm run build && uv run --directory .. --locked
   uvicorn app.main:app --host 127.0.0.1 --port 8000`. Se ejecuta desde la raíz con
   `npm --prefix frontend start`; npm usa `frontend/` como directorio, por eso `--directory ..`.
@@ -173,7 +195,8 @@ Implements FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, NFR-01 and NFR-03.
 
 **Error handling**
 - ID inválido o no encontrado — muestra el mensaje de la API y ninguna operación consultada.
-- API sin respuesta o con error inesperado — "No se pudo completar la consulta. Intentá de nuevo".
+- API sin respuesta o con error inesperado — "No se pudo completar la consulta. Intentá de nuevo". En el
+  diagnóstico, el trace queda a la vista y el botón sigue activo para reintentar.
 
 **Required tests**
 - [ ] test_muestra_lista_con_estados — validates AC-01
@@ -184,10 +207,16 @@ Implements FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, NFR-01 and NFR-03.
 - [ ] test_diagnostico_muestra_cuatro_campos — validates AC-06, con campos vacíos indicados
 - [ ] test_senala_solo_los_eventos_citados — validates AC-07
 - [ ] test_aviso_operacion_ok — validates AC-08
-- [ ] test_aviso_caso_no_cubierto — validates AC-09
+- [ ] test_aviso_caso_no_cubierto — validates AC-09: el texto completo, con los dos puntos
 - [ ] test_rotulo_datos_simulados — validates AC-12
 - [ ] test_error_de_conexion_muestra_mensaje — sad path, la API no responde
 - [ ] test_descarta_respuesta_vieja — dos consultas seguidas, queda la última
+- [ ] test_error_en_diagnostico_conserva_el_trace — sad path, el error permite reintentar
+- [ ] test_recorrido_por_emisor — carriles con su cantidad de eventos y segundos entre eventos
+- [ ] test_enlaces_a_la_evidencia — cada ID citado lleva a su evento del trace
+- [ ] test_volver_a_operaciones — vuelve a la lista y descarta un pedido en curso
+- [ ] test_foco_en_cada_paso — título de la operación, título del resultado y lista
+- [ ] test_estado_pendiente_no_parece_falla — sin color ni ícono de fallida
 - [ ] test_arranque_en_copia_nueva — validates AC-10: comprobación manual, clon limpio y solo el comando del README; se registra la salida. Incluye recorrer las cinco operaciones en el navegador, sin errores de CSP en la consola
 
 **Completion criterion**
@@ -197,6 +226,7 @@ aspecto viendo la pantalla.
 
 ## Final verification
 - `uv run pytest` y `npm --prefix frontend test` pasan, con cobertura de 80 % o más en líneas, ramas y funciones. En Python, los tres valores salen de `coverage.json` con el comando de la spec de FEAT-001.
+- En el navegador, entre 320 y 1920 px: sin desplazamiento horizontal, sin errores de CSP y nada en amarillo antes de la respuesta ni en operaciones sin eventos citados.
 - `npm --prefix frontend start` en un clon limpio deja la aplicación en `http://127.0.0.1:8000`.
 - Con la aplicación iniciada, las cinco operaciones muestran lo que indica el change.
 - Sin cambios de esquema ni migraciones. Rollback: revertir el merge.

@@ -14,12 +14,12 @@
   ✅ F-SPEC-10: every block documents its error handling
   ✅ F-SPEC-16: every documented error is named by a test
   ✅ F-SPEC-11: dependencies between blocks are declared
-  ⚠️ W-SPEC-02: large block, consider splitting: Block 2 (API de consulta y diagnóstico) (5 files, 520 words), Block 3 (Pantalla web y arranque) (9 files, 674 words)
+  ⚠️ W-SPEC-02: large block, consider splitting: Block 2 (API de consulta y diagnóstico) (5 files, 520 words), Block 3 (Pantalla web y arranque) (10 files, 1120 words)
   ✅ F-SPEC-OS-01: the spec names one OpenSpec change, openspec/changes/feat-002-consulta-web, and it has its proposal.md
   ✅ F-SPEC-OS-02: the spec writes only the how: no requirement or scenario, and no line of the change's proposal or specs
   👁  F-SPEC-12 (contradicts the PRD) and F-SPEC-13 (terminology diverging from
       the PRD) are MANUAL: judge them and say so explicitly in your report.
-  ✅ F-SPEC-LOOP: 1 loop(s) since a human decided, under the ceiling of 3; 1 in total for this document
+  ✅ F-SPEC-LOOP: 1 loop(s) since a human decided, under the ceiling of 3; 3 in total for this document
 ────────────────────────────────────────────────────────────────
 Total: 15 passed, 0 failed, 1 warnings
 Result: PASSED
