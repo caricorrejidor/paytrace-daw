@@ -7,3 +7,10 @@
 {"at": "2026-12-28T04:00:59Z", "file": "proposal.md", "name": "prd-validated-23047e238763", "openspec": "openspec/changes/feat-002-consulta-web", "record": "receipt", "ticket": "FEAT-002", "tier": "FEATURE"}
 {"action": "requisitos aprobados: 6 FR, 3 NFR, 12 AC en un solo ticket", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "DEFINE", "ticket": "FEAT-002", "tier": "FEATURE", "timestamp": "2026-12-28T04:09:23Z", "to": "PLAN", "what": "openspec"}
 {"at": "2026-12-28T04:09:23Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-002"}
+{"at": "2026-12-28T04:13:12Z", "detail": "\u274c F-SPEC-08: data model with no constraints: Block 3 (Pantalla web y arranque) (touches a schema with no Data model section)", "key": "docs/daw/specs/spec-FEAT-002.md", "outcome": "failed", "record": "attempt", "scope": "gate", "ticket": "FEAT-002"}
+{"at": "2026-12-28T04:13:12Z", "file": "threat-FEAT-002.md", "name": "threat-validated-455bc51807aa", "record": "receipt", "ticket": "FEAT-002", "tier": "FEATURE"}
+{"at": "2026-12-28T04:17:20Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-002.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-002"}
+{"at": "2026-12-28T04:17:20Z", "file": "spec-FEAT-002.md", "name": "spec-validated-79657d066874", "openspec": "openspec/changes/feat-002-consulta-web", "record": "receipt", "ticket": "FEAT-002", "tier": "FEATURE"}
+{"at": "2026-12-28T04:17:20Z", "file": "threat-FEAT-002.md", "name": "threat-validated-878beee607c4", "record": "receipt", "ticket": "FEAT-002", "tier": "FEATURE"}
+{"action": "dise\u00f1o, Threat Model y ADR-001 aprobados; W-SPEC-02 aceptada, tres bloques", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "PLAN", "ticket": "FEAT-002", "tier": "FEATURE", "timestamp": "2026-12-28T04:22:11Z", "to": "CODE", "what": "openspec"}
+{"at": "2026-12-28T04:22:11Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-002"}
