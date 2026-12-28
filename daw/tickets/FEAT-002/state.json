@@ -53,5 +53,6 @@
   },
   "what": "openspec",
   "ticket": "FEAT-002",
-  "title": "Consultar y diagnosticar transferencias simuladas desde la web"
+  "title": "Consultar y diagnosticar transferencias simuladas desde la web",
+  "block": "1/3"
 }
