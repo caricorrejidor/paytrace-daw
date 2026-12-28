@@ -1,0 +1,109 @@
+{
+  "tier": "FEATURE",
+  "phase": "CLOSEOUT",
+  "autonomy": "assisted",
+  "gates": {
+    "define": true,
+    "spec": true,
+    "threat": true,
+    "tests": true,
+    "sast": true,
+    "verify": true,
+    "commit": true
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-28T02:49:53Z",
+      "from": "IDLE",
+      "to": "CLASSIFY",
+      "action": "clasificar: diagnosticar rechazo AM04 con evidencia del trace",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "ticket": "FEAT-001"
+    },
+    {
+      "timestamp": "2026-12-28T02:54:37Z",
+      "from": "CLASSIFY",
+      "to": "DEFINE",
+      "action": "FEATURE: agrega el diagnóstico AM04 con evidencia del trace",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-001",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-28T02:58:46Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "requisitos aprobados: 6 FR, 1 NFR, 7 AC",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-001",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-28T03:14:14Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "diseño aprobado: spec de 2 bloques y Threat Model",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-001",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-28T03:37:02Z",
+      "from": "CODE",
+      "to": "CODE",
+      "action": "claim: sast, tests",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-001"
+    },
+    {
+      "timestamp": "2026-12-28T03:38:12Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "CODE completo: 2 bloques, tests y SAST aprobados por la usuaria",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-001",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-28T03:40:52Z",
+      "from": "VERIFY",
+      "to": "VERIFY",
+      "action": "claim: verify",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-001"
+    },
+    {
+      "timestamp": "2026-12-28T03:42:03Z",
+      "from": "VERIFY",
+      "to": "CLOSEOUT",
+      "action": "verificación aprobada por la usuaria: 7 AC, sin hallazgos bloqueantes",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-001",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-28T03:43:19Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: commit",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-001"
+    }
+  ],
+  "config": {
+    "workspace_sha": null,
+    "digest": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+  },
+  "what": "openspec",
+  "ticket": "FEAT-001",
+  "title": "Diagnosticar transferencia rechazada por fondos insuficientes (AM04)",
+  "block": "2/2"
+}

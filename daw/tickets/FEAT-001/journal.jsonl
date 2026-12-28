@@ -1,0 +1,36 @@
+{"at": "2026-12-28T02:54:37Z", "digest": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738", "file": "config-FEAT-001.json", "name": "config-FEAT-001.json", "record": "receipt", "ticket": "FEAT-001"}
+{"action": "clasificar: diagnosticar rechazo AM04 con evidencia del trace", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "IDLE", "ticket": "FEAT-001", "timestamp": "2026-12-28T02:49:53Z", "to": "CLASSIFY"}
+{"action": "FEATURE: agrega el diagn\u00f3stico AM04 con evidencia del trace", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "CLASSIFY", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T02:54:37Z", "to": "DEFINE", "what": "openspec"}
+{"at": "2026-12-28T02:54:38Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-001"}
+{"at": "2026-12-28T02:54:38Z", "digest": "dab2d6bbce01", "name": "context-check-FEAT-001.md", "record": "evidence", "ticket": "FEAT-001"}
+{"at": "2026-12-28T02:55:35Z", "detail": "", "key": "openspec/changes/feat-001-diagnostico-am04", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-001"}
+{"at": "2026-12-28T02:55:35Z", "file": "proposal.md", "name": "prd-validated-769c33603a94", "openspec": "openspec/changes/feat-001-diagnostico-am04", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"at": "2026-12-28T02:57:31Z", "detail": "", "key": "openspec/changes/feat-001-diagnostico-am04", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-001"}
+{"at": "2026-12-28T02:57:31Z", "file": "proposal.md", "name": "prd-validated-5590f16d64cd", "openspec": "openspec/changes/feat-001-diagnostico-am04", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"action": "requisitos aprobados: 6 FR, 1 NFR, 7 AC", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "DEFINE", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T02:58:46Z", "to": "PLAN", "what": "openspec"}
+{"at": "2026-12-28T02:58:46Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:00:22Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-001.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:00:22Z", "file": "spec-FEAT-001.md", "name": "spec-validated-33aa4ece8661", "openspec": "openspec/changes/feat-001-diagnostico-am04", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"at": "2026-12-28T03:00:22Z", "file": "threat-FEAT-001.md", "name": "threat-validated-16871b9f22c2", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"at": "2026-12-28T03:01:30Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-001.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:01:30Z", "file": "spec-FEAT-001.md", "name": "spec-validated-8943f6170179", "openspec": "openspec/changes/feat-001-diagnostico-am04", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"at": "2026-12-28T03:01:30Z", "file": "threat-FEAT-001.md", "name": "threat-validated-ae1d402b4cb0", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"at": "2026-12-28T03:08:42Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-001.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:08:42Z", "file": "spec-FEAT-001.md", "name": "spec-validated-5646c0dd271c", "openspec": "openspec/changes/feat-001-diagnostico-am04", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"action": "dise\u00f1o aprobado: spec de 2 bloques y Threat Model", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "PLAN", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T03:14:14Z", "to": "CODE", "what": "openspec"}
+{"at": "2026-12-28T03:14:14Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:21:57Z", "block": "1/2", "phase": "CODE", "record": "block", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:21:57Z", "digest": "77745a01a65c", "name": "review-block-1.md", "record": "evidence", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:36:01Z", "block": "2/2", "phase": "CODE", "record": "block", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:36:01Z", "digest": "03fc3e4abc35", "name": "review-block-2.md", "record": "evidence", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:36:49Z", "file": "tests-FEAT-001.md", "name": "tests-validated-3c39d55b5bc4", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"asof": "2026-12-28", "at": "2026-12-28T03:36:49Z", "file": "sast-FEAT-001.md", "name": "sast-validated-519ebd3fb413", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"action": "claim: sast, tests", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "CODE", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T03:37:02Z", "to": "CODE"}
+{"at": "2026-12-28T03:37:02Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-001"}
+{"action": "CODE completo: 2 bloques, tests y SAST aprobados por la usuaria", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "CODE", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T03:38:12Z", "to": "VERIFY", "what": "openspec"}
+{"at": "2026-12-28T03:40:44Z", "file": "verify-FEAT-001.md", "name": "verify-validated-7a4dab81ea6a", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"action": "claim: verify", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "VERIFY", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T03:40:52Z", "to": "VERIFY"}
+{"at": "2026-12-28T03:40:52Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "VERIFY", "record": "gates", "ticket": "FEAT-001"}
+{"action": "verificaci\u00f3n aprobada por la usuaria: 7 AC, sin hallazgos bloqueantes", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "VERIFY", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T03:42:03Z", "to": "CLOSEOUT", "what": "openspec"}
+{"action": "claim: commit", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "CLOSEOUT", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T03:43:19Z", "to": "CLOSEOUT"}
+{"at": "2026-12-28T03:43:19Z", "gates": {"commit": true, "define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FEAT-001"}
