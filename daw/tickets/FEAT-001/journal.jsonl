@@ -9,3 +9,11 @@
 {"at": "2026-12-28T02:57:31Z", "file": "proposal.md", "name": "prd-validated-5590f16d64cd", "openspec": "openspec/changes/feat-001-diagnostico-am04", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
 {"action": "requisitos aprobados: 6 FR, 1 NFR, 7 AC", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "DEFINE", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T02:58:46Z", "to": "PLAN", "what": "openspec"}
 {"at": "2026-12-28T02:58:46Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:00:22Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-001.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:00:22Z", "file": "spec-FEAT-001.md", "name": "spec-validated-33aa4ece8661", "openspec": "openspec/changes/feat-001-diagnostico-am04", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"at": "2026-12-28T03:00:22Z", "file": "threat-FEAT-001.md", "name": "threat-validated-16871b9f22c2", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"at": "2026-12-28T03:01:30Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-001.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:01:30Z", "file": "spec-FEAT-001.md", "name": "spec-validated-8943f6170179", "openspec": "openspec/changes/feat-001-diagnostico-am04", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"at": "2026-12-28T03:01:30Z", "file": "threat-FEAT-001.md", "name": "threat-validated-ae1d402b4cb0", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"at": "2026-12-28T03:08:42Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-001.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:08:42Z", "file": "spec-FEAT-001.md", "name": "spec-validated-5646c0dd271c", "openspec": "openspec/changes/feat-001-diagnostico-am04", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
