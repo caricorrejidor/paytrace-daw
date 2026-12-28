@@ -21,3 +21,5 @@
 {"at": "2026-12-28T03:14:14Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-001"}
 {"at": "2026-12-28T03:21:57Z", "block": "1/2", "phase": "CODE", "record": "block", "ticket": "FEAT-001"}
 {"at": "2026-12-28T03:21:57Z", "digest": "77745a01a65c", "name": "review-block-1.md", "record": "evidence", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:36:01Z", "block": "2/2", "phase": "CODE", "record": "block", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:36:01Z", "digest": "03fc3e4abc35", "name": "review-block-2.md", "record": "evidence", "ticket": "FEAT-001"}
