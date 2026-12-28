@@ -5,7 +5,9 @@
   "gates": {
     "define": true,
     "spec": true,
-    "threat": true
+    "threat": true,
+    "tests": true,
+    "sast": true
   },
   "history": [
     {
@@ -45,6 +47,15 @@
       "tier": "FEATURE",
       "ticket": "FEAT-001",
       "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-28T03:37:02Z",
+      "from": "CODE",
+      "to": "CODE",
+      "action": "claim: sast, tests",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-001"
     }
   ],
   "config": {
