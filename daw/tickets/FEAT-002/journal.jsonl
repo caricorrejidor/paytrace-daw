@@ -33,3 +33,5 @@
 {"at": "2026-12-28T14:24:04Z", "file": "threat-FEAT-002.md", "name": "threat-validated-72ad129bfc36", "record": "receipt", "ticket": "FEAT-002", "tier": "FEATURE"}
 {"action": "spec del Block 3 corregida y aprobada; W-SPEC-02 aceptada, tres bloques", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "PLAN", "ticket": "FEAT-002", "tier": "FEATURE", "timestamp": "2026-12-28T16:31:22Z", "to": "CODE", "what": "openspec"}
 {"at": "2026-12-28T16:31:22Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-002"}
+{"at": "2026-12-28T16:31:36Z", "block": "2/3", "phase": "CODE", "record": "block", "ticket": "FEAT-002"}
+{"at": "2026-12-28T16:31:36Z", "digest": "0c210b85ebf0", "name": "review-block-2.md", "record": "evidence", "ticket": "FEAT-002"}
