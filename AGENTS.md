@@ -1,0 +1,79 @@
+# AGENTS.md — PayTrace
+
+## Language
+
+Working language: Español.
+
+## What this project is
+
+PayTrace ayuda a analistas de pagos a diagnosticar
+transferencias fallidas o pendientes mediante reglas
+deterministas y evidencia del trace.
+
+Todos los datos son simulados.
+
+**Reference PRD:** `PRD.md`
+
+---
+
+## Stack
+
+| Field | Value |
+|---|---|
+| Language | Python 3.12 |
+| Runtime | Python 3.12 |
+| Framework | FastAPI + Uvicorn |
+| Database | N/A - memoria y archivos JSON |
+| Test runner | Pytest + HTTPX |
+| Linter / formatter | Ruff (por incorporar) |
+| Package manager | uv |
+| Deployment | Docker Compose (por implementar) |
+
+## Testing
+
+| Field | Value |
+|---|---|
+| Coverage floor — line | 80% |
+| Coverage floor — branch | 80% |
+| Coverage floor — function | 80% |
+| How the suite is run | `uv run pytest` |
+| What a skipped test owes | Motivo documentado |
+
+Configurar y verificar la medición de cobertura antes
+de evaluar el cumplimiento de los umbrales.
+
+## Architecture conventions
+
+- **Folder structure:** `app/` y `tests/`.
+- **Layer separation:** API, diagnóstico, simulación,
+  almacenamiento y dominio.
+- **Error handling:** errores explícitos, sin ocultar fallos.
+- **Naming:** snake_case y nombres expresivos.
+- **Dependencies:** justificar nuevas dependencias.
+- El diagnóstico debe estar aislado de FastAPI,
+  del almacenamiento y del reloj del sistema.
+
+## Code conventions
+
+- Type hints en funciones públicas.
+- Funciones puras en el módulo de diagnóstico.
+- Dependencias externas aisladas del dominio.
+
+## What NOT to do in this project
+
+- No utilizar datos personales reales.
+- No conectarse a bancos ni proveedores reales.
+- No utilizar LLM ni aleatoriedad en el diagnóstico.
+- No atribuir causas sin evidencia.
+- No diagnosticar operaciones sin fallo.
+
+## Domain glossary
+
+- **Trace:** secuencia cronológica de eventos.
+- **AM04:** fondos insuficientes.
+- **AC01:** cuenta incorrecta.
+- **AB05:** timeout.
+- **Reversa:** evento de devolución del débito.
+- **No concluyente:** evidencia insuficiente o contradictoria.
+- **Evidencia de la recomendación:** IDs de las reversas
+  posteriores al evento clave que respaldan la recomendación.
