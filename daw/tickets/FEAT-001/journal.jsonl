@@ -3,3 +3,7 @@
 {"action": "FEATURE: agrega el diagn\u00f3stico AM04 con evidencia del trace", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "CLASSIFY", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T02:54:37Z", "to": "DEFINE", "what": "openspec"}
 {"at": "2026-12-28T02:54:38Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-001"}
 {"at": "2026-12-28T02:54:38Z", "digest": "dab2d6bbce01", "name": "context-check-FEAT-001.md", "record": "evidence", "ticket": "FEAT-001"}
+{"at": "2026-12-28T02:55:35Z", "detail": "", "key": "openspec/changes/feat-001-diagnostico-am04", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-001"}
+{"at": "2026-12-28T02:55:35Z", "file": "proposal.md", "name": "prd-validated-769c33603a94", "openspec": "openspec/changes/feat-001-diagnostico-am04", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"at": "2026-12-28T02:57:31Z", "detail": "", "key": "openspec/changes/feat-001-diagnostico-am04", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-001"}
+{"at": "2026-12-28T02:57:31Z", "file": "proposal.md", "name": "prd-validated-5590f16d64cd", "openspec": "openspec/changes/feat-001-diagnostico-am04", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
