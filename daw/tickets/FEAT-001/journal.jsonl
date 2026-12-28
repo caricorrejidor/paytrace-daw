@@ -32,3 +32,5 @@
 {"action": "claim: verify", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "VERIFY", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T03:40:52Z", "to": "VERIFY"}
 {"at": "2026-12-28T03:40:52Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "VERIFY", "record": "gates", "ticket": "FEAT-001"}
 {"action": "verificaci\u00f3n aprobada por la usuaria: 7 AC, sin hallazgos bloqueantes", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "VERIFY", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T03:42:03Z", "to": "CLOSEOUT", "what": "openspec"}
+{"action": "claim: commit", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "CLOSEOUT", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T03:43:19Z", "to": "CLOSEOUT"}
+{"at": "2026-12-28T03:43:19Z", "gates": {"commit": true, "define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FEAT-001"}
