@@ -7,3 +7,5 @@
 {"at": "2026-12-28T02:55:35Z", "file": "proposal.md", "name": "prd-validated-769c33603a94", "openspec": "openspec/changes/feat-001-diagnostico-am04", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
 {"at": "2026-12-28T02:57:31Z", "detail": "", "key": "openspec/changes/feat-001-diagnostico-am04", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-001"}
 {"at": "2026-12-28T02:57:31Z", "file": "proposal.md", "name": "prd-validated-5590f16d64cd", "openspec": "openspec/changes/feat-001-diagnostico-am04", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"action": "requisitos aprobados: 6 FR, 1 NFR, 7 AC", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "DEFINE", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T02:58:46Z", "to": "PLAN", "what": "openspec"}
+{"at": "2026-12-28T02:58:46Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-001"}

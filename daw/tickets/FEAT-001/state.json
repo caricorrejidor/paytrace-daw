@@ -1,8 +1,10 @@
 {
   "tier": "FEATURE",
-  "phase": "DEFINE",
+  "phase": "PLAN",
   "autonomy": "assisted",
-  "gates": {},
+  "gates": {
+    "define": true
+  },
   "history": [
     {
       "timestamp": "2026-12-28T02:49:53Z",
@@ -17,6 +19,16 @@
       "from": "CLASSIFY",
       "to": "DEFINE",
       "action": "FEATURE: agrega el diagnóstico AM04 con evidencia del trace",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-001",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-28T02:58:46Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "requisitos aprobados: 6 FR, 1 NFR, 7 AC",
       "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-001",
