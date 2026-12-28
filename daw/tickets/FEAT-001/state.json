@@ -1,6 +1,6 @@
 {
   "tier": "FEATURE",
-  "phase": "CODE",
+  "phase": "VERIFY",
   "autonomy": "assisted",
   "gates": {
     "define": true,
@@ -56,6 +56,16 @@
       "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-001"
+    },
+    {
+      "timestamp": "2026-12-28T03:38:12Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "CODE completo: 2 bloques, tests y SAST aprobados por la usuaria",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-001",
+      "what": "openspec"
     }
   ],
   "config": {
