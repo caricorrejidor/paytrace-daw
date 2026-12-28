@@ -53,5 +53,6 @@
   },
   "what": "openspec",
   "ticket": "FEAT-001",
-  "title": "Diagnosticar transferencia rechazada por fondos insuficientes (AM04)"
+  "title": "Diagnosticar transferencia rechazada por fondos insuficientes (AM04)",
+  "block": "1/2"
 }

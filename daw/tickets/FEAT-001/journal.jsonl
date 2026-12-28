@@ -19,3 +19,5 @@
 {"at": "2026-12-28T03:08:42Z", "file": "spec-FEAT-001.md", "name": "spec-validated-5646c0dd271c", "openspec": "openspec/changes/feat-001-diagnostico-am04", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
 {"action": "dise\u00f1o aprobado: spec de 2 bloques y Threat Model", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "PLAN", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T03:14:14Z", "to": "CODE", "what": "openspec"}
 {"at": "2026-12-28T03:14:14Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:21:57Z", "block": "1/2", "phase": "CODE", "record": "block", "ticket": "FEAT-001"}
+{"at": "2026-12-28T03:21:57Z", "digest": "77745a01a65c", "name": "review-block-1.md", "record": "evidence", "ticket": "FEAT-001"}
