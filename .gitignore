@@ -12,3 +12,9 @@
 .daw-journal.jsonl
 .daw/**/__pycache__/
 # END DAW
+
+.venv/
+__pycache__/
+.pytest_cache/
+.coverage
+coverage.json
