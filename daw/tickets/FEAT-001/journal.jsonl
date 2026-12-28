@@ -28,3 +28,6 @@
 {"action": "claim: sast, tests", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "CODE", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T03:37:02Z", "to": "CODE"}
 {"at": "2026-12-28T03:37:02Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-001"}
 {"action": "CODE completo: 2 bloques, tests y SAST aprobados por la usuaria", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "CODE", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T03:38:12Z", "to": "VERIFY", "what": "openspec"}
+{"at": "2026-12-28T03:40:44Z", "file": "verify-FEAT-001.md", "name": "verify-validated-7a4dab81ea6a", "record": "receipt", "ticket": "FEAT-001", "tier": "FEATURE"}
+{"action": "claim: verify", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "VERIFY", "ticket": "FEAT-001", "tier": "FEATURE", "timestamp": "2026-12-28T03:40:52Z", "to": "VERIFY"}
+{"at": "2026-12-28T03:40:52Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "VERIFY", "record": "gates", "ticket": "FEAT-001"}
