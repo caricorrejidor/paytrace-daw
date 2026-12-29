@@ -7,7 +7,8 @@
     "spec": true,
     "threat": true,
     "tests": true,
-    "sast": true
+    "sast": true,
+    "verify": true
   },
   "history": [
     {
@@ -86,6 +87,15 @@
       "tier": "FEATURE",
       "ticket": "FEAT-002",
       "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-29T05:00:53Z",
+      "from": "VERIFY",
+      "to": "VERIFY",
+      "action": "claim: verify",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-002"
     }
   ],
   "config": {
