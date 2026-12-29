@@ -37,3 +37,9 @@
 {"at": "2026-12-28T16:31:36Z", "digest": "0c210b85ebf0", "name": "review-block-2.md", "record": "evidence", "ticket": "FEAT-002"}
 {"at": "2026-12-28T17:55:47Z", "block": "3/3", "phase": "CODE", "record": "block", "ticket": "FEAT-002"}
 {"at": "2026-12-28T17:55:47Z", "digest": "77e952f575cc", "name": "review-block-3.md", "record": "evidence", "ticket": "FEAT-002"}
+{"at": "2026-12-28T17:57:22Z", "file": "tests-FEAT-002.md", "name": "tests-validated-8f619651da20", "record": "receipt", "ticket": "FEAT-002", "tier": "FEATURE"}
+{"asof": "2026-12-28", "at": "2026-12-28T17:57:22Z", "file": "sast-FEAT-002.md", "name": "sast-validated-fce06e5a0418", "record": "receipt", "ticket": "FEAT-002", "tier": "FEATURE"}
+{"asof": "2026-12-28", "at": "2026-12-28T17:57:42Z", "file": "sast-FEAT-002.md", "name": "sast-validated-9a48402f4aa7", "record": "receipt", "ticket": "FEAT-002", "tier": "FEATURE"}
+{"asof": "2026-12-29", "at": "2026-12-29T04:23:17Z", "file": "sast-FEAT-002.md", "name": "sast-validated-9a48402f4aa7", "record": "receipt", "ticket": "FEAT-002", "tier": "FEATURE"}
+{"action": "claim: sast, tests", "by": "Carina Correjidor <carinacorrejidor@outlook.com>", "from": "CODE", "ticket": "FEAT-002", "tier": "FEATURE", "timestamp": "2026-12-29T04:23:19Z", "to": "CODE"}
+{"at": "2026-12-29T04:23:20Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-002"}
