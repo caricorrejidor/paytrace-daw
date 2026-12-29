@@ -1,0 +1,129 @@
+{
+  "tier": "FEATURE",
+  "phase": "CLOSEOUT",
+  "autonomy": "assisted",
+  "gates": {
+    "define": true,
+    "spec": true,
+    "threat": true,
+    "tests": true,
+    "sast": true,
+    "verify": true,
+    "commit": true
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-28T03:56:18Z",
+      "from": "IDLE",
+      "to": "CLASSIFY",
+      "action": "clasificar: primera versión visual de PayTrace con API, operaciones simuladas y web",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "ticket": "FEAT-002"
+    },
+    {
+      "timestamp": "2026-12-28T03:59:46Z",
+      "from": "CLASSIFY",
+      "to": "DEFINE",
+      "action": "FEATURE: agrega una API y una pantalla web para consultar y diagnosticar",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-002",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-28T04:09:23Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "requisitos aprobados: 6 FR, 3 NFR, 12 AC en un solo ticket",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-002",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-28T04:22:11Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "diseño, Threat Model y ADR-001 aprobados; W-SPEC-02 aceptada, tres bloques",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-002",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-28T14:21:24Z",
+      "from": "CODE",
+      "to": "PLAN",
+      "action": "corrección: el Block 3 de la spec contradice el diseño final aprobado por la usuaria",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-002",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-28T16:31:22Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec del Block 3 corregida y aprobada; W-SPEC-02 aceptada, tres bloques",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-002",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-29T04:23:19Z",
+      "from": "CODE",
+      "to": "CODE",
+      "action": "claim: sast, tests",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-002"
+    },
+    {
+      "timestamp": "2026-12-29T04:23:29Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "CODE cerrado: 172 tests y SAST en PASSED; informes aprobados",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-002",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-29T05:00:53Z",
+      "from": "VERIFY",
+      "to": "VERIFY",
+      "action": "claim: verify",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-002"
+    },
+    {
+      "timestamp": "2026-12-29T05:01:02Z",
+      "from": "VERIFY",
+      "to": "CLOSEOUT",
+      "action": "verificación en PASSED: 12 criterios; informe aprobado",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-002",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-29T05:02:33Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: commit",
+      "by": "Carina Correjidor <carinacorrejidor@outlook.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-002"
+    }
+  ],
+  "config": {
+    "workspace_sha": null,
+    "digest": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+  },
+  "what": "openspec",
+  "ticket": "FEAT-002",
+  "title": "Consultar y diagnosticar transferencias simuladas desde la web",
+  "block": "3/3"
+}

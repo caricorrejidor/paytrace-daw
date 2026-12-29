@@ -1,3 +1,5 @@
+from dataclasses import dataclass
+
 from app.dominio import (
     CodigoMotivo,
     Diagnostico,
@@ -12,6 +14,9 @@ NO_CONCLUYENTE = "no concluyente"
 AVISAR_SIN_SALDO = "Avisar al cliente que no tenía saldo. No se debitó nada"
 PEDIR_LOGS = "Pedir los logs del proveedor desde el último evento conocido"
 REVISAR_EVENTOS = "Evidencia contradictoria: revisar manualmente los eventos citados"
+
+AVISO_SIN_FALLO = "La operación no tiene un fallo para investigar"
+AVISO_NO_CUBIERTO = "Caso no cubierto: esta versión todavía no lo diagnostica"
 
 EVENTOS_CLAVE = {
     (TipoEvento.RECHAZO_ORIGEN, CodigoMotivo.AM04),
@@ -55,3 +60,21 @@ def diagnosticar(operacion: Operacion) -> Diagnostico:
         return Diagnostico(NO_CONCLUYENTE, citas, REVISAR_EVENTOS, ())
 
     return Diagnostico(FONDOS_INSUFICIENTES, citas, AVISAR_SIN_SALDO, ())
+
+
+@dataclass(frozen=True)
+class ResultadoDiagnostico:
+    """Exactamente uno de los dos campos tiene valor."""
+
+    diagnostico: Diagnostico | None
+    aviso: str | None
+
+
+def resolver_pedido(operacion: Operacion) -> ResultadoDiagnostico:
+    # El motor lanza el mismo error para OK y para casos no cubiertos.
+    if operacion.estado == EstadoOperacion.OK:
+        return ResultadoDiagnostico(None, AVISO_SIN_FALLO)
+    try:
+        return ResultadoDiagnostico(diagnosticar(operacion), None)
+    except CasoNoCubiertoError:
+        return ResultadoDiagnostico(None, AVISO_NO_CUBIERTO)
