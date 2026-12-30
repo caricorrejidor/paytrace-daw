@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T10:59:44Z",
+  "at": "2026-12-30T11:00:50Z",
   "block": 1,
   "block_run": {
     "argv": [
@@ -12,7 +12,7 @@
       "tests/test_calidad.py::test_framework_excluido_del_estilo",
       "tests/test_calidad.py::test_comando_de_pantalla_faltante"
     ],
-    "duration_s": 1.163,
+    "duration_s": 1.55,
     "exit_code": 0
   },
   "command": "uv run --locked pytest --cov-report=lcov:coverage/lcov.info",
@@ -24,7 +24,7 @@
       "pytest",
       "--cov-report=lcov:coverage/lcov.info"
     ],
-    "duration_s": 11.343,
+    "duration_s": 11.057,
     "exit_code": 0
   },
   "production": {

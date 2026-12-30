@@ -1,11 +1,13 @@
 {
   "tier": "FEATURE",
-  "phase": "CODE",
+  "phase": "VERIFY",
   "autonomy": "minimal",
   "gates": {
     "define": true,
     "spec": true,
-    "threat": true
+    "threat": true,
+    "tests": true,
+    "sast": true
   },
   "history": [
     {
@@ -65,6 +67,17 @@
       "from": "PLAN",
       "to": "CODE",
       "action": "spec corregida y revalidada: formato LCOV de funciones (Block 2)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T11:01:36Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "277 tests aprobados, cobertura 100 % y SAST sin hallazgos",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-003",

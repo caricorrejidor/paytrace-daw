@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T10:59:31Z",
+  "at": "2026-12-30T11:01:17Z",
   "block": 3,
   "block_run": {
     "argv": [
@@ -15,7 +15,7 @@
       "tests/test_ci.py::test_instalacion_sin_lockfile_rechazada",
       "tests/test_ci.py::test_lockfile_invalido_rechazado"
     ],
-    "duration_s": 1.505,
+    "duration_s": 1.591,
     "exit_code": 0
   },
   "command": "uv run --locked pytest --cov-report=lcov:coverage/lcov.info",
@@ -27,7 +27,7 @@
       "pytest",
       "--cov-report=lcov:coverage/lcov.info"
     ],
-    "duration_s": 11.539,
+    "duration_s": 11.83,
     "exit_code": 0
   },
   "production": {

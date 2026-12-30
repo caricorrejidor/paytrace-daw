@@ -87,3 +87,14 @@
 {"at": "2026-12-30T11:00:01Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "3acaee5452769bed5695ab1c8a652c555d6f1d20582da3f1e765c581b59a0c0e", "ticket": "FEAT-003"}
 {"at": "2026-12-30T11:00:35Z", "block": "3/3", "phase": "CODE", "record": "block", "ticket": "FEAT-003"}
 {"at": "2026-12-30T11:00:35Z", "digest": "f8a96d8133ce", "name": "review-block-3.md", "record": "evidence", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:00:50Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "a0fd63f3e299361a2937e02646ec602252c7444cacc97edfb1a109239f96aaeb", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:00:50Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "2f9724431e7cbc17935d1d15a22f56e86aca69e312609ac019214b427d59cd5f", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:01:03Z", "file": "test-green-2.json", "name": "test-green-2.json", "record": "receipt", "sha256": "a698bdfbff1be529ec2d26b025b1f627461acbe2c411028084ed3c906e4f3d0f", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:01:03Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "bebc734cd1da97ee9b7be30ffe5db440500afd3ba76b8b71d94f9f077eb347ac", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:01:17Z", "file": "test-green-3.json", "name": "test-green-3.json", "record": "receipt", "sha256": "87891f655d5d7ddf78db61e3a53bbc69fbcd5234e5365c47837b684ae1afa5d1", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:01:17Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "3328748470a361b3d8c14d8e9e3db45aed58640ee590552605717664e9988497", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:01:17Z", "detail": "", "digest": "f8a96d8133ce0f6eb12b79a68ab74d595ab682dd29205d5bd1fa3638cda96914", "key": "block 3", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:01:27Z", "file": "tests-FEAT-003.md", "name": "tests-validated-bc405e6e6104", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"asof": "2026-12-30", "at": "2026-12-30T11:01:28Z", "file": "sast-FEAT-003.md", "name": "sast-validated-8133562e53fc", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"action": "277 tests aprobados, cobertura 100 % y SAST sin hallazgos", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T11:01:36Z", "to": "VERIFY", "what": "openspec"}
+{"at": "2026-12-30T11:01:37Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FEAT-003"}
