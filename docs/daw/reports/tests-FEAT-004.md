@@ -4,8 +4,8 @@
 |---|---|
 | Runner | pytest 9.2.0 y vitest 5.1.2 |
 | Command | `uv run --locked python scripts/pruebas.py` |
-| Total | 299 |
-| Passed | 299 |
+| Total | 300 |
+| Passed | 300 |
 | Failed | 0 |
 | Skipped | 0 |
 | Line coverage | 100% |
@@ -21,7 +21,7 @@ GitHub están en el Pull Request #7.
 |---|---|---|---|---|
 | Python, `app/` | 256 en total | 218 de 218 | 44 de 44 | 19 de 19 |
 | Python, `scripts/` | incluidos arriba | 126 de 126 | 36 de 36 | 13 de 13 |
-| Pantalla, `frontend/src/` | 43 | 140 de 140 | 140 de 140 | 63 de 63 |
+| Pantalla, `frontend/src/` | 44 | 140 de 140 | 140 de 140 | 63 de 63 |
 
 DAW midió por su cuenta las líneas que cambia el ticket: 53 de 53.
 
