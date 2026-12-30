@@ -20,3 +20,5 @@
 {"at": "2026-12-30T12:59:08Z", "file": "threat-FEAT-004.md", "name": "threat-validated-e0d4972ee5c1", "record": "receipt", "ticket": "FEAT-004", "tier": "FEATURE"}
 {"action": "spec validada: 15 reglas; modelo de amenazas: 7 reglas", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2026-12-30T12:59:24Z", "to": "CODE", "what": "openspec"}
 {"at": "2026-12-30T12:59:24Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-004"}
+{"at": "2026-12-30T12:59:28Z", "block": "1/2", "phase": "CODE", "record": "block", "ticket": "FEAT-004"}
+{"at": "2026-12-30T12:59:28Z", "digest": "2d9bd07c38ed", "name": "review-block-1.md", "record": "evidence", "ticket": "FEAT-004"}
