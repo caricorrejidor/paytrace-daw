@@ -6,6 +6,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.staticfiles import StaticFiles
 
 from app.almacenamiento import RUTA_OPERACIONES, cargar_operaciones
+from app.bandeja import ResumenOperacion, resumir
 from app.diagnostico import ResultadoDiagnostico, resolver_pedido
 from app.dominio import FORMATO_ID, Operacion
 
@@ -45,8 +46,8 @@ def crear_app(operaciones: dict[str, Operacion], carpeta_web: Path) -> FastAPI:
     OperacionPedida = Annotated[Operacion, Depends(buscar_operacion)]
 
     @app.get("/api/operaciones")
-    def listar_operaciones() -> list[dict[str, str]]:
-        return [{"id": o.id, "estado": o.estado} for o in operaciones.values()]
+    def listar_operaciones() -> list[ResumenOperacion]:
+        return [resumir(operacion) for operacion in operaciones.values()]
 
     @app.get("/api/operacion")
     def consultar_operacion(operacion: OperacionPedida) -> Operacion:

@@ -12,11 +12,41 @@ RUTAS_CON_ID = ["/api/operacion", "/api/diagnostico"]
 IDS = ["OP-0001", "OP-0002", "OP-0003", "OP-0004", "OP-0005"]
 
 LISTA_ESPERADA = [
-    {"id": "OP-0001", "estado": "fallida"},
-    {"id": "OP-0002", "estado": "OK"},
-    {"id": "OP-0003", "estado": "fallida"},
-    {"id": "OP-0004", "estado": "fallida"},
-    {"id": "OP-0005", "estado": "fallida"},
+    {
+        "id": "OP-0001",
+        "estado": "fallida",
+        "momento": "2026-01-05T09:15:00-03:00",
+        "ultimo_evento": "rechazo en origen",
+        "codigos_motivo": ["AM04"],
+    },
+    {
+        "id": "OP-0002",
+        "estado": "OK",
+        "momento": "2026-01-05T10:30:00-03:00",
+        "ultimo_evento": "acreditación en destino",
+        "codigos_motivo": [],
+    },
+    {
+        "id": "OP-0003",
+        "estado": "fallida",
+        "momento": "2026-01-05T11:45:00-03:00",
+        "ultimo_evento": "rechazo en origen",
+        "codigos_motivo": ["AM04"],
+    },
+    {
+        "id": "OP-0004",
+        "estado": "fallida",
+        "momento": "2026-01-05T14:20:00-03:00",
+        "ultimo_evento": "reversa del débito",
+        "codigos_motivo": [],
+    },
+    {
+        "id": "OP-0005",
+        "estado": "fallida",
+        "momento": "2026-01-05T16:05:00-03:00",
+        "ultimo_evento": "reversa del débito",
+        "codigos_motivo": ["AC01"],
+    },
 ]
 
 
@@ -206,15 +236,25 @@ def test_caso_no_cubierto_recibe_aviso(cliente):
     }
 
 
-@pytest.mark.parametrize("ruta", RUTAS_CON_ID)
-def test_responde_en_dos_segundos_p95(cliente, ruta):
+@pytest.mark.parametrize(
+    ("ruta", "campo"),
+    [
+        ("/api/operacion", "trace"),
+        ("/api/diagnostico", "diagnostico"),
+        ("/api/operaciones", "ultimo_evento"),
+    ],
+)
+def test_responde_en_dos_segundos_p95(cliente, ruta, campo):
     duraciones = []
     for id_operacion in IDS:
         for _ in range(20):
             inicio = perf_counter()
+            # La lista ignora el ID.
             respuesta = cliente.get(ruta, params={"id": id_operacion})
             duraciones.append(perf_counter() - inicio)
             assert respuesta.status_code == 200
+            # El tiempo solo vale si la respuesta trae los datos pedidos.
+            assert f'"{campo}":' in respuesta.text
 
     # El menor tiempo que cubre al menos el 95 % de los pedidos.
     p95 = sorted(duraciones)[ceil(len(duraciones) * 0.95) - 1]
