@@ -8,3 +8,15 @@
 {"at": "2026-12-30T07:45:04Z", "idle_from": "stop", "idle_since": "2026-12-30T07:25:08Z", "record": "turn"}
 {"action": "causa ra\u00edz aprobada: 3 FR, 1 NFR, 5 AC", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FIX-001", "tier": "FIX", "timestamp": "2026-12-30T07:45:31Z", "to": "PLAN", "what": "openspec"}
 {"at": "2026-12-30T07:45:31Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FIX-001"}
+{"at": "2026-12-30T07:45:34Z", "event": "start", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2026-12-30T07:45:34Z", "event": "end", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2026-12-30T07:48:44Z", "idle_from": "last-tool", "idle_since": "2026-12-30T07:48:27Z", "record": "turn"}
+{"at": "2026-12-30T07:49:03Z", "detail": "", "key": "docs/daw/specs/fix-FIX-001.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FIX-001"}
+{"at": "2026-12-30T07:49:03Z", "file": "fix-FIX-001.md", "name": "spec-validated-09fa0fb75b25", "record": "receipt", "ticket": "FIX-001", "tier": "FIX"}
+{"at": "2026-12-30T07:49:03Z", "file": "threat-FIX-001.md", "name": "threat-validated-b9e70daf9f93", "record": "receipt", "ticket": "FIX-001", "tier": "FIX"}
+{"at": "2026-12-30T07:49:04Z", "idle_from": "last-tool", "idle_since": "2026-12-30T07:49:04Z", "record": "turn"}
+{"at": "2026-12-30T08:03:56Z", "idle_from": "stop", "idle_since": "2026-12-30T07:49:19Z", "record": "turn"}
+{"at": "2026-12-30T08:05:44Z", "idle_from": "stop", "idle_since": "2026-12-30T08:04:04Z", "record": "turn"}
+{"at": "2026-12-30T08:27:22Z", "idle_from": "stop", "idle_since": "2026-12-30T08:05:48Z", "record": "turn"}
+{"action": "plan de correcci\u00f3n y Threat Model aprobados; W-SPEC-02 aceptada", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FIX-001", "tier": "FIX", "timestamp": "2026-12-30T08:27:38Z", "to": "CODE", "what": "openspec"}
+{"at": "2026-12-30T08:27:38Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-001"}

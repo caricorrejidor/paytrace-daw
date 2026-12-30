@@ -1,9 +1,11 @@
 {
   "tier": "FIX",
-  "phase": "PLAN",
+  "phase": "CODE",
   "autonomy": "assisted",
   "gates": {
-    "define": true
+    "define": true,
+    "spec": true,
+    "threat": true
   },
   "history": [
     {
@@ -29,6 +31,16 @@
       "from": "DEFINE",
       "to": "PLAN",
       "action": "causa raíz aprobada: 3 FR, 1 NFR, 5 AC",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-001",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T08:27:38Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "plan de corrección y Threat Model aprobados; W-SPEC-02 aceptada",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FIX",
       "ticket": "FIX-001",
