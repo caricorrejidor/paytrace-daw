@@ -66,3 +66,24 @@
 {"at": "2026-12-30T10:47:57Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "5a6ceb3f4eff3759df121f79cfd9b7b9b32cc8d82e7d2091571316b2385cfe1f", "ticket": "FEAT-003"}
 {"at": "2026-12-30T10:49:33Z", "block": "2/3", "phase": "CODE", "record": "block", "ticket": "FEAT-003"}
 {"at": "2026-12-30T10:49:33Z", "digest": "3a89a67a2323", "name": "review-block-2.md", "record": "evidence", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:49:35Z", "detail": "", "digest": "3a89a67a2323e79bfa4cd9f208640f4029e91114e9491bacac590b90722b4506", "key": "block 2", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:49:35Z", "event": "start", "name": "daw-implementer", "record": "subagent"}
+{"at": "2026-12-30T10:49:36Z", "event": "end", "name": "daw-implementer", "record": "subagent"}
+{"at": "2026-12-30T10:51:02Z", "file": "test-red-3.json", "name": "test-red-3.json", "record": "receipt", "sha256": "09670e10cabf3fe0f951952089c1f233ff30e1d7b3f5089079915853164abbe2", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:53:36Z", "idle_from": "last-tool", "idle_since": "2026-12-30T10:53:21Z", "record": "turn"}
+{"at": "2026-12-30T10:53:45Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T10:53:48Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T10:53:49Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T10:53:49Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T10:54:05Z", "file": "test-green-3.json", "name": "test-green-3.json", "record": "receipt", "sha256": "e394edfec4ecd00c989f64b579e6ddf6cdd656aeaa03451e6adb59bc548761c0", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:54:05Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "44b62e8578ae8060cf76d83077ce7dc0a0362850e8146ca6129f5c17b229c4c5", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:56:13Z", "idle_from": "last-tool", "idle_since": "2026-12-30T10:55:56Z", "record": "turn"}
+{"at": "2026-12-30T10:58:36Z", "idle_from": "last-tool", "idle_since": "2026-12-30T10:58:15Z", "record": "turn"}
+{"at": "2026-12-30T10:59:31Z", "file": "test-green-3.json", "name": "test-green-3.json", "record": "receipt", "sha256": "10325b83d6d9dbcf5ae6f26e460c55fc5a21141206349cb433eeb5f6b6b158c9", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:59:31Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "e54291bb618b692336f66c6d75f99c33b31dd8fba9820fcc21d6edf2ccace56f", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:59:44Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "ea8900da33db9ad67fef97bafadec356525d36ed75cff3a2dee570af22d36689", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:59:44Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "8e561731b548944fabe1ec1c7e6a3d1eec1d0f114e090ae55d507d4bfdd180cf", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:00:01Z", "file": "test-green-2.json", "name": "test-green-2.json", "record": "receipt", "sha256": "84c10a56972dbc9bcc7e5f5ae4664d5fd824465670513a9b9541cedd8292097d", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:00:01Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "3acaee5452769bed5695ab1c8a652c555d6f1d20582da3f1e765c581b59a0c0e", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:00:35Z", "block": "3/3", "phase": "CODE", "record": "block", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:00:35Z", "digest": "f8a96d8133ce", "name": "review-block-3.md", "record": "evidence", "ticket": "FEAT-003"}

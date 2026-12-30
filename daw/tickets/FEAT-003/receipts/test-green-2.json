@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T10:47:57Z",
+  "at": "2026-12-30T11:00:01Z",
   "block": 2,
   "block_run": {
     "argv": [
@@ -19,7 +19,7 @@
       "tests/test_pruebas.py::test_lcov_con_funciones_compatibles",
       "tests/test_pruebas.py::test_ejecutar_procesos_reales"
     ],
-    "duration_s": 0.99,
+    "duration_s": 1.697,
     "exit_code": 0
   },
   "command": "uv run --locked pytest --cov-report=lcov:coverage/lcov.info",
@@ -31,15 +31,15 @@
       "pytest",
       "--cov-report=lcov:coverage/lcov.info"
     ],
-    "duration_s": 12.874,
+    "duration_s": 14.76,
     "exit_code": 0
   },
   "production": {
     ".daw/config.yml": "3f2b5f8eb3230a6b99aed77b1e98eb838862444199797574960d93bea0d5d519",
-    ".github/workflows/ci.yml": null,
+    ".github/workflows/ci.yml": "5f6309ef1d9843fe37645943a4cf4abe01105d0d84ca35e6927fcf27680f8eb5",
     ".gitignore": "017bfa24d46381e7e27c5ae216145e4412458626f5a4b7c20a39293a6cf7ee2e",
-    "AGENTS.md": "5197af9b95b6a36b7356ee415813038f34a9472740dfa4ade058ba8c1b327b68",
-    "README.md": "9bc70200272bd40d0cc4b0b38207e9a5e3f506d9d01283a78aea8875e34c39db",
+    "AGENTS.md": "22247ee8ce86e3331c2ef7f01b860d05f53f0e45f5529157394d175c8b564093",
+    "README.md": "7b9c272294edd30711cdb4e1433f82d1256ce106a976e8b4ce2294da2b7e0b78",
     "frontend/.oxlintrc.json": "2bfac0095da237e641a44c7838ec9c064b49b3349114a4e42c7290033dcf6da8",
     "frontend/package-lock.json": "bc29d7da8b7fc53a759dd89b499c9a6304921783d1f33a622d671c2ea6b08c64",
     "frontend/package.json": "0daef094b7f7399a5aa9e3fe1368293c3179778570388ef9c3791e19afa0dce0",
