@@ -3,3 +3,8 @@
 {"action": "FIX: corrige un incumplimiento de licencias sin cambiar la aplicaci\u00f3n", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLASSIFY", "ticket": "FIX-001", "tier": "FIX", "timestamp": "2026-12-30T07:24:00Z", "to": "DEFINE", "what": "openspec"}
 {"at": "2026-12-30T07:24:01Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FIX-001"}
 {"at": "2026-12-30T07:24:01Z", "digest": "46b7f11dd8bb", "name": "context-check-FIX-001.md", "record": "evidence", "ticket": "FIX-001"}
+{"at": "2026-12-30T07:24:51Z", "detail": "", "key": "docs/daw/specs/rca-FIX-001.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FIX-001"}
+{"at": "2026-12-30T07:24:51Z", "file": "rca-FIX-001.md", "name": "prd-validated-9e1e40940dc4", "record": "receipt", "ticket": "FIX-001", "tier": "FIX"}
+{"at": "2026-12-30T07:45:04Z", "idle_from": "stop", "idle_since": "2026-12-30T07:25:08Z", "record": "turn"}
+{"action": "causa ra\u00edz aprobada: 3 FR, 1 NFR, 5 AC", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FIX-001", "tier": "FIX", "timestamp": "2026-12-30T07:45:31Z", "to": "PLAN", "what": "openspec"}
+{"at": "2026-12-30T07:45:31Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FIX-001"}

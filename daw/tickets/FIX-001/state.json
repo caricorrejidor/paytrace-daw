@@ -1,8 +1,10 @@
 {
   "tier": "FIX",
-  "phase": "DEFINE",
+  "phase": "PLAN",
   "autonomy": "assisted",
-  "gates": {},
+  "gates": {
+    "define": true
+  },
   "history": [
     {
       "timestamp": "2026-12-30T07:21:48Z",
@@ -17,6 +19,16 @@
       "from": "CLASSIFY",
       "to": "DEFINE",
       "action": "FIX: corrige un incumplimiento de licencias sin cambiar la aplicación",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-001",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T07:45:31Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "causa raíz aprobada: 3 FR, 1 NFR, 5 AC",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FIX",
       "ticket": "FIX-001",
