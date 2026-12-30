@@ -20,3 +20,14 @@
 {"at": "2026-12-30T08:27:22Z", "idle_from": "stop", "idle_since": "2026-12-30T08:05:48Z", "record": "turn"}
 {"action": "plan de correcci\u00f3n y Threat Model aprobados; W-SPEC-02 aceptada", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FIX-001", "tier": "FIX", "timestamp": "2026-12-30T08:27:38Z", "to": "CODE", "what": "openspec"}
 {"at": "2026-12-30T08:27:38Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-001"}
+{"at": "2026-12-30T08:28:58Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T08:29:01Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T08:29:06Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T08:29:06Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T08:29:32Z", "idle_from": "stop", "idle_since": "2026-12-30T08:29:22Z", "record": "turn"}
+{"at": "2026-12-30T08:30:12Z", "idle_from": "last-tool", "idle_since": "2026-12-30T08:29:57Z", "record": "turn"}
+{"at": "2026-12-30T08:30:58Z", "file": "tests-FIX-001.md", "name": "tests-validated-7a7d1619ce8c", "record": "receipt", "ticket": "FIX-001", "tier": "FIX"}
+{"asof": "2026-12-30", "at": "2026-12-30T08:30:59Z", "file": "sast-FIX-001.md", "name": "sast-validated-f589519c5210", "record": "receipt", "ticket": "FIX-001", "tier": "FIX"}
+{"at": "2026-12-30T08:50:47Z", "idle_from": "stop", "idle_since": "2026-12-30T08:31:15Z", "record": "turn"}
+{"action": "implementaci\u00f3n, tests y SAST aprobados: 194 tests en verde", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-001", "tier": "FIX", "timestamp": "2026-12-30T08:51:11Z", "to": "VERIFY", "what": "openspec"}
+{"at": "2026-12-30T08:51:11Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FIX-001"}

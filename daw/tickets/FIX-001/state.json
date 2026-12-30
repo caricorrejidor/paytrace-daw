@@ -1,11 +1,13 @@
 {
   "tier": "FIX",
-  "phase": "CODE",
+  "phase": "VERIFY",
   "autonomy": "assisted",
   "gates": {
     "define": true,
     "spec": true,
-    "threat": true
+    "threat": true,
+    "tests": true,
+    "sast": true
   },
   "history": [
     {
@@ -41,6 +43,16 @@
       "from": "PLAN",
       "to": "CODE",
       "action": "plan de corrección y Threat Model aprobados; W-SPEC-02 aceptada",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-001",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T08:51:11Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "implementación, tests y SAST aprobados: 194 tests en verde",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FIX",
       "ticket": "FIX-001",
