@@ -1,13 +1,14 @@
 {
   "tier": "FIX",
-  "phase": "VERIFY",
+  "phase": "CLOSEOUT",
   "autonomy": "assisted",
   "gates": {
     "define": true,
     "spec": true,
     "threat": true,
     "tests": true,
-    "sast": true
+    "sast": true,
+    "verify": true
   },
   "history": [
     {
@@ -53,6 +54,16 @@
       "from": "CODE",
       "to": "VERIFY",
       "action": "implementación, tests y SAST aprobados: 194 tests en verde",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-001",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T09:12:51Z",
+      "from": "VERIFY",
+      "to": "CLOSEOUT",
+      "action": "verificación independiente aprobada: 5 de 5 criterios y 194 tests",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FIX",
       "ticket": "FIX-001",
