@@ -1,0 +1,5 @@
+{"at": "2026-12-30T07:24:00Z", "digest": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738", "file": "config-FIX-001.json", "name": "config-FIX-001.json", "record": "receipt", "ticket": "FIX-001"}
+{"action": "clasificar: licencias y atribuciones de DAW y mejora del .gitignore antes de publicar", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "IDLE", "ticket": "FIX-001", "timestamp": "2026-12-30T07:21:48Z", "to": "CLASSIFY"}
+{"action": "FIX: corrige un incumplimiento de licencias sin cambiar la aplicaci\u00f3n", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLASSIFY", "ticket": "FIX-001", "tier": "FIX", "timestamp": "2026-12-30T07:24:00Z", "to": "DEFINE", "what": "openspec"}
+{"at": "2026-12-30T07:24:01Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FIX-001"}
+{"at": "2026-12-30T07:24:01Z", "digest": "46b7f11dd8bb", "name": "context-check-FIX-001.md", "record": "evidence", "ticket": "FIX-001"}

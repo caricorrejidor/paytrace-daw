@@ -1,0 +1,33 @@
+{
+  "tier": "FIX",
+  "phase": "DEFINE",
+  "autonomy": "assisted",
+  "gates": {},
+  "history": [
+    {
+      "timestamp": "2026-12-30T07:21:48Z",
+      "from": "IDLE",
+      "to": "CLASSIFY",
+      "action": "clasificar: licencias y atribuciones de DAW y mejora del .gitignore antes de publicar",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "ticket": "FIX-001"
+    },
+    {
+      "timestamp": "2026-12-30T07:24:00Z",
+      "from": "CLASSIFY",
+      "to": "DEFINE",
+      "action": "FIX: corrige un incumplimiento de licencias sin cambiar la aplicación",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-001",
+      "what": "openspec"
+    }
+  ],
+  "config": {
+    "workspace_sha": null,
+    "digest": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+  },
+  "what": "openspec",
+  "ticket": "FIX-001",
+  "title": "Incorporar licencias y atribuciones de terceros y ampliar el .gitignore"
+}
