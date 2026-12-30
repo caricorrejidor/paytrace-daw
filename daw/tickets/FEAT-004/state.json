@@ -1,8 +1,10 @@
 {
   "tier": "FEATURE",
-  "phase": "DEFINE",
+  "phase": "PLAN",
   "autonomy": "minimal",
-  "gates": {},
+  "gates": {
+    "define": true
+  },
   "history": [
     {
       "timestamp": "2026-12-30T11:35:28Z",
@@ -145,6 +147,17 @@
       "from": "PLAN",
       "to": "DEFINE",
       "action": "corrective loop: AC-01 y AC-06 citan rotulos que cambian por H1 y H3",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T15:51:38Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "requisitos corregidos con los veredictos de la review y revalidados",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-004",

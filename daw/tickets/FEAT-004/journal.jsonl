@@ -106,3 +106,7 @@
 {"action": "corrective loop: AC-01 y AC-06 citan rotulos que cambian por H1 y H3", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2026-12-30T15:50:44Z", "to": "DEFINE", "what": "openspec"}
 {"at": "2026-12-30T15:50:44Z", "gates": ["define"], "phase": "DEFINE", "record": "spent", "ticket": "FEAT-004"}
 {"at": "2026-12-30T15:50:44Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-004"}
+{"at": "2026-12-30T15:51:04Z", "detail": "", "key": "openspec/changes/feat-004-bandeja-investigacion", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-004"}
+{"at": "2026-12-30T15:51:04Z", "file": "proposal.md", "name": "prd-validated-2045b7a2bb6e", "openspec": "openspec/changes/feat-004-bandeja-investigacion", "record": "receipt", "ticket": "FEAT-004", "tier": "FEATURE"}
+{"action": "requisitos corregidos con los veredictos de la review y revalidados", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2026-12-30T15:51:38Z", "to": "PLAN", "what": "openspec"}
+{"at": "2026-12-30T15:51:38Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-004"}
