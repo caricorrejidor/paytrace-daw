@@ -1,13 +1,13 @@
 ```
 /daw-verify-module docs/daw/reports/verify-FEAT-004.md — PASSED
 ────────────────────────────────────────────────────────────────
-  ✅ F-VER-01: all 11 AC from the change carry a passing verdict
-  ✅ F-VER-02: all 2 spec block(s) are accounted for
-  ✅ F-VER-06: all 21 test(s) the spec promised are reported
+  ✅ F-VER-01: all 12 AC from the change carry a passing verdict
+  ✅ F-VER-02: all 3 spec block(s) are accounted for
+  ✅ F-VER-06: all 25 test(s) the spec promised are reported
   ✅ F-VER-03: line, branch, function coverage all measured from the coverage report and ≥ 80%
   ✅ F-VER-04: the report names sad-path testing
   ✅ F-VER-05: lint / type check reported and clean
-  ✅ F-VER-07: every block (2) has a green receipt, fresh against the production files
+  ✅ F-VER-07: every block (3) has a green receipt, fresh against the production files
   ⚠️ F-VER-08: the merge base was not measured (`uv` exited 127: the command could not start (Using CPython 3.12.16
 Creating virtual environment at: .venv
 warning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.
