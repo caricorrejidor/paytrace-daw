@@ -7,3 +7,19 @@
 {"at": "2026-12-30T10:25:49Z", "file": "proposal.md", "name": "prd-validated-bd5225caf84b", "openspec": "openspec/changes/feat-003-ci-github-actions", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
 {"action": "requisitos validados: 9 reglas, 0 fallas", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T10:25:58Z", "to": "PLAN", "what": "openspec"}
 {"at": "2026-12-30T10:25:58Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:29:08Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T10:29:08Z", "event": "start", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2026-12-30T10:29:09Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T10:29:09Z", "event": "end", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2026-12-30T10:29:14Z", "detail": "\u274c F-SPEC-02: AC from the change named by no test: AC-02", "key": "docs/daw/specs/spec-FEAT-003.md", "outcome": "failed", "record": "attempt", "scope": "gate", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:29:14Z", "file": "threat-FEAT-003.md", "name": "threat-validated-3581db719e89", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"at": "2026-12-30T10:30:43Z", "idle_from": "last-tool", "idle_since": "2026-12-30T10:30:40Z", "record": "turn"}
+{"at": "2026-12-30T10:31:15Z", "idle_from": "last-tool", "idle_since": "2026-12-30T10:30:48Z", "record": "turn"}
+{"at": "2026-12-30T10:31:57Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-003.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:31:57Z", "file": "spec-FEAT-003.md", "name": "spec-validated-3a6380321b07", "openspec": "openspec/changes/feat-003-ci-github-actions", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"at": "2026-12-30T10:31:57Z", "file": "threat-FEAT-003.md", "name": "threat-validated-26c54d684203", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"at": "2026-12-30T10:32:15Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-003.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:32:15Z", "file": "spec-FEAT-003.md", "name": "spec-validated-fc9d816aa9e2", "openspec": "openspec/changes/feat-003-ci-github-actions", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"at": "2026-12-30T10:32:15Z", "file": "threat-FEAT-003.md", "name": "threat-validated-26c54d684203", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"action": "spec validada: 15 reglas; modelo de amenazas: 5 riesgos mitigados", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T10:32:24Z", "to": "CODE", "what": "openspec"}
+{"at": "2026-12-30T10:32:24Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-003"}
