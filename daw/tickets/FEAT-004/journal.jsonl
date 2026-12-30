@@ -1,0 +1,5 @@
+{"at": "2026-12-30T12:54:25Z", "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401", "file": "config-FEAT-004.json", "name": "config-FEAT-004.json", "record": "receipt", "ticket": "FEAT-004"}
+{"action": "clasificar: bandeja de investigaci\u00f3n de transferencias (M7, L9)", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "IDLE", "ticket": "FEAT-004", "timestamp": "2026-12-30T11:35:28Z", "to": "CLASSIFY"}
+{"action": "FEATURE: funcionalidad visible y cambio de API; minimal a pedido de la usuaria", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLASSIFY", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2026-12-30T12:54:25Z", "to": "DEFINE", "what": "openspec"}
+{"at": "2026-12-30T12:54:26Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-004"}
+{"at": "2026-12-30T12:54:26Z", "digest": "8f46cdf9a242", "name": "context-check-FEAT-004.md", "record": "evidence", "ticket": "FEAT-004"}

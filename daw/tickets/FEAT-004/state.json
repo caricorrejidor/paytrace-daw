@@ -1,0 +1,34 @@
+{
+  "tier": "FEATURE",
+  "phase": "DEFINE",
+  "autonomy": "minimal",
+  "gates": {},
+  "history": [
+    {
+      "timestamp": "2026-12-30T11:35:28Z",
+      "from": "IDLE",
+      "to": "CLASSIFY",
+      "action": "clasificar: bandeja de investigación de transferencias (M7, L9)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "ticket": "FEAT-004"
+    },
+    {
+      "timestamp": "2026-12-30T12:54:25Z",
+      "from": "CLASSIFY",
+      "to": "DEFINE",
+      "action": "FEATURE: funcionalidad visible y cambio de API; minimal a pedido de la usuaria",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    }
+  ],
+  "config": {
+    "workspace_sha": null,
+    "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401"
+  },
+  "what": "openspec",
+  "ticket": "FEAT-004",
+  "title": "Bandeja de investigación de transferencias"
+}
