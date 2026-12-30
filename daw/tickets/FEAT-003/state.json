@@ -1,0 +1,34 @@
+{
+  "tier": "FEATURE",
+  "phase": "DEFINE",
+  "autonomy": "minimal",
+  "gates": {},
+  "history": [
+    {
+      "timestamp": "2026-12-30T10:24:35Z",
+      "from": "IDLE",
+      "to": "CLASSIFY",
+      "action": "clasificar: integración continua en GitHub Actions (M7, L5)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "ticket": "FEAT-003"
+    },
+    {
+      "timestamp": "2026-12-30T10:25:15Z",
+      "from": "CLASSIFY",
+      "to": "DEFINE",
+      "action": "FEATURE: infraestructura de CI y dependencias de calidad; minimal a pedido de la usuaria",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    }
+  ],
+  "config": {
+    "workspace_sha": null,
+    "digest": "f0d87085b72849d2d5fa6e464bac9ade664162dff9c7732baea6f57be66b12cd"
+  },
+  "what": "openspec",
+  "ticket": "FEAT-003",
+  "title": "Integración continua en GitHub Actions"
+}

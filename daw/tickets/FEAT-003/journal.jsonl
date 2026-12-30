@@ -1,0 +1,5 @@
+{"at": "2026-12-30T10:25:15Z", "digest": "f0d87085b72849d2d5fa6e464bac9ade664162dff9c7732baea6f57be66b12cd", "file": "config-FEAT-003.json", "name": "config-FEAT-003.json", "record": "receipt", "ticket": "FEAT-003"}
+{"action": "clasificar: integraci\u00f3n continua en GitHub Actions (M7, L5)", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "IDLE", "ticket": "FEAT-003", "timestamp": "2026-12-30T10:24:35Z", "to": "CLASSIFY"}
+{"action": "FEATURE: infraestructura de CI y dependencias de calidad; minimal a pedido de la usuaria", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLASSIFY", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T10:25:15Z", "to": "DEFINE", "what": "openspec"}
+{"at": "2026-12-30T10:25:15Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:25:15Z", "digest": "082be1a34e94", "name": "context-check-FEAT-003.md", "record": "evidence", "ticket": "FEAT-003"}
