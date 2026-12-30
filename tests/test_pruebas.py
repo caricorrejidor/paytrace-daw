@@ -2,6 +2,7 @@ import json
 import runpy
 import sys
 from importlib import import_module
+from inspect import signature
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
 from typing import Any
@@ -379,3 +380,5 @@ def test_suite_colgada_termina_con_error(tmp_path: Path) -> None:
     assert resultado.codigo != 0
     assert "último test" in resultado.salida
     assert "Se cortó a los 2 segundos" in resultado.salida
+    # El CI corta a los 10 minutos: el límite propio tiene que llegar antes.
+    assert signature(pruebas.ejecutar).parameters["limite"].default < 600
