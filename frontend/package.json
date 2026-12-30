@@ -9,7 +9,9 @@
   "scripts": {
     "start": "npm ci --ignore-scripts --prefer-offline && npm run build && uv run --directory .. --locked uvicorn app.main:app --host 127.0.0.1 --port 8000",
     "build": "tsc && vite build",
-    "test": "vitest run --coverage"
+    "test": "vitest run --coverage",
+    "lint": "oxlint --deny-warnings",
+    "typecheck": "tsc"
   },
   "dependencies": {
     "react": "19.3.1",
@@ -23,6 +25,7 @@
     "@vitejs/plugin-react": "6.4.0",
     "@vitest/coverage-v8": "5.1.2",
     "jsdom": "31.3.0",
+    "oxlint": "1.100.0",
     "typescript": "7.1.2",
     "vite": "8.4.6",
     "vitest": "5.1.2"

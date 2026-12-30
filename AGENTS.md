@@ -25,11 +25,12 @@ Todos los datos son simulados.
 | Framework | FastAPI + Uvicorn |
 | Database | N/A - memoria y archivos JSON |
 | Test runner | Pytest + HTTPX |
-| Linter / formatter | Ruff (por incorporar) |
+| Linter / formatter | Ruff como linter; el formato no se controla |
 | Package manager | uv |
 | Frontend | React + TypeScript + Vite, compilado y servido por FastAPI |
 | Frontend runtime | Node 22 (desde 22.22.2), 24 (desde 24.15) o 26 en adelante, solo para compilar y probar |
 | Frontend test runner | Vitest + Testing Library |
+| Frontend linter | Oxlint |
 | Frontend package manager | npm |
 | Deployment | Docker Compose (por implementar) |
 
@@ -40,8 +41,11 @@ Todos los datos son simulados.
 | Coverage floor — line | 80% |
 | Coverage floor — branch | 80% |
 | Coverage floor — function | 80% |
-| How the suite is run | `uv run pytest` |
+| How both suites are run | `uv run --locked python scripts/pruebas.py` |
+| How the suite is run | `uv run --locked pytest` |
 | How the frontend suite is run | `npm --prefix frontend test` |
+| How style is checked | `uv run --locked ruff check .` y `npm --prefix frontend run lint` |
+| How frontend types are checked | `npm --prefix frontend run typecheck` |
 | What a skipped test owes | Motivo documentado |
 
 Configurar y verificar la medición de cobertura antes
@@ -49,7 +53,8 @@ de evaluar el cumplimiento de los umbrales.
 
 ## Architecture conventions
 
-- **Folder structure:** `app/`, `tests/` y `frontend/`.
+- **Folder structure:** `app/`, `tests/`, `frontend/`,
+  `scripts/` y `.github/`.
 - **Layer separation:** API, diagnóstico, simulación,
   almacenamiento y dominio.
 - **Error handling:** errores explícitos, sin ocultar fallos.

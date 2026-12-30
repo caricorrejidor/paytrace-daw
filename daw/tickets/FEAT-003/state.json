@@ -1,0 +1,126 @@
+{
+  "tier": "FEATURE",
+  "phase": "CLOSEOUT",
+  "autonomy": "minimal",
+  "gates": {
+    "define": true,
+    "spec": true,
+    "threat": true,
+    "tests": true,
+    "sast": true,
+    "verify": true,
+    "commit": true
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-30T10:24:35Z",
+      "from": "IDLE",
+      "to": "CLASSIFY",
+      "action": "clasificar: integración continua en GitHub Actions (M7, L5)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "ticket": "FEAT-003"
+    },
+    {
+      "timestamp": "2026-12-30T10:25:15Z",
+      "from": "CLASSIFY",
+      "to": "DEFINE",
+      "action": "FEATURE: infraestructura de CI y dependencias de calidad; minimal a pedido de la usuaria",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T10:25:58Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "requisitos validados: 9 reglas, 0 fallas",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T10:32:24Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec validada: 15 reglas; modelo de amenazas: 5 riesgos mitigados",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T10:38:22Z",
+      "from": "CODE",
+      "to": "PLAN",
+      "action": "corrección: el reporte LCOV de Python necesita el formato de funciones que lee DAW (Block 2)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T10:38:42Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec corregida y revalidada: formato LCOV de funciones (Block 2)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T11:01:36Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "277 tests aprobados, cobertura 100 % y SAST sin hallazgos",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T11:12:15Z",
+      "from": "VERIFY",
+      "to": "CLOSEOUT",
+      "action": "verificación independiente aprobada: 7 AC, 3 bloques, 8 reglas",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T11:12:18Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: commit",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-003"
+    }
+  ],
+  "config": {
+    "workspace_sha": null,
+    "digest": "f0d87085b72849d2d5fa6e464bac9ade664162dff9c7732baea6f57be66b12cd"
+  },
+  "what": "openspec",
+  "ticket": "FEAT-003",
+  "title": "Integración continua en GitHub Actions",
+  "owner": {
+    "who": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+    "session": "e3c8fccf-c344-4e21-9acf-9a21ac45f423",
+    "host": "DESKTOP-BTKDDUU",
+    "pid": 132743,
+    "pid_started": "1798626157",
+    "taken_at": "2026-12-30T10:25:40Z"
+  },
+  "block": "3/3"
+}

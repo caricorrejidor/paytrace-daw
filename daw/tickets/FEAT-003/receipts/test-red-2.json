@@ -1,0 +1,84 @@
+{
+  "at": "2026-12-30T10:40:58Z",
+  "block": 2,
+  "command": "uv run --locked pytest --cov-report=lcov:coverage/lcov.info",
+  "duration_s": 8.043,
+  "exit_code": 1,
+  "failing": [
+    "tests/test_pruebas.py::test_reporte_conjunto_con_ambas_partes",
+    "tests/test_pruebas.py::test_reparto_de_tests_elegidos",
+    "tests/test_pruebas.py::test_suite_fallida_termina_con_error",
+    "tests/test_pruebas.py::test_cobertura_insuficiente_rechazada",
+    "tests/test_pruebas.py::test_dependencias_de_pantalla_faltantes",
+    "tests/test_pruebas.py::test_reporte_faltante_es_error",
+    "tests/test_pruebas.py::test_identificador_invalido_rechazado",
+    "tests/test_pruebas.py::test_elegido_inexistente_es_error",
+    "tests/test_pruebas.py::test_lcov_con_funciones_compatibles",
+    "tests/test_pruebas.py::test_ejecutar_procesos_reales"
+  ],
+  "result": "red",
+  "runs": [
+    {
+      "duration_s": 1.004,
+      "exit_code": 1,
+      "test": "tests/test_pruebas.py::test_reporte_conjunto_con_ambas_partes"
+    },
+    {
+      "duration_s": 0.785,
+      "exit_code": 1,
+      "test": "tests/test_pruebas.py::test_reparto_de_tests_elegidos"
+    },
+    {
+      "duration_s": 0.717,
+      "exit_code": 1,
+      "test": "tests/test_pruebas.py::test_suite_fallida_termina_con_error"
+    },
+    {
+      "duration_s": 0.742,
+      "exit_code": 1,
+      "test": "tests/test_pruebas.py::test_cobertura_insuficiente_rechazada"
+    },
+    {
+      "duration_s": 0.766,
+      "exit_code": 1,
+      "test": "tests/test_pruebas.py::test_dependencias_de_pantalla_faltantes"
+    },
+    {
+      "duration_s": 0.673,
+      "exit_code": 1,
+      "test": "tests/test_pruebas.py::test_reporte_faltante_es_error"
+    },
+    {
+      "duration_s": 1.041,
+      "exit_code": 1,
+      "test": "tests/test_pruebas.py::test_identificador_invalido_rechazado"
+    },
+    {
+      "duration_s": 0.831,
+      "exit_code": 1,
+      "test": "tests/test_pruebas.py::test_elegido_inexistente_es_error"
+    },
+    {
+      "duration_s": 0.694,
+      "exit_code": 1,
+      "test": "tests/test_pruebas.py::test_lcov_con_funciones_compatibles"
+    },
+    {
+      "duration_s": 0.79,
+      "exit_code": 1,
+      "test": "tests/test_pruebas.py::test_ejecutar_procesos_reales"
+    }
+  ],
+  "selection": [
+    "tests/test_pruebas.py::test_reporte_conjunto_con_ambas_partes",
+    "tests/test_pruebas.py::test_reparto_de_tests_elegidos",
+    "tests/test_pruebas.py::test_suite_fallida_termina_con_error",
+    "tests/test_pruebas.py::test_cobertura_insuficiente_rechazada",
+    "tests/test_pruebas.py::test_dependencias_de_pantalla_faltantes",
+    "tests/test_pruebas.py::test_reporte_faltante_es_error",
+    "tests/test_pruebas.py::test_identificador_invalido_rechazado",
+    "tests/test_pruebas.py::test_elegido_inexistente_es_error",
+    "tests/test_pruebas.py::test_lcov_con_funciones_compatibles",
+    "tests/test_pruebas.py::test_ejecutar_procesos_reales"
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "at": "2026-12-30T10:35:42Z",
+  "command": "uv run --locked pytest --cov-report=lcov:coverage/lcov.info",
+  "line": 100.0,
+  "report_path": "coverage/lcov.info",
+  "sha": "abed280d86c9944e51c8d577f5b8bb36e7762291"
+}

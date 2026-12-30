@@ -37,20 +37,38 @@ Para detener la aplicación, presioná `Ctrl+C` en esa terminal.
 
 ## Tests
 
-Servidor y diagnóstico:
-
-```bash
-uv run pytest
-```
-
-Pantalla. Si todavía no iniciaste la aplicación, instalá antes las dependencias con el primer comando:
+Si todavía no iniciaste la aplicación, instalá antes las dependencias de la pantalla:
 
 ```bash
 npm --prefix frontend ci --ignore-scripts
-npm --prefix frontend test
 ```
 
-Los dos muestran la cobertura.
+Este comando corre los tests del servidor y de la pantalla, y muestra la cobertura de cada parte:
+
+```bash
+uv run --locked python scripts/pruebas.py
+```
+
+Termina con error si falla un test o si la cobertura de una de las partes es menor al 80 %. El reporte
+conjunto queda en `coverage/lcov.info`.
+
+Para correr una sola parte, agregá `--parte servidor` o `--parte pantalla`.
+
+## Controles de cada Pull Request
+
+GitHub Actions está configurado para ejecutar cinco controles en cada Pull Request y en cada
+actualización de `main`. Podés correr los mismos en tu equipo, desde la raíz del proyecto y con las
+dependencias de la pantalla instaladas:
+
+| Control | Comando |
+|---|---|
+| Tests y cobertura del servidor | `uv run --locked python scripts/pruebas.py --parte servidor` |
+| Tests y cobertura de la pantalla | `npm --prefix frontend test` |
+| Estilo | `uv run --locked ruff check .` y `npm --prefix frontend run lint` |
+| Tipos | `npm --prefix frontend run typecheck` |
+| Compilación | `npm --prefix frontend run build` |
+
+La configuración está en `.github/workflows/ci.yml`.
 
 ## Problemas frecuentes
 
@@ -69,6 +87,8 @@ Los dos muestran la cobertura.
 app/        API, diagnóstico, dominio y datos simulados (Python)
 frontend/   Pantalla (React, TypeScript y Vite)
 tests/      Tests de Python
+scripts/    Comando que corre todos los tests
+.github/    Controles de cada Pull Request
 docs/       Decisiones, especificaciones y reportes
 openspec/   Requisitos de cada cambio
 ```

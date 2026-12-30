@@ -1,0 +1,12 @@
+# DAW's settings for this project, validated against daw/config.schema.json.
+# Written by /daw-init; edit it between tickets, never during one.
+version: 2
+tests:
+  local:
+    command: "uv run --locked pytest --cov-report=lcov:coverage/lcov.info"
+    select: "{tests}"
+    paths: ["tests/**", "**/test_*.py", "**/*_test.py"]
+  coverage:
+    report: "coverage/lcov.info"
+    format: lcov
+    floor: 80

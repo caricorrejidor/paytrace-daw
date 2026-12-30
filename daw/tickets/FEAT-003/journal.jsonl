@@ -1,0 +1,108 @@
+{"at": "2026-12-30T10:25:15Z", "digest": "f0d87085b72849d2d5fa6e464bac9ade664162dff9c7732baea6f57be66b12cd", "file": "config-FEAT-003.json", "name": "config-FEAT-003.json", "record": "receipt", "ticket": "FEAT-003"}
+{"action": "clasificar: integraci\u00f3n continua en GitHub Actions (M7, L5)", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "IDLE", "ticket": "FEAT-003", "timestamp": "2026-12-30T10:24:35Z", "to": "CLASSIFY"}
+{"action": "FEATURE: infraestructura de CI y dependencias de calidad; minimal a pedido de la usuaria", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLASSIFY", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T10:25:15Z", "to": "DEFINE", "what": "openspec"}
+{"at": "2026-12-30T10:25:15Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:25:15Z", "digest": "082be1a34e94", "name": "context-check-FEAT-003.md", "record": "evidence", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:25:49Z", "detail": "", "key": "openspec/changes/feat-003-ci-github-actions", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:25:49Z", "file": "proposal.md", "name": "prd-validated-bd5225caf84b", "openspec": "openspec/changes/feat-003-ci-github-actions", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"action": "requisitos validados: 9 reglas, 0 fallas", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T10:25:58Z", "to": "PLAN", "what": "openspec"}
+{"at": "2026-12-30T10:25:58Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:29:08Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T10:29:08Z", "event": "start", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2026-12-30T10:29:09Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T10:29:09Z", "event": "end", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2026-12-30T10:29:14Z", "detail": "\u274c F-SPEC-02: AC from the change named by no test: AC-02", "key": "docs/daw/specs/spec-FEAT-003.md", "outcome": "failed", "record": "attempt", "scope": "gate", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:29:14Z", "file": "threat-FEAT-003.md", "name": "threat-validated-3581db719e89", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"at": "2026-12-30T10:30:43Z", "idle_from": "last-tool", "idle_since": "2026-12-30T10:30:40Z", "record": "turn"}
+{"at": "2026-12-30T10:31:15Z", "idle_from": "last-tool", "idle_since": "2026-12-30T10:30:48Z", "record": "turn"}
+{"at": "2026-12-30T10:31:57Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-003.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:31:57Z", "file": "spec-FEAT-003.md", "name": "spec-validated-3a6380321b07", "openspec": "openspec/changes/feat-003-ci-github-actions", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"at": "2026-12-30T10:31:57Z", "file": "threat-FEAT-003.md", "name": "threat-validated-26c54d684203", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"at": "2026-12-30T10:32:15Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-003.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:32:15Z", "file": "spec-FEAT-003.md", "name": "spec-validated-fc9d816aa9e2", "openspec": "openspec/changes/feat-003-ci-github-actions", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"at": "2026-12-30T10:32:15Z", "file": "threat-FEAT-003.md", "name": "threat-validated-26c54d684203", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"action": "spec validada: 15 reglas; modelo de amenazas: 5 riesgos mitigados", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T10:32:24Z", "to": "CODE", "what": "openspec"}
+{"at": "2026-12-30T10:32:24Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:32:39Z", "event": "start", "name": "daw-implementer", "record": "subagent"}
+{"at": "2026-12-30T10:32:39Z", "event": "end", "name": "daw-implementer", "record": "subagent"}
+{"at": "2026-12-30T10:33:10Z", "file": "test-red-1.json", "name": "test-red-1.json", "record": "receipt", "sha256": "1e968b6e6ae36b1bb66104590445a27522361dbd2a89de26b0c84ab2c836d845", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:35:01Z", "idle_from": "last-tool", "idle_since": "2026-12-30T10:34:49Z", "record": "turn"}
+{"at": "2026-12-30T10:35:09Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T10:35:12Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T10:35:14Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T10:35:14Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T10:35:26Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "df916f7d95f467d6612ed1eebf98888a0202a85b67a04de4da6c07274259ed51", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:35:42Z", "file": "test-coverage-base.json", "name": "test-coverage-base.json", "record": "receipt", "sha256": "e9b6ce91d52600b7796df3640fdd6958238f6b0a55b9bd9bb711538cf1d4b8b9", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:35:42Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "3b36ce1b127ac72157ef663027009509d1fd76212799a875d8bca5fa4a4db5d1", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:36:24Z", "idle_from": "last-tool", "idle_since": "2026-12-30T10:36:22Z", "record": "turn"}
+{"at": "2026-12-30T10:37:41Z", "idle_from": "last-tool", "idle_since": "2026-12-30T10:37:23Z", "record": "turn"}
+{"at": "2026-12-30T10:38:02Z", "detail": "", "digest": "2d9bd07c38ed687d9cfa2063db9b06502bf796c73a4a60e2bd4d076ae81b830e", "key": "block 1", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:38:19Z", "block": "1/3", "phase": "CODE", "record": "block", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:38:19Z", "digest": "2d9bd07c38ed", "name": "review-block-1.md", "record": "evidence", "ticket": "FEAT-003"}
+{"action": "correcci\u00f3n: el reporte LCOV de Python necesita el formato de funciones que lee DAW (Block 2)", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T10:38:22Z", "to": "PLAN", "what": "openspec"}
+{"at": "2026-12-30T10:38:22Z", "block": null, "phase": "PLAN", "record": "block", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:38:22Z", "gates": ["spec", "threat"], "phase": "PLAN", "record": "spent", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:38:22Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:38:25Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-003.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:38:25Z", "file": "spec-FEAT-003.md", "name": "spec-validated-31795134a8ec", "openspec": "openspec/changes/feat-003-ci-github-actions", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"at": "2026-12-30T10:38:25Z", "file": "threat-FEAT-003.md", "name": "threat-validated-26c54d684203", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"action": "spec corregida y revalidada: formato LCOV de funciones (Block 2)", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T10:38:42Z", "to": "CODE", "what": "openspec"}
+{"at": "2026-12-30T10:38:42Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:38:45Z", "block": "1/3", "phase": "CODE", "record": "block", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:38:45Z", "digest": "2d9bd07c38ed", "name": "review-block-1.md", "record": "evidence", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:38:48Z", "event": "start", "name": "daw-implementer", "record": "subagent"}
+{"at": "2026-12-30T10:38:48Z", "event": "end", "name": "daw-implementer", "record": "subagent"}
+{"at": "2026-12-30T10:40:58Z", "file": "test-red-2.json", "name": "test-red-2.json", "record": "receipt", "sha256": "2ee902ff12a294a4e4b28e4e0558be034fb76bf9b602d1a9f28275d59a909baa", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:42:11Z", "idle_from": "last-tool", "idle_since": "2026-12-30T10:41:54Z", "record": "turn"}
+{"at": "2026-12-30T10:42:18Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T10:42:21Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T10:42:22Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T10:42:22Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T10:42:31Z", "file": "test-green-2.json", "name": "test-green-2.json", "record": "receipt", "sha256": "363b6b1fa3663fb515d12c4b784b08c148ec1cb29b3d303f3280dff50c0618b3", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:42:31Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "2c1a7f987242fb384885b1965eb77102add3b395bdd1221077c45ae9756d582f", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:44:52Z", "idle_from": "last-tool", "idle_since": "2026-12-30T10:44:42Z", "record": "turn"}
+{"at": "2026-12-30T10:46:34Z", "idle_from": "last-tool", "idle_since": "2026-12-30T10:46:15Z", "record": "turn"}
+{"at": "2026-12-30T10:47:57Z", "file": "test-green-2.json", "name": "test-green-2.json", "record": "receipt", "sha256": "016ee25bf47579f30e142fb4bc5964c7fad7b7a2bcd5622e41d91f27250583ad", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:47:57Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "5a6ceb3f4eff3759df121f79cfd9b7b9b32cc8d82e7d2091571316b2385cfe1f", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:49:33Z", "block": "2/3", "phase": "CODE", "record": "block", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:49:33Z", "digest": "3a89a67a2323", "name": "review-block-2.md", "record": "evidence", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:49:35Z", "detail": "", "digest": "3a89a67a2323e79bfa4cd9f208640f4029e91114e9491bacac590b90722b4506", "key": "block 2", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:49:35Z", "event": "start", "name": "daw-implementer", "record": "subagent"}
+{"at": "2026-12-30T10:49:36Z", "event": "end", "name": "daw-implementer", "record": "subagent"}
+{"at": "2026-12-30T10:51:02Z", "file": "test-red-3.json", "name": "test-red-3.json", "record": "receipt", "sha256": "09670e10cabf3fe0f951952089c1f233ff30e1d7b3f5089079915853164abbe2", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:53:36Z", "idle_from": "last-tool", "idle_since": "2026-12-30T10:53:21Z", "record": "turn"}
+{"at": "2026-12-30T10:53:45Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T10:53:48Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T10:53:49Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T10:53:49Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T10:54:05Z", "file": "test-green-3.json", "name": "test-green-3.json", "record": "receipt", "sha256": "e394edfec4ecd00c989f64b579e6ddf6cdd656aeaa03451e6adb59bc548761c0", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:54:05Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "44b62e8578ae8060cf76d83077ce7dc0a0362850e8146ca6129f5c17b229c4c5", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:56:13Z", "idle_from": "last-tool", "idle_since": "2026-12-30T10:55:56Z", "record": "turn"}
+{"at": "2026-12-30T10:58:36Z", "idle_from": "last-tool", "idle_since": "2026-12-30T10:58:15Z", "record": "turn"}
+{"at": "2026-12-30T10:59:31Z", "file": "test-green-3.json", "name": "test-green-3.json", "record": "receipt", "sha256": "10325b83d6d9dbcf5ae6f26e460c55fc5a21141206349cb433eeb5f6b6b158c9", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:59:31Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "e54291bb618b692336f66c6d75f99c33b31dd8fba9820fcc21d6edf2ccace56f", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:59:44Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "ea8900da33db9ad67fef97bafadec356525d36ed75cff3a2dee570af22d36689", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:59:44Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "8e561731b548944fabe1ec1c7e6a3d1eec1d0f114e090ae55d507d4bfdd180cf", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:00:01Z", "file": "test-green-2.json", "name": "test-green-2.json", "record": "receipt", "sha256": "84c10a56972dbc9bcc7e5f5ae4664d5fd824465670513a9b9541cedd8292097d", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:00:01Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "3acaee5452769bed5695ab1c8a652c555d6f1d20582da3f1e765c581b59a0c0e", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:00:35Z", "block": "3/3", "phase": "CODE", "record": "block", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:00:35Z", "digest": "f8a96d8133ce", "name": "review-block-3.md", "record": "evidence", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:00:50Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "a0fd63f3e299361a2937e02646ec602252c7444cacc97edfb1a109239f96aaeb", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:00:50Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "2f9724431e7cbc17935d1d15a22f56e86aca69e312609ac019214b427d59cd5f", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:01:03Z", "file": "test-green-2.json", "name": "test-green-2.json", "record": "receipt", "sha256": "a698bdfbff1be529ec2d26b025b1f627461acbe2c411028084ed3c906e4f3d0f", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:01:03Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "bebc734cd1da97ee9b7be30ffe5db440500afd3ba76b8b71d94f9f077eb347ac", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:01:17Z", "file": "test-green-3.json", "name": "test-green-3.json", "record": "receipt", "sha256": "87891f655d5d7ddf78db61e3a53bbc69fbcd5234e5365c47837b684ae1afa5d1", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:01:17Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "3328748470a361b3d8c14d8e9e3db45aed58640ee590552605717664e9988497", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:01:17Z", "detail": "", "digest": "f8a96d8133ce0f6eb12b79a68ab74d595ab682dd29205d5bd1fa3638cda96914", "key": "block 3", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:01:27Z", "file": "tests-FEAT-003.md", "name": "tests-validated-bc405e6e6104", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"asof": "2026-12-30", "at": "2026-12-30T11:01:28Z", "file": "sast-FEAT-003.md", "name": "sast-validated-8133562e53fc", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"action": "277 tests aprobados, cobertura 100 % y SAST sin hallazgos", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T11:01:36Z", "to": "VERIFY", "what": "openspec"}
+{"at": "2026-12-30T11:01:37Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FEAT-003"}
+{"at": "2026-12-30T11:01:48Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T11:01:48Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T11:11:48Z", "idle_from": "last-tool", "idle_since": "2026-12-30T11:11:18Z", "record": "turn"}
+{"at": "2026-12-30T11:12:06Z", "file": "verify-FEAT-003.md", "name": "verify-validated-bf336492765b", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"action": "verificaci\u00f3n independiente aprobada: 7 AC, 3 bloques, 8 reglas", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T11:12:15Z", "to": "CLOSEOUT", "what": "openspec"}
+{"at": "2026-12-30T11:12:15Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FEAT-003"}
+{"action": "claim: commit", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLOSEOUT", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T11:12:18Z", "to": "CLOSEOUT"}
+{"at": "2026-12-30T11:12:18Z", "gates": {"commit": true, "define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FEAT-003"}

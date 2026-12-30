@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-30T10:51:02Z",
+  "block": 3,
+  "command": "uv run --locked pytest --cov-report=lcov:coverage/lcov.info",
+  "duration_s": 5.281,
+  "exit_code": 1,
+  "failing": [
+    "tests/test_ci.py::test_checks_con_nombre_fijo",
+    "tests/test_ci.py::test_accion_sin_version_fija_rechazada",
+    "tests/test_ci.py::test_permiso_o_secreto_no_autorizado",
+    "tests/test_ci.py::test_limite_de_tiempo_faltante",
+    "tests/test_ci.py::test_instalacion_sin_lockfile_rechazada",
+    "tests/test_ci.py::test_lockfile_invalido_rechazado"
+  ],
+  "result": "red",
+  "runs": [
+    {
+      "duration_s": 0.988,
+      "exit_code": 1,
+      "test": "tests/test_ci.py::test_checks_con_nombre_fijo"
+    },
+    {
+      "duration_s": 0.845,
+      "exit_code": 1,
+      "test": "tests/test_ci.py::test_accion_sin_version_fija_rechazada"
+    },
+    {
+      "duration_s": 0.95,
+      "exit_code": 1,
+      "test": "tests/test_ci.py::test_permiso_o_secreto_no_autorizado"
+    },
+    {
+      "duration_s": 0.838,
+      "exit_code": 1,
+      "test": "tests/test_ci.py::test_limite_de_tiempo_faltante"
+    },
+    {
+      "duration_s": 0.917,
+      "exit_code": 1,
+      "test": "tests/test_ci.py::test_instalacion_sin_lockfile_rechazada"
+    },
+    {
+      "duration_s": 0.743,
+      "exit_code": 1,
+      "test": "tests/test_ci.py::test_lockfile_invalido_rechazado"
+    }
+  ],
+  "selection": [
+    "tests/test_ci.py::test_checks_con_nombre_fijo",
+    "tests/test_ci.py::test_accion_sin_version_fija_rechazada",
+    "tests/test_ci.py::test_permiso_o_secreto_no_autorizado",
+    "tests/test_ci.py::test_limite_de_tiempo_faltante",
+    "tests/test_ci.py::test_instalacion_sin_lockfile_rechazada",
+    "tests/test_ci.py::test_lockfile_invalido_rechazado"
+  ]
+}
