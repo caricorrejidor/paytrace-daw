@@ -7,8 +7,8 @@
 | Ticket | FEAT-004 |
 | Tier | FEATURE |
 | Date | 2026-12-30 |
-| Spec loops | 1 |
-| Loops since last human decision | 1 |
+| Spec loops | 2 |
+| Loops since last human decision | 2 |
 
 ## Summary
 Un módulo puro resume cada operación (fecha, último evento y códigos) y `GET /api/operaciones` devuelve
@@ -86,7 +86,8 @@ Pasan los tests de Python y `GET /api/operaciones` devuelve los datos esperados 
 - `frontend/src/estilos.css` (modified) — ancho de la bandeja, filtros y filas
 - `frontend/src/bandeja.test.ts` (new) — tests del filtro y del orden
 - `frontend/src/App.test.tsx` (modified) — tests de la bandeja en la pantalla
-- `README.md`, `AGENTS.md` (modified) — descripción de la bandeja y comando de compilación
+- `README.md` (modified) — descripción de la bandeja
+- `AGENTS.md` (modified) — comando de compilación
 
 El comando de compilación entra en `AGENTS.md` por la comparación que DAW hace al clasificar: el CI lo
 ejecuta y ese archivo no lo declara (`.daw-work/context-check-FEAT-004.md`).
@@ -132,6 +133,12 @@ Estilos:
 - En celular se conservan las cuatro columnas con texto más chico: a 320 px no hay desplazamiento
   horizontal ni texto cortado.
 
+Tests existentes que se adaptan sin quitar comprobaciones:
+- La API simulada (`responder`) suma los tres campos nuevos, como la API real.
+- `test_carga_de_la_lista_se_anuncia` espera el conteo, en el mismo nodo.
+- `test_trace_muestra_eventos_y_datos` busca el código dentro del recorrido.
+- `test_estado_pendiente_no_parece_falla` busca los estados en la tabla y en el detalle, no en el filtro.
+
 **Data model**
 - Reutiliza `ResumenOperacion` de Block 1 — sin cambios de esquema; restricciones declaradas ahí: id not
   null y unique, estado not null, momento y ultimo_evento nullable, codigos_motivo not null, default vacía.
@@ -155,7 +162,7 @@ En `frontend/src/bandeja.test.ts`:
 En `frontend/src/App.test.tsx`:
 - [ ] test_muestra_lista_con_estados — validates AC-01 y AC-07: encabezados y todas las celdas, de la más reciente a la más antigua, sin causa
 - [ ] test_varios_codigos_o_ninguno — validates AC-02: "AC01, AB05", "Sin código" y "Sin eventos"
-- [ ] test_filtra_por_estado — validates AC-03: filas y aviso visible "Mostrando 1 de 5 operaciones", sin la clase `solo-lector`
+- [ ] test_filtra_por_estado — validates AC-03: filas y aviso visible "Mostrando 1 de 5 operaciones", sin la clase que lo oculta
 - [ ] test_filtra_por_codigo — validates AC-04, incluida una operación con dos códigos
 - [ ] test_filtros_sin_resultados_y_quitarlos — validates AC-05, sad path: mensaje visible, botón, foco y vuelta a las cinco
 - [ ] test_cambia_el_orden — validates AC-06: elige cada opción por su texto y comprueba las filas
@@ -163,12 +170,6 @@ En `frontend/src/App.test.tsx`:
 - [ ] test_volver_conserva_filtros_y_orden — validates AC-09
 - [ ] test_rotulo_datos_simulados — validates AC-11, con el texto completo del rótulo
 - [ ] test_error_al_cargar_la_lista — sad path, error de conexión: sin filtros ni tabla
-
-Tests existentes que se adaptan sin quitar comprobaciones:
-- `responder` suma los tres campos nuevos, como la API real.
-- `test_carga_de_la_lista_se_anuncia` espera el conteo, en el mismo nodo.
-- `test_trace_muestra_eventos_y_datos` busca el código dentro del recorrido.
-- `test_estado_pendiente_no_parece_falla` busca los estados en la tabla y en el detalle, no en el filtro.
 
 **Completion criterion**
 Pasan las dos suites con cobertura de 80 % o más, y `lint`, `typecheck` y `build` terminan sin errores.
