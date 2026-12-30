@@ -5,7 +5,7 @@
 | Ticket | FEAT-004 |
 | Tracker | none |
 | Date | 2026-12-30 |
-| Define loops | 0 |
+| Define loops | 1 |
 | Loops since last human decision | 0 |
 
 ## Why
@@ -18,9 +18,10 @@ que orientan esa elección y permite acotarla.
 - Mostrar hechos del trace, sin presentar un código de motivo como si fuera la causa (OBJ-3).
 
 ## What Changes
-- El analista ve, por cada transferencia, su fecha y hora, su último evento y sus códigos de motivo.
+- El analista ve, por cada transferencia, su fecha y hora de inicio, su último evento y los códigos de
+  motivo de su recorrido.
 - El analista filtra la lista por estado, por código de motivo o por los dos.
-- El analista ordena la lista por fecha o por ID.
+- El analista ordena la lista por la fecha de inicio o por ID.
 - El analista busca por ID aunque los filtros oculten esa transferencia.
 - Al volver de una transferencia, el analista encuentra la lista como la dejó.
 
@@ -38,7 +39,7 @@ que orientan esa elección y permite acotarla.
 
 ### Datos esperados
 
-| ID | Estado | Fecha y hora | Último evento | Códigos de motivo |
+| ID | Estado | Inicio | Último evento | Códigos en el recorrido |
 |---|---|---|---|---|
 | OP-0001 | fallida | 05/01/2026 09:15 | rechazo en origen | AM04 |
 | OP-0002 | OK | 05/01/2026 10:30 | acreditación en destino | ninguno |
@@ -49,13 +50,23 @@ que orientan esa elección y permite acotarla.
 ### Supuestos tomados por Claude, por delegación
 El pedido no define estos puntos. La usuaria puede cambiarlos en su revisión del Pull Request.
 
-- La fecha y hora de una transferencia es la de su primer evento.
+- La fecha y hora de una transferencia es la de su primer evento, y se llama "Inicio".
 - Una transferencia con varios códigos de motivo distintos los muestra todos, en el orden del trace.
 - La lista empieza ordenada de la más reciente a la más antigua. Ante la misma fecha, decide el ID.
 - Los filtros ofrecen solo los estados y códigos presentes en las transferencias cargadas.
 - La búsqueda por ID sigue siendo exacta, con los mensajes que define `PRD.md`.
 
+### Decisiones de Carina tras la review de IA
+Son sus veredictos sobre los hallazgos, publicados en el Pull Request #7.
+
+- **H1, aceptado:** "La fecha debe indicar claramente qué momento de la operación representa." → AC-06, AC-07 y AC-12.
+- **H3, aceptado:** "La presentación no debe inducir a interpretar que el código de rechazo pertenece a la reversa." → AC-12.
+- **H5, revisión aceptada:** comparar con la spec de FEAT-002 y corregir si hay una regresión → "Dependencies".
+- **H2 y H4, postergados:** "Out of Scope".
+
 ## Out of Scope
+- Mostrar la zona horaria (H2). Mejora futura: hoy todos los datos usan la misma.
+- Filtrar las transferencias sin código de motivo (H4). Mejora futura.
 - Dashboard, indicadores y navegación lateral.
 - Diagnosticar las causas "cuenta incorrecta" (AC01) y "timeout" (AB05).
 - Cambiar las reglas de diagnóstico o mostrar la causa en la lista.
@@ -65,10 +76,10 @@ El pedido no define estos puntos. La usuaria puede cambiarlos en su revisión de
 - Modificar `PRD.md`.
 
 ## Dependencies
-- FEAT-002, `openspec/changes/feat-002-consulta-web/`: la lista, la búsqueda por ID y las operaciones simuladas que esta versión amplía.
+- FEAT-002, `openspec/changes/feat-002-consulta-web/`: la lista, la búsqueda por ID y las operaciones simuladas que esta versión amplía. Se conserva lo aprobado en su spec: lista y operación juntas desde 1100 px, y texto de 14 px o más.
 
 ## Risks and Mitigations
-- El analista puede leer el código de motivo como un diagnóstico: la columna se llama "Código de motivo" y la causa solo aparece al pedir el diagnóstico.
+- El analista puede leer el código de motivo como un diagnóstico: la columna se llama "Códigos en el recorrido" y la causa solo aparece al pedir el diagnóstico.
 - Un filtro olvidado puede hacer creer que faltan transferencias: la bandeja indica cuántas muestra del total.
 
 ## Impact

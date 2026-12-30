@@ -4,7 +4,7 @@ Términos: los de `PRD.md`. "Bandeja" es la lista de transferencias simuladas. L
 OP-0001 a OP-0005 están en `proposal.md`.
 
 ### Requirement: FR-01 Datos de cada transferencia
-THE sistema SHALL mostrar en la bandeja, por cada transferencia, su ID, estado, fecha y hora, último evento y códigos de motivo, para que el analista elija cuál investigar.
+THE sistema SHALL mostrar en la bandeja, por cada transferencia, su ID, estado, fecha y hora de inicio, último evento y códigos de motivo del recorrido, para que el analista elija cuál investigar.
 
 #### Scenario: AC-01 Datos de las cinco transferencias
 - **WHEN** el analista abre la aplicación
@@ -13,6 +13,10 @@ THE sistema SHALL mostrar en la bandeja, por cada transferencia, su ID, estado, 
 #### Scenario: AC-02 Varios códigos o ninguno
 - **IF** el trace de una transferencia tiene más de un código de motivo distinto o no tiene ninguno
 - **THEN** THE sistema SHALL mostrar cada código distinto una sola vez, en el orden del trace, o "Sin código"
+
+#### Scenario: AC-12 Qué representa cada dato
+- **WHEN** la bandeja muestra OP-0005, cuyo último evento es una reversa posterior al rechazo con código AC01
+- **THEN** THE sistema SHALL rotular la fecha como "Inicio", el evento como "Último evento" y el código como "Códigos en el recorrido", en todos los anchos de pantalla
 
 ### Requirement: FR-02 Filtro por estado
 THE sistema SHALL mostrar solo las transferencias del estado que elige el analista.
@@ -33,15 +37,15 @@ THE sistema SHALL mostrar solo las transferencias cuyo trace contiene el código
 - **THEN** THE sistema SHALL mostrar "Ninguna operación coincide con los filtros" y una opción para quitar los filtros que vuelve a mostrar las cinco
 
 ### Requirement: FR-04 Orden de la bandeja
-THE sistema SHALL ordenar la bandeja según el criterio que elige el analista: más recientes primero, más antiguas primero o ID.
+THE sistema SHALL ordenar la bandeja según el criterio que elige el analista: inicio más reciente primero, inicio más antiguo primero o ID.
 
 #### Scenario: AC-06 Cambiar el orden
-- **WHEN** el analista elige "Más antiguas primero"
-- **THEN** THE sistema SHALL mostrar las transferencias de la fecha y hora más antigua a la más reciente, comparadas como instantes aunque tengan distinta zona horaria
+- **WHEN** el analista elige "Inicio más antiguo primero"
+- **THEN** THE sistema SHALL mostrar las transferencias del inicio más antiguo al más reciente, comparadas como instantes aunque tengan distinta zona horaria
 
 #### Scenario: AC-07 Orden inicial y empates
 - **WHEN** el analista abre la aplicación
-- **THEN** THE sistema SHALL mostrar primero la transferencia más reciente y ordenar por ID las que tienen la misma fecha y hora
+- **THEN** THE sistema SHALL mostrar primero la transferencia con el inicio más reciente y ordenar por ID las que tienen el mismo inicio
 
 ### Requirement: FR-05 Búsqueda por ID con filtros activos
 THE sistema SHALL buscar por ID entre todas las transferencias, sin importar los filtros elegidos.
