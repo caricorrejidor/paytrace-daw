@@ -1,0 +1,180 @@
+# Spec FEAT-004: Bandeja de investigación de transferencias
+
+**OpenSpec change:** openspec/changes/feat-004-bandeja-investigacion
+
+| Field | Value |
+|-------|-------|
+| Ticket | FEAT-004 |
+| Tier | FEATURE |
+| Date | 2026-12-30 |
+| Spec loops | 1 |
+| Loops since last human decision | 1 |
+
+## Summary
+Un módulo puro resume cada operación (fecha, último evento y códigos) y `GET /api/operaciones` devuelve
+ese resumen. La pantalla filtra y ordena la lista recibida con funciones puras, como explica
+`docs/adr/adr-003-filtrar-y-ordenar-en-la-pantalla.md`. El diagnóstico no se modifica. Son dos bloques:
+la API y la pantalla.
+
+## Coverage: change → blocks
+| Requirement | Covered by |
+|---|---|
+| FR-01 | Block 1, Block 2 |
+| FR-02 | Block 2 |
+| FR-03 | Block 2 |
+| FR-04 | Block 2 |
+| FR-05 | Block 2 |
+| FR-06 | Block 2 |
+| NFR-01 | Block 1. Strategy: un recorrido en memoria por pedido; p95 medido en un test con 100 pedidos |
+| NFR-02 | Block 1, Block 2. Strategy: no cambia `app/datos/operaciones.json`; se conserva el rótulo |
+
+## Dependencies between blocks
+Block 2 usa los campos que agrega Block 1. Orden: 1, 2.
+
+## Block 1 — Resumen de cada operación en la API
+
+**Files**
+- `app/bandeja.py` (new) — `ResumenOperacion` y `resumir`
+- `app/main.py` (modified) — `listar_operaciones` devuelve los resúmenes
+- `tests/test_bandeja.py` (new) — tests del resumen
+- `tests/test_api.py` (modified) — respuesta completa de la lista y su tiempo
+
+**Logic**
+Implements FR-01, NFR-01 and NFR-02.
+- `resumir(operacion: Operacion) -> ResumenOperacion`, función pura, sin FastAPI ni reloj.
+- El trace ya llega ordenado desde la carga: `momento` sale del primer evento y `ultimo_evento` es el
+  tipo del último.
+- `codigos_motivo` reúne los códigos distintos en el orden del trace. No usa las reglas del
+  diagnóstico: un código es un dato del trace, no una causa.
+- La lista conserva el orden por ID que da la carga.
+
+**API contract**
+- Method + path: `GET /api/operaciones`
+- Request: sin parámetros
+- Response: lista de id (string), estado (string), momento (string ISO 8601 o null), ultimo_evento (string o null) y codigos_motivo (lista de string)
+- Error codes: ninguno propio; 200 con la lista
+- Auth: ninguna; escucha solo en 127.0.0.1 y los datos son simulados
+
+**Data model**
+- `ResumenOperacion`, dataclass inmutable en memoria: id (not null, unique), estado (not null),
+  momento (nullable), ultimo_evento (nullable) y codigos_motivo (tupla, not null, default vacía). No
+  se guarda y no lleva índices.
+
+**Input validation**
+- No recibe datos del analista. El trace se valida en la carga, que no cambia: tipo, código y formato.
+
+**Error handling**
+- Trace vacío (evento faltante) — `momento` y `ultimo_evento` en null y `codigos_motivo` vacío, sin lanzar un error.
+
+**Required tests**
+- [ ] test_lista_operaciones_con_estado — validates AC-01 y AC-11: respuesta completa de las cinco operaciones, comparada con valores escritos en el test
+- [ ] test_resumen_con_codigos_distintos — validates AC-02: AC01 y AB05 en el orden del trace
+- [ ] test_resumen_no_repite_codigos — validates AC-02: dos AB05 dan uno solo
+- [ ] test_resumen_sin_codigos — validates AC-02: lista vacía
+- [ ] test_resumen_con_evento_faltante — sad path, trace vacío
+- [ ] test_responde_en_dos_segundos_p95 — validates AC-10: suma la ruta de la lista, con 100 pedidos
+
+**Completion criterion**
+Pasan los tests de Python y `GET /api/operaciones` devuelve los datos esperados del change.
+
+## Block 2 — Bandeja en la pantalla
+
+**Files**
+- `frontend/src/api.ts` (modified) — campos nuevos de `ResumenOperacion`; `Operacion` declara id, estado y trace
+- `frontend/src/bandeja.ts` (new) — tipos, `opcionesDe` y `prepararBandeja`
+- `frontend/src/componentes/ListaOperaciones.tsx` (modified) — filtros, orden, conteo y columnas nuevas
+- `frontend/src/estilos.css` (modified) — ancho de la bandeja, filtros y filas
+- `frontend/src/bandeja.test.ts` (new) — tests del filtro y del orden
+- `frontend/src/App.test.tsx` (modified) — tests de la bandeja en la pantalla
+- `README.md`, `AGENTS.md` (modified) — descripción de la bandeja y comando de compilación
+
+El comando de compilación entra en `AGENTS.md` por la comparación que DAW hace al clasificar: el CI lo
+ejecuta y ese archivo no lo declara (`.daw-work/context-check-FEAT-004.md`).
+
+**Logic**
+Implements FR-01, FR-02, FR-03, FR-04, FR-05, FR-06 and NFR-02.
+
+Filtro y orden, en `bandeja.ts`:
+- `prepararBandeja(operaciones, filtros, orden)` devuelve una lista nueva, sin modificar la recibida.
+  Los filtros de estado y código se combinan con "y"; un filtro vacío no restringe.
+- El orden es "recientes" (inicial), "antiguas" o "id". Las fechas se comparan como instantes, con
+  `Date.parse`; ante la misma fecha decide el ID. Una operación sin fecha va al final.
+- `opcionesDe(operaciones)` da los estados y los códigos presentes, sin repetir y en orden alfabético.
+
+Controles, en `ListaOperaciones.tsx`:
+- Tres `<select>` con etiqueta: "Estado", "Código de motivo" y "Ordenar por". La primera opción de los
+  dos filtros es "Todos". Las del orden: "Más recientes primero", "Más antiguas primero" e "ID".
+- Los filtros y el orden son estado de `ListaOperaciones`, que sigue montada al abrir una operación;
+  así se conservan al volver. `App.tsx` y `Buscador.tsx` no cambian: la búsqueda consulta la API y no
+  depende de la lista.
+- `titulo` pasa a `RefObject<HTMLHeadingElement | null>`, para llevarle el foco al quitar los filtros.
+- El aviso con `role="status"` sigue siendo el mismo nodo antes y después de cargar. Con la lista
+  cargada dice "Mostrando 1 de 5 operaciones" y es visible: deja de usar `solo-lector`.
+
+Tabla:
+- Columnas con encabezado visible: "Operación" (ID y fecha), "Último evento", "Código de motivo" y
+  "Estado". El código va en su propia columna porque puede no pertenecer al último evento. Sin códigos
+  muestra "Sin código".
+- El botón contiene solo el ID. La fecha va fuera, en un `<time dateTime>`.
+- La fecha se recorta del texto ISO, como en `Trace.tsx`, para no convertirla a la zona del navegador:
+  "05/01/2026 09:15". Sin fecha muestra "Sin eventos", y el último evento también.
+- Límite conocido: la hora no indica su zona. Si la lista mezclara zonas, el orden por instante podría
+  parecer incorrecto. Los datos actuales usan una sola.
+- Sin resultados, la tabla no se muestra.
+- Los textos se muestran como texto de React, sin HTML (R-01 del modelo de amenazas).
+
+Estilos:
+- `select` comparte alto, borde y tipografía con `button` e `input`.
+- La lista mide 460 px, con un ancho por columna. El corte de una sola vista sube de 1100 a 1320 px:
+  en ese ancho el detalle mide 860 px, contra 852 en el corte actual.
+- El área del botón, su foco y el borde de la fila actual cubren las cuatro columnas, ubicados respecto
+  de la fila.
+- En celular se conservan las cuatro columnas con texto más chico: a 320 px no hay desplazamiento
+  horizontal ni texto cortado.
+
+**Data model**
+- Reutiliza `ResumenOperacion` de Block 1 — sin cambios de esquema; restricciones declaradas ahí: id not
+  null y unique, estado not null, momento y ultimo_evento nullable, codigos_motivo not null, default vacía.
+
+**Input validation**
+- Los tres controles son `<select>`: solo admiten las opciones ofrecidas, sin texto libre ni un largo máximo que validar.
+
+**Error handling**
+- Filtros sin resultados (combinación rechazada por todas las filas) — "Ninguna operación coincide con los filtros" en el aviso visible y un botón "Quitar filtros", que los vacía, conserva el orden y lleva el foco al título de la lista.
+- Error al cargar la lista — se conserva el mensaje actual, sin filtros ni tabla.
+
+**Required tests**
+
+En `frontend/src/bandeja.test.ts`:
+- [ ] test_ordena_como_instantes — validates AC-06, con zonas horarias distintas, en los dos órdenes por fecha
+- [ ] test_ordena_por_id — con fechas cuyo orden difiere del orden por ID
+- [ ] test_empate_se_ordena_por_id — validates AC-07, en los dos órdenes por fecha
+- [ ] test_operacion_sin_fecha_va_al_final — fecha faltante, en los dos órdenes por fecha
+- [ ] test_opciones_salen_de_los_datos — sin valores repetidos ni ausentes
+
+En `frontend/src/App.test.tsx`:
+- [ ] test_muestra_lista_con_estados — validates AC-01 y AC-07: encabezados y todas las celdas, de la más reciente a la más antigua, sin causa
+- [ ] test_varios_codigos_o_ninguno — validates AC-02: "AC01, AB05", "Sin código" y "Sin eventos"
+- [ ] test_filtra_por_estado — validates AC-03: filas y aviso visible "Mostrando 1 de 5 operaciones", sin la clase `solo-lector`
+- [ ] test_filtra_por_codigo — validates AC-04, incluida una operación con dos códigos
+- [ ] test_filtros_sin_resultados_y_quitarlos — validates AC-05, sad path: mensaje visible, botón, foco y vuelta a las cinco
+- [ ] test_cambia_el_orden — validates AC-06: elige cada opción por su texto y comprueba las filas
+- [ ] test_buscar_una_operacion_filtrada — validates AC-08
+- [ ] test_volver_conserva_filtros_y_orden — validates AC-09
+- [ ] test_rotulo_datos_simulados — validates AC-11, con el texto completo del rótulo
+- [ ] test_error_al_cargar_la_lista — sad path, error de conexión: sin filtros ni tabla
+
+Tests existentes que se adaptan sin quitar comprobaciones:
+- `responder` suma los tres campos nuevos, como la API real.
+- `test_carga_de_la_lista_se_anuncia` espera el conteo, en el mismo nodo.
+- `test_trace_muestra_eventos_y_datos` busca el código dentro del recorrido.
+- `test_estado_pendiente_no_parece_falla` busca los estados en la tabla y en el detalle, no en el filtro.
+
+**Completion criterion**
+Pasan las dos suites con cobertura de 80 % o más, y `lint`, `typecheck` y `build` terminan sin errores.
+En un navegador, a 1440, 1024 y 320 px, no hay desplazamiento horizontal ni texto cortado, y toda la
+fila responde al mouse y muestra el foco del teclado.
+
+## Final verification
+Las dos suites pasan con el comando único, los cinco checks del CI quedan en verde y el diagnóstico no
+tiene cambios en `git diff`.
