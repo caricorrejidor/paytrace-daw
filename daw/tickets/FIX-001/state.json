@@ -8,7 +8,8 @@
     "threat": true,
     "tests": true,
     "sast": true,
-    "verify": true
+    "verify": true,
+    "commit": true
   },
   "history": [
     {
@@ -68,6 +69,15 @@
       "tier": "FIX",
       "ticket": "FIX-001",
       "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T09:15:15Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: commit",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-001"
     }
   ],
   "config": {
