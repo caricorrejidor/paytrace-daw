@@ -128,3 +128,18 @@ los registros de DAW y los informes citan commits de cada rama y un squash los d
   puede editar o desactivar el ruleset: la protección evita errores, no un cambio deliberado.
 
 **Reflexión de Carina:** pendiente.
+
+## L9 — Code review con IA
+
+**Predicciones de Carina, anteriores a la review**, sobre el
+[PR #7](https://github.com/caricorrejidor/paytrace-daw/pull/7) en el commit `c14093b`:
+
+> 1. Podría existir una inconsistencia al mostrar el código de motivo cuando el último evento de la
+>    transferencia es una reversa posterior al rechazo. Me interesa comprobar que no se pierda
+>    información relevante para la investigación.
+> 2. Podrían faltar tests para casos límite, especialmente cuando se combinan los filtros de estado y
+>    código de motivo y no existen operaciones que coincidan.
+> 3. Podría haber un problema en el ordenamiento de fechas si se comparan como cadenas de texto en lugar
+>    de representar correctamente el orden cronológico, considerando distintos husos horarios.
+
+La review la hace un agente de IA que no escribió el código y no conoce estas predicciones.
