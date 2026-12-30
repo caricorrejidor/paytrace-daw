@@ -21,3 +21,10 @@ coverage.json
 frontend/node_modules/
 frontend/dist/
 frontend/coverage/
+
+# Secretos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
