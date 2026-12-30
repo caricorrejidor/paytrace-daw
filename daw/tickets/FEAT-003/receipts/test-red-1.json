@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-30T10:33:10Z",
+  "block": 1,
+  "command": "uv run --locked pytest --cov-report=lcov:coverage/lcov.info",
+  "duration_s": 4.998,
+  "exit_code": 1,
+  "failing": [
+    "tests/test_calidad.py::test_estilo_invalido_rechazado",
+    "tests/test_calidad.py::test_framework_excluido_del_estilo",
+    "tests/test_calidad.py::test_comando_de_pantalla_faltante"
+  ],
+  "result": "red",
+  "runs": [
+    {
+      "duration_s": 1.464,
+      "exit_code": 1,
+      "test": "tests/test_calidad.py::test_estilo_invalido_rechazado"
+    },
+    {
+      "duration_s": 1.803,
+      "exit_code": 1,
+      "test": "tests/test_calidad.py::test_framework_excluido_del_estilo"
+    },
+    {
+      "duration_s": 1.731,
+      "exit_code": 1,
+      "test": "tests/test_calidad.py::test_comando_de_pantalla_faltante"
+    }
+  ],
+  "selection": [
+    "tests/test_calidad.py::test_estilo_invalido_rechazado",
+    "tests/test_calidad.py::test_framework_excluido_del_estilo",
+    "tests/test_calidad.py::test_comando_de_pantalla_faltante"
+  ]
+}
