@@ -1,8 +1,10 @@
 {
   "tier": "FEATURE",
-  "phase": "DEFINE",
+  "phase": "PLAN",
   "autonomy": "minimal",
-  "gates": {},
+  "gates": {
+    "define": true
+  },
   "history": [
     {
       "timestamp": "2026-12-30T10:24:35Z",
@@ -17,6 +19,17 @@
       "from": "CLASSIFY",
       "to": "DEFINE",
       "action": "FEATURE: infraestructura de CI y dependencias de calidad; minimal a pedido de la usuaria",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T10:25:58Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "requisitos validados: 9 reglas, 0 fallas",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-003",

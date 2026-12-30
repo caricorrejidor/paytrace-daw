@@ -3,3 +3,7 @@
 {"action": "FEATURE: infraestructura de CI y dependencias de calidad; minimal a pedido de la usuaria", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLASSIFY", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T10:25:15Z", "to": "DEFINE", "what": "openspec"}
 {"at": "2026-12-30T10:25:15Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-003"}
 {"at": "2026-12-30T10:25:15Z", "digest": "082be1a34e94", "name": "context-check-FEAT-003.md", "record": "evidence", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:25:49Z", "detail": "", "key": "openspec/changes/feat-003-ci-github-actions", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:25:49Z", "file": "proposal.md", "name": "prd-validated-bd5225caf84b", "openspec": "openspec/changes/feat-003-ci-github-actions", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"action": "requisitos validados: 9 reglas, 0 fallas", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T10:25:58Z", "to": "PLAN", "what": "openspec"}
+{"at": "2026-12-30T10:25:58Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-003"}
