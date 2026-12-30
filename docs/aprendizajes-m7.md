@@ -143,3 +143,33 @@ los registros de DAW y los informes citan commits de cada rama y un squash los d
 >    de representar correctamente el orden cronológico, considerando distintos husos horarios.
 
 La review la hace un agente de IA que no escribió el código y no conoce estas predicciones.
+
+**Hallazgos y veredictos.** La tabla completa, con archivo, línea, propuesta y los motivos textuales de
+Carina, está en el
+[comentario del PR #7](https://github.com/caricorrejidor/paytrace-daw/pull/7#issuecomment-8226249779).
+
+| # | Severidad | Hallazgo | Veredicto de Carina | Resultado |
+|---|---|---|---|---|
+| H1 | Media | La fecha es la del primer evento y nada lo aclara | Aceptar | Corregido: "Inicio" en la fila y en el orden |
+| H2 | Baja | No se ve la zona horaria | Postergar | En `docs/mejoras-futuras.md` |
+| H3 | Baja | AC01 parece pertenecer a la reversa | Aceptar | Corregido: "Códigos en el recorrido" |
+| H4 | Baja | No se filtran las operaciones sin código | Postergar | En `docs/mejoras-futuras.md` |
+| H5 | Baja | De 1100 a 1319 px, abrir una operación oculta la lista | Aceptar su revisión | Era una regresión de FEAT-002: corregida |
+
+**Resultado de las predicciones**
+
+| Predicción | Resultado |
+|---|---|
+| 1. Código de motivo con una reversa posterior | Confirmada en parte: el código no se pierde, pero no se veía que era de un evento anterior (H3) |
+| 2. Tests de filtros combinados sin resultados | No confirmada: el caso ya tenía test, en los dos órdenes de elección |
+| 3. Fechas comparadas como texto | No confirmada: se comparan como instantes. Lo que confunde es no ver la zona (H2) |
+
+**Borrador de mini-review**
+- La review encontró problemas que los tests no podían ver: el código cumplía los requisitos, pero la
+  pantalla se podía interpretar mal.
+- La review también omitió algo. Al comparar con la spec de FEAT-002 por H5 apareció una segunda
+  regresión: textos de 12 y 13 px, cuando el mínimo aprobado es 14.
+- H1 y H3 venían de los requisitos. Por eso se corrigieron desde DEFINE y ahora tienen su criterio, AC-12.
+- Las dos reglas de FEAT-002 no tenían un test que las protegiera. Ahora lo tienen.
+
+**Reflexión de Carina:** pendiente.
