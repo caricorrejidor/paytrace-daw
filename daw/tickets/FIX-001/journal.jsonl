@@ -1,0 +1,41 @@
+{"at": "2026-12-30T07:24:00Z", "digest": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738", "file": "config-FIX-001.json", "name": "config-FIX-001.json", "record": "receipt", "ticket": "FIX-001"}
+{"action": "clasificar: licencias y atribuciones de DAW y mejora del .gitignore antes de publicar", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "IDLE", "ticket": "FIX-001", "timestamp": "2026-12-30T07:21:48Z", "to": "CLASSIFY"}
+{"action": "FIX: corrige un incumplimiento de licencias sin cambiar la aplicaci\u00f3n", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLASSIFY", "ticket": "FIX-001", "tier": "FIX", "timestamp": "2026-12-30T07:24:00Z", "to": "DEFINE", "what": "openspec"}
+{"at": "2026-12-30T07:24:01Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FIX-001"}
+{"at": "2026-12-30T07:24:01Z", "digest": "46b7f11dd8bb", "name": "context-check-FIX-001.md", "record": "evidence", "ticket": "FIX-001"}
+{"at": "2026-12-30T07:24:51Z", "detail": "", "key": "docs/daw/specs/rca-FIX-001.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FIX-001"}
+{"at": "2026-12-30T07:24:51Z", "file": "rca-FIX-001.md", "name": "prd-validated-9e1e40940dc4", "record": "receipt", "ticket": "FIX-001", "tier": "FIX"}
+{"at": "2026-12-30T07:45:04Z", "idle_from": "stop", "idle_since": "2026-12-30T07:25:08Z", "record": "turn"}
+{"action": "causa ra\u00edz aprobada: 3 FR, 1 NFR, 5 AC", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FIX-001", "tier": "FIX", "timestamp": "2026-12-30T07:45:31Z", "to": "PLAN", "what": "openspec"}
+{"at": "2026-12-30T07:45:31Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FIX-001"}
+{"at": "2026-12-30T07:45:34Z", "event": "start", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2026-12-30T07:45:34Z", "event": "end", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2026-12-30T07:48:44Z", "idle_from": "last-tool", "idle_since": "2026-12-30T07:48:27Z", "record": "turn"}
+{"at": "2026-12-30T07:49:03Z", "detail": "", "key": "docs/daw/specs/fix-FIX-001.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FIX-001"}
+{"at": "2026-12-30T07:49:03Z", "file": "fix-FIX-001.md", "name": "spec-validated-09fa0fb75b25", "record": "receipt", "ticket": "FIX-001", "tier": "FIX"}
+{"at": "2026-12-30T07:49:03Z", "file": "threat-FIX-001.md", "name": "threat-validated-b9e70daf9f93", "record": "receipt", "ticket": "FIX-001", "tier": "FIX"}
+{"at": "2026-12-30T07:49:04Z", "idle_from": "last-tool", "idle_since": "2026-12-30T07:49:04Z", "record": "turn"}
+{"at": "2026-12-30T08:03:56Z", "idle_from": "stop", "idle_since": "2026-12-30T07:49:19Z", "record": "turn"}
+{"at": "2026-12-30T08:05:44Z", "idle_from": "stop", "idle_since": "2026-12-30T08:04:04Z", "record": "turn"}
+{"at": "2026-12-30T08:27:22Z", "idle_from": "stop", "idle_since": "2026-12-30T08:05:48Z", "record": "turn"}
+{"action": "plan de correcci\u00f3n y Threat Model aprobados; W-SPEC-02 aceptada", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FIX-001", "tier": "FIX", "timestamp": "2026-12-30T08:27:38Z", "to": "CODE", "what": "openspec"}
+{"at": "2026-12-30T08:27:38Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-001"}
+{"at": "2026-12-30T08:28:58Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T08:29:01Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T08:29:06Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T08:29:06Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T08:29:32Z", "idle_from": "stop", "idle_since": "2026-12-30T08:29:22Z", "record": "turn"}
+{"at": "2026-12-30T08:30:12Z", "idle_from": "last-tool", "idle_since": "2026-12-30T08:29:57Z", "record": "turn"}
+{"at": "2026-12-30T08:30:58Z", "file": "tests-FIX-001.md", "name": "tests-validated-7a7d1619ce8c", "record": "receipt", "ticket": "FIX-001", "tier": "FIX"}
+{"asof": "2026-12-30", "at": "2026-12-30T08:30:59Z", "file": "sast-FIX-001.md", "name": "sast-validated-f589519c5210", "record": "receipt", "ticket": "FIX-001", "tier": "FIX"}
+{"at": "2026-12-30T08:50:47Z", "idle_from": "stop", "idle_since": "2026-12-30T08:31:15Z", "record": "turn"}
+{"action": "implementaci\u00f3n, tests y SAST aprobados: 194 tests en verde", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-001", "tier": "FIX", "timestamp": "2026-12-30T08:51:11Z", "to": "VERIFY", "what": "openspec"}
+{"at": "2026-12-30T08:51:11Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FIX-001"}
+{"at": "2026-12-30T08:51:14Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T08:51:14Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T08:53:39Z", "idle_from": "last-tool", "idle_since": "2026-12-30T08:53:22Z", "record": "turn"}
+{"at": "2026-12-30T08:53:58Z", "file": "verify-FIX-001.md", "name": "verify-validated-7dac914a4cb9", "record": "receipt", "ticket": "FIX-001", "tier": "FIX"}
+{"action": "verificaci\u00f3n independiente aprobada: 5 de 5 criterios y 194 tests", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FIX-001", "tier": "FIX", "timestamp": "2026-12-30T09:12:51Z", "to": "CLOSEOUT", "what": "openspec"}
+{"at": "2026-12-30T09:12:51Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FIX-001"}
+{"action": "claim: commit", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLOSEOUT", "ticket": "FIX-001", "tier": "FIX", "timestamp": "2026-12-30T09:15:15Z", "to": "CLOSEOUT"}
+{"at": "2026-12-30T09:15:15Z", "gates": {"commit": true, "define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FIX-001"}

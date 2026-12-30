@@ -1,0 +1,90 @@
+{
+  "tier": "FIX",
+  "phase": "CLOSEOUT",
+  "autonomy": "assisted",
+  "gates": {
+    "define": true,
+    "spec": true,
+    "threat": true,
+    "tests": true,
+    "sast": true,
+    "verify": true,
+    "commit": true
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-30T07:21:48Z",
+      "from": "IDLE",
+      "to": "CLASSIFY",
+      "action": "clasificar: licencias y atribuciones de DAW y mejora del .gitignore antes de publicar",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "ticket": "FIX-001"
+    },
+    {
+      "timestamp": "2026-12-30T07:24:00Z",
+      "from": "CLASSIFY",
+      "to": "DEFINE",
+      "action": "FIX: corrige un incumplimiento de licencias sin cambiar la aplicación",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-001",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T07:45:31Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "causa raíz aprobada: 3 FR, 1 NFR, 5 AC",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-001",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T08:27:38Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "plan de corrección y Threat Model aprobados; W-SPEC-02 aceptada",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-001",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T08:51:11Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "implementación, tests y SAST aprobados: 194 tests en verde",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-001",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T09:12:51Z",
+      "from": "VERIFY",
+      "to": "CLOSEOUT",
+      "action": "verificación independiente aprobada: 5 de 5 criterios y 194 tests",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-001",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T09:15:15Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: commit",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-001"
+    }
+  ],
+  "config": {
+    "workspace_sha": null,
+    "digest": "95cb9b4f84ceff132cc7a875d8c192bf4997016a939ee64141c1fd628c0e8738"
+  },
+  "what": "openspec",
+  "ticket": "FIX-001",
+  "title": "Incorporar licencias y atribuciones de terceros y ampliar el .gitignore"
+}
