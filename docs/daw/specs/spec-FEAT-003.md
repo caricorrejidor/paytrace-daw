@@ -7,8 +7,8 @@
 | Ticket | FEAT-003 |
 | Tier | FEATURE |
 | Date | 2026-12-30 |
-| Spec loops | 1 |
-| Loops since last human decision | 1 |
+| Spec loops | 2 |
+| Loops since last human decision | 2 |
 
 ## Summary
 Un workflow de GitHub Actions con cinco jobs independientes, uno por check. Los comandos de cada job
@@ -28,6 +28,10 @@ y workflow. La elección de linters está en `docs/adr/adr-002-linters-ruff-y-ox
 
 AC-01 y AC-02 se comprueban además con corridas reales en el Pull Request: una verde, una roja con un
 test del servidor y otro de la pantalla modificados a propósito, y otra verde después de restaurarlos.
+
+**Corrección desde CODE, 2026-12-30.** coverage.py 7 escribe `FN:inicio,fin,nombre` y DAW espera
+`FN:inicio,nombre`, así que cuenta cada función dos veces y mide 50 % donde hay 100 %. Block 2 suma la
+conversión del reporte, sin cambiar sus datos y sin modificar DAW. Block 1 y Block 3 quedan igual.
 
 **Configuración de DAW.** Durante este ticket, `.daw/config.yml` sigue con `uv run --locked pytest`, porque
 queda registrada al salir de CLASSIFY. El cambio a `scripts/pruebas.py`, con los tests de la pantalla en
@@ -82,6 +86,7 @@ Los tres tests pasan, y `uv run ruff check .`, `npm --prefix frontend run lint` 
 - `scripts/pruebas.py` (new) — corre las suites, une la cobertura y controla el mínimo
 - `pyproject.toml` (modified) — suma `--cov=scripts` a las opciones de Pytest
 - `frontend/vite.config.ts` (modified) — suma el reporte `lcovonly`
+- `tests/conftest.py` (new) — entrega el LCOV de Python en el formato de funciones que lee DAW
 - `tests/test_pruebas.py` (new) — tests de este bloque
 
 **Logic**
@@ -104,6 +109,10 @@ Implements FR-03 y FR-02 (cobertura del servidor). Solo usa la biblioteca están
 - Vitest termina en 0 aunque ningún test coincida con el nombre. Por eso, con tests elegidos, se pide su
   reporte JSON en una carpeta temporal y es un error que se ejecuten menos tests que los pedidos.
 - Los comandos se ejecutan como lista de argumentos, sin shell.
+- `tests/conftest.py`: `normalizar_lcov(texto) -> str` convierte cada `FN:inicio,fin,nombre` en
+  `FN:inicio,nombre` y deja igual el resto, incluido un `FN` que ya tiene dos campos. Al terminar Pytest,
+  se aplica al archivo LCOV pedido con `--cov-report`, si existe. Vale para la corrida de DAW y para la
+  del script. Se puede quitar cuando DAW lea el formato nuevo.
 - `ejecutar` es la única función que inicia procesos, y es un parámetro de `main`. Un test la ejecuta con
   procesos reales y triviales. El punto de entrada (`if __name__ == "__main__"`) se cubre con
   `runpy` o un proceso medido, sin excluir líneas de la cobertura.
@@ -129,10 +138,11 @@ Implements FR-03 y FR-02 (cobertura del servidor). Solo usa la biblioteca están
 - [ ] `test_reporte_faltante_es_error` — error por reporte faltante: no se informa cobertura que no se midió
 - [ ] `test_identificador_invalido_rechazado` — identificador inválido: no se inicia ningún proceso
 - [ ] `test_elegido_inexistente_es_error` — error si Vitest no ejecuta el test pedido (faltante)
+- [ ] `test_lcov_con_funciones_compatibles` — convierte las líneas `FN` de tres campos y no altera ningún otro dato
 - [ ] `test_ejecutar_procesos_reales` — corre dos procesos triviales y devuelve sus códigos en orden
 
 **Completion criterion**
-Los nueve tests pasan y `uv run --locked python scripts/pruebas.py` corre las 194 pruebas previas más las
+Los diez tests pasan, `daw test green 2` mide el 100 % de las funciones y `uv run --locked python scripts/pruebas.py` corre las 194 pruebas previas más las
 nuevas, termina en 0 deja `scripts/pruebas.py` con el 100 % de sus líneas
 cubiertas y `coverage/lcov.info` con archivos de `app/`, `scripts/` y `frontend/src/`.
 

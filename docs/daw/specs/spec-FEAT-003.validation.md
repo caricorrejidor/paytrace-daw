@@ -14,13 +14,13 @@
   ✅ F-SPEC-10: every block documents its error handling
   ✅ F-SPEC-16: every documented error is named by a test
   ✅ F-SPEC-11: dependencies between blocks are declared
-  ⚠️ W-SPEC-02: large block, consider splitting: Block 1 (Linters y verificación de tipos) (8 files, 346 words), Block 2 (Un comando para las dos suites) (4 files, 681 words), Block 3 (Workflow y documentación) (5 files, 647 words)
+  ⚠️ W-SPEC-02: large block, consider splitting: Block 1 (Linters y verificación de tipos) (8 files, 346 words), Block 2 (Un comando para las dos suites) (5 files, 783 words), Block 3 (Workflow y documentación) (5 files, 647 words)
   ⚠️ W-SPEC-03: schema changes with no rollback or reverse-migration consideration
   ✅ F-SPEC-OS-01: the spec names one OpenSpec change, openspec/changes/feat-003-ci-github-actions, and it has its proposal.md
   ✅ F-SPEC-OS-02: the spec writes only the how: no requirement or scenario, and no line of the change's proposal or specs
   👁  F-SPEC-12 (contradicts the PRD) and F-SPEC-13 (terminology diverging from
       the PRD) are MANUAL: judge them and say so explicitly in your report.
-  ✅ F-SPEC-LOOP: 1 loop(s) since a human decided, under the ceiling of 3; 1 in total for this document
+  ✅ F-SPEC-LOOP: 2 loop(s) since a human decided, under the ceiling of 3; 2 in total for this document
 ────────────────────────────────────────────────────────────────
 Total: 15 passed, 0 failed, 2 warnings
 Result: PASSED
