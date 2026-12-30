@@ -1,8 +1,10 @@
 {
   "tier": "FEATURE",
-  "phase": "DEFINE",
+  "phase": "PLAN",
   "autonomy": "minimal",
-  "gates": {},
+  "gates": {
+    "define": true
+  },
   "history": [
     {
       "timestamp": "2026-12-30T11:35:28Z",
@@ -17,6 +19,17 @@
       "from": "CLASSIFY",
       "to": "DEFINE",
       "action": "FEATURE: funcionalidad visible y cambio de API; minimal a pedido de la usuaria",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T12:55:14Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "requisitos validados: 9 reglas, 0 fallas",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-004",

@@ -3,3 +3,7 @@
 {"action": "FEATURE: funcionalidad visible y cambio de API; minimal a pedido de la usuaria", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLASSIFY", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2026-12-30T12:54:25Z", "to": "DEFINE", "what": "openspec"}
 {"at": "2026-12-30T12:54:26Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-004"}
 {"at": "2026-12-30T12:54:26Z", "digest": "8f46cdf9a242", "name": "context-check-FEAT-004.md", "record": "evidence", "ticket": "FEAT-004"}
+{"at": "2026-12-30T12:55:01Z", "detail": "", "key": "openspec/changes/feat-004-bandeja-investigacion", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-004"}
+{"at": "2026-12-30T12:55:01Z", "file": "proposal.md", "name": "prd-validated-db4adee19966", "openspec": "openspec/changes/feat-004-bandeja-investigacion", "record": "receipt", "ticket": "FEAT-004", "tier": "FEATURE"}
+{"action": "requisitos validados: 9 reglas, 0 fallas", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2026-12-30T12:55:14Z", "to": "PLAN", "what": "openspec"}
+{"at": "2026-12-30T12:55:15Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-004"}
