@@ -1,9 +1,11 @@
 {
   "tier": "FEATURE",
-  "phase": "PLAN",
+  "phase": "CODE",
   "autonomy": "minimal",
   "gates": {
-    "define": true
+    "define": true,
+    "spec": true,
+    "threat": true
   },
   "history": [
     {
@@ -30,6 +32,17 @@
       "from": "DEFINE",
       "to": "PLAN",
       "action": "requisitos validados: 9 reglas, 0 fallas",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T12:59:24Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec validada: 15 reglas; modelo de amenazas: 7 reglas",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-004",
