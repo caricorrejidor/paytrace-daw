@@ -43,3 +43,8 @@
 {"at": "2026-12-30T10:38:22Z", "block": null, "phase": "PLAN", "record": "block", "ticket": "FEAT-003"}
 {"at": "2026-12-30T10:38:22Z", "gates": ["spec", "threat"], "phase": "PLAN", "record": "spent", "ticket": "FEAT-003"}
 {"at": "2026-12-30T10:38:22Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:38:25Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-003.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:38:25Z", "file": "spec-FEAT-003.md", "name": "spec-validated-31795134a8ec", "openspec": "openspec/changes/feat-003-ci-github-actions", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"at": "2026-12-30T10:38:25Z", "file": "threat-FEAT-003.md", "name": "threat-validated-26c54d684203", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
+{"action": "spec corregida y revalidada: formato LCOV de funciones (Block 2)", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T10:38:42Z", "to": "CODE", "what": "openspec"}
+{"at": "2026-12-30T10:38:42Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-003"}
