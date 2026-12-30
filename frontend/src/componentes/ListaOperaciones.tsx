@@ -58,8 +58,8 @@ export function ListaOperaciones({ lista, idConsultado, titulo, onElegir }: Prop
             valor={orden}
             onCambiar={(elegido) => setOrden(elegido as Orden)}
           >
-            <option value="recientes">Más recientes primero</option>
-            <option value="antiguas">Más antiguas primero</option>
+            <option value="recientes">Inicio más reciente primero</option>
+            <option value="antiguas">Inicio más antiguo primero</option>
             <option value="id">ID</option>
           </Selector>
         </div>
@@ -87,7 +87,7 @@ export function ListaOperaciones({ lista, idConsultado, titulo, onElegir }: Prop
             <tr>
               <th scope="col">Operación</th>
               <th scope="col">Último evento</th>
-              <th scope="col">Código de motivo</th>
+              <th scope="col">Códigos en el recorrido</th>
               <th scope="col">Estado</th>
             </tr>
           </thead>
@@ -105,13 +105,16 @@ export function ListaOperaciones({ lista, idConsultado, titulo, onElegir }: Prop
                   {momento === null ? (
                     <span className="secundario">Sin eventos</span>
                   ) : (
-                    <time dateTime={momento} className="secundario">
-                      {fechaYHora(momento)}
-                    </time>
+                    <span className="secundario">
+                      Inicio <time dateTime={momento}>{fechaYHora(momento)}</time>
+                    </span>
                   )}
                 </th>
-                <td>{ultimo_evento ?? "Sin eventos"}</td>
-                <td className={codigos_motivo.length > 0 ? "mono" : "secundario"}>
+                <td data-rotulo="Último evento">{ultimo_evento ?? "Sin eventos"}</td>
+                <td
+                  data-rotulo="Códigos en el recorrido"
+                  className={codigos_motivo.length > 0 ? "mono" : "secundario"}
+                >
                   {codigos_motivo.join(", ") || "Sin código"}
                 </td>
                 <td>

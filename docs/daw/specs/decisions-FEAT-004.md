@@ -10,6 +10,12 @@ autorizó las decisiones técnicas, no que haya revisado esta.
 | `prepararBandeja` recibe `{estado, codigo}`, donde el texto vacío es "Todos"; `opcionesDe` devuelve `{estados, codigos}` en orden alfabético | Claude, por delegación | 2026-12-30 | 2 |
 | Si la API no devuelve operaciones, el aviso dice "Mostrando 0 de 0 operaciones" y no aparece "Quitar filtros": no hay filtros que culpar. Con los datos actuales no ocurre | Claude, por delegación | 2026-12-30 | 2 |
 | El filtro de estado muestra la inicial en mayúscula, como la tabla. Es solo visual: el dato no cambia | Claude, por delegación | 2026-12-30 | 2 |
+| H1, H3 y H5 se corrigen en este ticket; H2 y H4 se postergan. Motivos textuales en el Pull Request #7 | Carina | 2026-12-30 | 3 |
+| H3 se resuelve con el título "Códigos en el recorrido", sin sumar a la API el evento de origen: ese dato ya se ve en el recorrido | Claude, por delegación | 2026-12-30 | 3 |
+| Además del corte de 1100 px, se restituye el mínimo de 14 px de FEAT-002, que la review no había señalado | Claude, por delegación | 2026-12-30 | 3 |
+| Las filas se apilan según el ancho de la lista (`@container`) y no el de la ventana: a 1024 px la lista ocupa todo el ancho y las columnas entran | Claude, por delegación | 2026-12-30 | 3 |
+| Vitest procesa el CSS (`css: true`), porque por defecto lo entrega vacío y los tests de la hoja de estilos no comprobarían nada | Claude, por delegación | 2026-12-30 | 3 |
+| En las filas apiladas, un lector de pantalla puede anunciar dos veces el rótulo. Se acepta: así el dato conserva su rótulo aunque un navegador no exponga los encabezados | Claude, por delegación | 2026-12-30 | 3 |
 
 ## Incidentes del proceso
 

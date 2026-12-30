@@ -191,7 +191,7 @@ function encabezados(): (string | null)[] {
   return screen.getAllByRole("columnheader").map((celda) => celda.textContent);
 }
 
-/** Textos de cada fila: el ID, la fecha y las demás columnas. */
+/** Textos de cada fila: el ID, el inicio y las demás columnas. */
 function filas(): (string | null)[][] {
   const [, ...cuerpo] = screen.getAllByRole("row");
   return cuerpo.map((fila) =>
@@ -298,19 +298,19 @@ test("test_muestra_lista_con_estados", async () => {
   expect(encabezados()).toEqual([
     "Operación",
     "Último evento",
-    "Código de motivo",
+    "Códigos en el recorrido",
     "Estado",
   ]);
   expect(tabla.querySelector(".solo-lector")).toBeNull();
   // Son todos los textos de la tabla: la causa no aparece.
   expect(filas()).toEqual([
-    ["OP-0005", "05/01/2026 16:05", "reversa del débito", "AC01", "fallida"],
-    ["OP-0004", "05/01/2026 14:20", "reversa del débito", "Sin código", "fallida"],
-    ["OP-0003", "05/01/2026 11:45", "rechazo en origen", "AM04", "fallida"],
-    ["OP-0002", "05/01/2026 10:30", "acreditación en destino", "Sin código", "OK"],
-    ["OP-0001", "05/01/2026 09:15", "rechazo en origen", "AM04", "fallida"],
+    ["OP-0005", "Inicio 05/01/2026 16:05", "reversa del débito", "AC01", "fallida"],
+    ["OP-0004", "Inicio 05/01/2026 14:20", "reversa del débito", "Sin código", "fallida"],
+    ["OP-0003", "Inicio 05/01/2026 11:45", "rechazo en origen", "AM04", "fallida"],
+    ["OP-0002", "Inicio 05/01/2026 10:30", "acreditación en destino", "Sin código", "OK"],
+    ["OP-0001", "Inicio 05/01/2026 09:15", "rechazo en origen", "AM04", "fallida"],
   ]);
-  expect(opcionElegida("Ordenar por")).toBe("Más recientes primero");
+  expect(opcionElegida("Ordenar por")).toBe("Inicio más reciente primero");
   expect(tabla.querySelector("time")?.dateTime).toBe("2026-01-05T16:05:00-03:00");
   esperarSinOperacion();
 });
@@ -328,8 +328,43 @@ test("test_varios_codigos_o_ninguno", async () => {
   await verLista();
 
   expect(filas()).toEqual([
-    ["OP-0001", "05/01/2026 09:15", "rechazo en origen", "AC01, AB05", "fallida"],
+    ["OP-0001", "Inicio 05/01/2026 09:15", "rechazo en origen", "AC01, AB05", "fallida"],
     ["OP-0002", "Sin eventos", "Sin eventos", "Sin código", "fallida"],
+  ]);
+});
+
+test("test_rotulos_del_inicio_y_de_los_codigos", async () => {
+  const conReversa = resumen(
+    "OP-0005",
+    "fallida",
+    "2026-01-05T16:05:00-03:00",
+    "reversa del débito",
+    ["AC01"],
+  );
+  const sinFecha = resumen("OP-0006", "fallida", null, null);
+  reemplazar("/api/operaciones", () => json([conReversa, sinFecha]));
+  render(<App />);
+  await verLista();
+
+  expect(filas().map(([, inicio]) => inicio)).toEqual([
+    "Inicio 05/01/2026 16:05",
+    "Sin eventos",
+  ]);
+  expect(encabezados()).toEqual([
+    "Operación",
+    "Último evento",
+    "Códigos en el recorrido",
+    "Estado",
+  ]);
+  // En pantallas angostas, el rótulo reemplaza al encabezado de la columna.
+  const [, fila] = screen.getAllByRole("row");
+  const rotulos = within(fila!)
+    .getAllByRole("cell")
+    .map((celda) => [celda.dataset.rotulo, celda.textContent]);
+  expect(rotulos).toEqual([
+    ["Último evento", "reversa del débito"],
+    ["Códigos en el recorrido", "AC01"],
+    [undefined, "fallida"],
   ]);
 });
 
@@ -373,7 +408,7 @@ test("test_filtros_sin_resultados_y_quitarlos", async () => {
   await verLista();
   expect(screen.queryByRole("button", { name: "Quitar filtros" })).toBeNull();
 
-  elegirOpcion("Ordenar por", "Más antiguas primero");
+  elegirOpcion("Ordenar por", "Inicio más antiguo primero");
   elegirOpcion("Estado", "OK");
   elegirOpcion("Código de motivo", "AM04");
 
@@ -387,7 +422,7 @@ test("test_filtros_sin_resultados_y_quitarlos", async () => {
   expect(idsDeLaLista()).toEqual(["OP-0001", "OP-0002", "OP-0003", "OP-0004", "OP-0005"]);
   expect(opcionElegida("Estado")).toBe("Todos");
   expect(opcionElegida("Código de motivo")).toBe("Todos");
-  expect(opcionElegida("Ordenar por")).toBe("Más antiguas primero");
+  expect(opcionElegida("Ordenar por")).toBe("Inicio más antiguo primero");
   expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Operaciones" }));
   expect(screen.queryByRole("button", { name: "Quitar filtros" })).toBeNull();
 
@@ -416,12 +451,36 @@ test("test_cambia_el_orden", async () => {
   render(<App />);
   await verLista();
 
-  elegirOpcion("Ordenar por", "Más antiguas primero");
+  elegirOpcion("Ordenar por", "Inicio más antiguo primero");
   expect(idsDeLaLista()).toEqual(["OP-0002", "OP-0001", "OP-0003"]);
   elegirOpcion("Ordenar por", "ID");
   expect(idsDeLaLista()).toEqual(["OP-0001", "OP-0002", "OP-0003"]);
-  elegirOpcion("Ordenar por", "Más recientes primero");
+  elegirOpcion("Ordenar por", "Inicio más reciente primero");
   expect(idsDeLaLista()).toEqual(["OP-0003", "OP-0001", "OP-0002"]);
+});
+
+test("test_ordena_por_inicio", async () => {
+  // OP-0001 y OP-0002 empiezan en el mismo instante: decide el ID.
+  const operaciones = [
+    resumen("OP-0002", "OK", "2026-01-05T12:00:00-03:00", "orden enviada"),
+    resumen("OP-0001", "OK", "2026-01-05T12:00:00-03:00", "orden enviada"),
+    resumen("OP-0003", "OK", "2026-01-05T15:00:00-03:00", "orden enviada"),
+  ];
+  reemplazar("/api/operaciones", () => json(operaciones));
+  render(<App />);
+  await verLista();
+
+  const opciones = within(control("Ordenar por")).getAllByRole("option");
+  expect(opciones.map((opcion) => opcion.textContent)).toEqual([
+    "Inicio más reciente primero",
+    "Inicio más antiguo primero",
+    "ID",
+  ]);
+  expect(opcionElegida("Ordenar por")).toBe("Inicio más reciente primero");
+  expect(idsDeLaLista()).toEqual(["OP-0003", "OP-0001", "OP-0002"]);
+
+  elegirOpcion("Ordenar por", "Inicio más antiguo primero");
+  expect(idsDeLaLista()).toEqual(["OP-0001", "OP-0002", "OP-0003"]);
 });
 
 test("test_buscar_una_operacion_filtrada", async () => {
@@ -441,7 +500,7 @@ test("test_volver_conserva_filtros_y_orden", async () => {
   render(<App />);
   await verLista();
   elegirOpcion("Código de motivo", "AM04");
-  elegirOpcion("Ordenar por", "Más antiguas primero");
+  elegirOpcion("Ordenar por", "Inicio más antiguo primero");
 
   await elegir("OP-0001");
   await verOperacion("OP-0001");
@@ -449,7 +508,7 @@ test("test_volver_conserva_filtros_y_orden", async () => {
 
   esperarSinOperacion();
   expect(opcionElegida("Código de motivo")).toBe("AM04");
-  expect(opcionElegida("Ordenar por")).toBe("Más antiguas primero");
+  expect(opcionElegida("Ordenar por")).toBe("Inicio más antiguo primero");
   expect(idsDeLaLista()).toEqual(["OP-0001", "OP-0003"]);
 });
 
