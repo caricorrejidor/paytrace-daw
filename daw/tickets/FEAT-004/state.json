@@ -1,11 +1,13 @@
 {
   "tier": "FEATURE",
-  "phase": "CODE",
+  "phase": "VERIFY",
   "autonomy": "minimal",
   "gates": {
     "define": true,
     "spec": true,
-    "threat": true
+    "threat": true,
+    "tests": true,
+    "sast": true
   },
   "history": [
     {
@@ -193,6 +195,17 @@
       "from": "VERIFY",
       "to": "CODE",
       "action": "corrective loop: ningun test protege los rotulos de las filas apiladas (AC-12)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T16:11:35Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "rotulos protegidos por un test: 300 tests y SAST en verde",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-004",
