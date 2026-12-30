@@ -48,3 +48,5 @@
 {"at": "2026-12-30T10:38:25Z", "file": "threat-FEAT-003.md", "name": "threat-validated-26c54d684203", "record": "receipt", "ticket": "FEAT-003", "tier": "FEATURE"}
 {"action": "spec corregida y revalidada: formato LCOV de funciones (Block 2)", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T10:38:42Z", "to": "CODE", "what": "openspec"}
 {"at": "2026-12-30T10:38:42Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:38:45Z", "block": "1/3", "phase": "CODE", "record": "block", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:38:45Z", "digest": "2d9bd07c38ed", "name": "review-block-1.md", "record": "evidence", "ticket": "FEAT-003"}
