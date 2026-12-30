@@ -1,0 +1,52 @@
+# SAST FEAT-004
+
+| Field | Value |
+|-------|-------|
+| Ticket | FEAT-004 |
+| Tools | gitleaks 8.30.1, bandit, pip-audit, npm audit y lectura del código |
+| Date | 2026-12-30 |
+
+Alcance: `app/bandeja.py`, `app/main.py` y los cambios en `frontend/src/`. El ticket no agrega ni
+cambia dependencias. Un agente que no escribió el código clasificó los avisos y revisó el cambio.
+
+| Rule | Verdict | Notes |
+|---|---|---|
+| F-SAST-01 | ✅ | sin secretos; los 4 avisos de gitleaks son falsos positivos, explicados abajo; `.env` está en `.gitignore` |
+| F-SAST-02 | ✅ | no hay base de datos ni consultas |
+| F-SAST-03 | ✅ | la aplicación no inicia procesos |
+| F-SAST-04 | ✅ | solo se lee el JSON propio con los datos simulados, sin cambios en el ticket |
+| F-SAST-05 | ✅ | las rutas de archivos son fijas |
+| F-SAST-06 | ✅ | React escapa los textos; no se inserta HTML, y la política de contenido sigue vigente |
+| F-SAST-07 | ✅ | el servidor no hace pedidos salientes |
+| F-SAST-08 | ✅ | no se usa criptografía |
+| F-SAST-09 | ✅ | no cambia la configuración del servidor; sin modo debug |
+| F-SAST-10 | ✅ | no se registran datos |
+| F-SAST-11 | ✅ | no hay carga de archivos |
+| F-SAST-12 | ✅ | los endpoints son de solo lectura |
+| F-SAST-13 | ✅ | pip-audit y npm audit: sin vulnerabilidades conocidas |
+| F-SAST-14 | ✅ | la lista no recibe parámetros; los datos se validan al cargar y los filtros actúan solo en el navegador |
+| F-SAST-15 | ✅ | la pantalla muestra un mensaje genérico, sin detalles internos |
+| F-SAST-16 | ✅ | sin dependencias nuevas |
+| F-SAST-17 | ✅ | sin código dinámico |
+
+## Falsos positivos
+
+gitleaks marcó cuatro valores con la regla `generic-api-key`, todos en recibos de DAW. Son la huella
+SHA-256 de `frontend/src/api.ts`: recalculada en cada commit, coincide.
+
+| Archivo | Commit |
+|---|---|
+| `daw/tickets/FEAT-004/receipts/test-coverage.json:36` | 909b432 y 549da70 |
+| `daw/tickets/FEAT-004/receipts/test-green-1.json:37` | 909b432 |
+| `daw/tickets/FEAT-004/receipts/test-green-2.json:47` | 549da70 |
+
+## Observaciones
+
+- Bandit informa dos avisos de severidad baja en `scripts/pruebas.py`, que el ticket no cambia. Ya se
+  revisaron en FEAT-003.
+
+## Suppressions
+None.
+
+Total: 17 clean, 0 vulnerabilities (0 critical, 0 high)
+Result: PASSED
