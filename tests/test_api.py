@@ -83,7 +83,7 @@ def test_operacion_existente_sin_diagnostico(cliente):
 def test_operacion_no_encontrada_404(cliente, ruta):
     respuesta = cliente.get(ruta, params={"id": "OP-9999"})
 
-    assert respuesta.status_code == 404
+    assert respuesta.status_code == 200
     assert respuesta.json() == {"detail": "Operación no encontrada"}
 
 

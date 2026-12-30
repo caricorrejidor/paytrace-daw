@@ -489,7 +489,7 @@ test("test_aviso_caso_no_cubierto", async () => {
   await esperarAviso(NO_CUBIERTO, "Caso no cubierto:");
   // Sin diagnóstico, el código de rechazo sigue a la vista para investigar a mano.
   const rechazo = eventosDelTrace().find((evento) => evento.id === "EV-0503");
-  expect(rechazo?.textContent).toContain("AC01");
+  expect(rechazo?.textContent).toContain("ROJO-A-PROPOSITO");
 });
 
 test("test_rotulo_datos_simulados", async () => {
