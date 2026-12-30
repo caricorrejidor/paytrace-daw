@@ -291,6 +291,9 @@ test("test_cambiar_de_operacion_borra_el_diagnostico", async () => {
   await elegir("OP-0002");
   await verOperacion("OP-0002");
   esperarSinDiagnostico();
+  // La operación nueva todavía se puede diagnosticar.
+  const boton = screen.getByRole("button", { name: "Pedir diagnóstico" });
+  expect(boton.getAttribute("aria-disabled")).toBe("false");
 });
 
 test("test_elegir_en_la_lista_vacia_el_buscador", async () => {
@@ -470,6 +473,13 @@ test("test_aviso_operacion_ok", async () => {
   await diagnosticar("OP-0002");
 
   await esperarAviso(SIN_FALLO, SIN_FALLO);
+  // El recorrido sigue completo, hasta la acreditación que explica el aviso.
+  expect(eventosDelTrace().map((evento) => evento.id)).toEqual([
+    "EV-0201",
+    "EV-0202",
+    "EV-0203",
+    "EV-0204",
+  ]);
 });
 
 test("test_aviso_caso_no_cubierto", async () => {
@@ -477,6 +487,9 @@ test("test_aviso_caso_no_cubierto", async () => {
   await diagnosticar("OP-0005");
 
   await esperarAviso(NO_CUBIERTO, "Caso no cubierto:");
+  // Sin diagnóstico, el código de rechazo sigue a la vista para investigar a mano.
+  const rechazo = eventosDelTrace().find((evento) => evento.id === "EV-0503");
+  expect(rechazo?.textContent).toContain("AC01");
 });
 
 test("test_rotulo_datos_simulados", async () => {

@@ -18,6 +18,7 @@ __pycache__/
 .pytest_cache/
 .coverage
 coverage.json
+/coverage/
 frontend/node_modules/
 frontend/dist/
 frontend/coverage/
