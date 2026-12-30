@@ -1,11 +1,9 @@
 {
   "tier": "FEATURE",
-  "phase": "CODE",
+  "phase": "PLAN",
   "autonomy": "minimal",
   "gates": {
-    "define": true,
-    "spec": true,
-    "threat": true
+    "define": true
   },
   "history": [
     {
@@ -132,6 +130,17 @@
       "ticket": "FEAT-004",
       "autonomy": "minimal",
       "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T15:50:40Z",
+      "from": "CODE",
+      "to": "PLAN",
+      "action": "corrective loop: la spec fija el corte en 1320 px y los rotulos actuales",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
     }
   ],
   "config": {
@@ -149,5 +158,5 @@
     "pid_started": "1798635160",
     "taken_at": "2026-12-30T12:55:53Z"
   },
-  "block": "2/2"
+  "block": null
 }

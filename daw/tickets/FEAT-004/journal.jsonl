@@ -99,3 +99,7 @@
 {"action": "corrective loop: corregir H1, H3 y H5 exige cambiar pantalla, spec y requisitos", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2026-12-30T15:50:35Z", "to": "CODE", "what": "openspec"}
 {"at": "2026-12-30T15:50:35Z", "gates": ["sast", "tests"], "phase": "CODE", "record": "spent", "ticket": "FEAT-004"}
 {"at": "2026-12-30T15:50:35Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-004"}
+{"action": "corrective loop: la spec fija el corte en 1320 px y los rotulos actuales", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2026-12-30T15:50:40Z", "to": "PLAN", "what": "openspec"}
+{"at": "2026-12-30T15:50:40Z", "block": null, "phase": "PLAN", "record": "block", "ticket": "FEAT-004"}
+{"at": "2026-12-30T15:50:40Z", "gates": ["spec", "threat"], "phase": "PLAN", "record": "spent", "ticket": "FEAT-004"}
+{"at": "2026-12-30T15:50:40Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-004"}
