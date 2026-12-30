@@ -24,6 +24,7 @@ pythonpath = ["."]
 testpaths = ["tests"]
 addopts = [
     "--cov=app",
+    "--cov=scripts",
     "--cov-branch",
     "--cov-report=term-missing",
     "--cov-report=json",
