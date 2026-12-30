@@ -1,0 +1,122 @@
+# Aprendizajes del M7
+
+Este documento reúne la evidencia de cada práctica y un borrador de mini-review. Los hechos los redactó
+la IA a partir de los registros. Las reflexiones personales quedan marcadas y las escribe Carina.
+
+No se consultaron las lecciones en la plataforma: se siguió el resumen de las consignas que entregó Carina.
+
+## L3 — Primer Pull Request
+
+**Adaptación:** la práctica se documenta sobre los Pull Requests reales de PayTrace, en lugar de crear
+otro repositorio.
+
+| PR | Contenido | Etiqueta | Integrado |
+|---|---|---|---|
+| [#1](https://github.com/caricorrejidor/paytrace-daw/pull/1) | Instalación de DAW | ninguna | 2026-12-28 |
+| [#2](https://github.com/caricorrejidor/paytrace-daw/pull/2) | FEAT-001, diagnóstico AM04 | `AI-assisted` | sí |
+| [#3](https://github.com/caricorrejidor/paytrace-daw/pull/3) | FEAT-002, consulta web | `AI-assisted` | sí |
+| [#4](https://github.com/caricorrejidor/paytrace-daw/pull/4) | Cierre del M6 | ninguna | sí |
+| [#5](https://github.com/caricorrejidor/paytrace-daw/pull/5) | FIX-001, licencias y atribuciones | `AI-assisted` | sí |
+
+**Borrador de mini-review**
+- Cada Pull Request describe el cambio, sus archivos, sus tests y qué parte hizo la IA.
+- Los cinco se integraron sin ninguna review registrada en GitHub y sin controles automáticos.
+- El tamaño dificulta revisar: el #3 suma 7.299 líneas en 71 archivos.
+
+**Reflexión de Carina:** pendiente.
+
+## L5 — Integración continua
+
+**Predicción de Carina, anterior a la implementación:**
+
+> Espero que el CI detecte tests fallidos, errores de compilación, problemas de lint, errores de tipos
+> y una cobertura inferior al mínimo establecido. Lo que más me interesa es que estas verificaciones se
+> ejecuten automáticamente en GitHub, sin depender de que Claude informe que las ejecutó localmente.
+
+**Evidencia**, en el [PR #6](https://github.com/caricorrejidor/paytrace-daw/pull/6):
+
+| Corrida | Commit | Resultado |
+|---|---|---|
+| [Verde](https://github.com/caricorrejidor/paytrace-daw/actions/runs/52738064234) | `1d1a0c3` | Cinco checks aprobados |
+| [Roja a propósito](https://github.com/caricorrejidor/paytrace-daw/actions/runs/52738196661) | `0450c27` | Fallan los dos checks de tests; los otros tres pasan |
+| [Verde restaurada](https://github.com/caricorrejidor/paytrace-daw/actions/runs/52738408690) | `e295dd9` | Cinco checks aprobados |
+
+En la corrida roja, los registros nombran los dos tests rotos: `test_operacion_no_encontrada_404` y
+`test_aviso_caso_no_cubierto`.
+
+Nombres exactos de los checks: `Tests y cobertura del servidor`, `Tests y cobertura de la pantalla`,
+`Estilo`, `Tipos` y `Compilación`.
+
+**Predicción y resultado**
+
+| Predicción | Resultado |
+|---|---|
+| Tests fallidos | Comprobado en GitHub |
+| Compilación, lint, tipos y cobertura | Tienen su check. Se comprobó con defectos reales en una copia local, no en GitHub |
+| Ejecución automática, sin depender de lo que informe Claude | Comprobado: GitHub inició las tres corridas |
+
+**Borrador de mini-review**
+- El workflow se ejecuta en cada Pull Request y en cada actualización de `main`. Cada job usa una máquina
+  nueva, instala las versiones exactas de los lockfiles y termina en menos de 20 segundos.
+- El workflow tiene permiso de solo lectura, no usa secretos y fija cada acción por su SHA.
+- El CI solo controla lo que se le pide. Una revisión encontró que cambiar el script `test` de la pantalla
+  dejaría el check en verde sin probar nada. Quedó anotado para otro ticket.
+- Un número también puede estar mal medido: DAW informó 50 % de cobertura de funciones donde había 100 %,
+  porque leía un formato anterior del reporte.
+
+**Reflexión de Carina:** pendiente.
+
+## L7 — Protección de `main`
+
+**Predicción de Carina, anterior a la configuración:**
+
+> Considero que main debe exigir un Pull Request, todos los checks aprobados, las conversaciones
+> resueltas y el bloqueo de pushes directos y force pushes. No debería existir una excepción por ser
+> administradora del repositorio. Como trabajo individualmente, compensaría la ausencia de aprobación
+> obligatoria de otro desarrollador mediante revisión independiente de IA y revisión humana propia.
+
+**Configuración:** ruleset [Protección de main](https://github.com/caricorrejidor/paytrace-daw/rules/30885055),
+activo sobre la rama por defecto.
+
+| Regla | Valor |
+|---|---|
+| Pull Request obligatorio | Sí, con 0 aprobaciones |
+| Checks obligatorios | Los cinco de L5, solo si los informa GitHub Actions |
+| Rama actualizada antes de integrar | Sí |
+| Conversaciones resueltas | Sí |
+| Descartar aprobaciones obsoletas | Sí |
+| Force push y eliminación de `main` | Bloqueados |
+| Bypass list | Vacía: tampoco puede saltearlo la administradora |
+
+**Evidencia de los bloqueos**
+
+1. Con el CI en rojo, el estado del PR #6 informado por GitHub fue:
+
+   | Momento | `mergeStateStatus` |
+   |---|---|
+   | Sin protección | `UNSTABLE`: se podía integrar |
+   | Con protección | `BLOCKED` |
+   | CI restaurado a verde | `CLEAN` |
+
+   No se intentó ejecutar el merge en rojo: la evidencia es el estado que informa GitHub.
+
+2. Push directo a `main` de un commit vacío, sin cambios de archivos. `main` quedó igual, en `abed280`:
+
+   ```text
+   remote: error: GH013: Repository rule violations found for refs/heads/main.
+   remote: - Changes must be made through a pull request.
+   remote: - 5 of 5 required status checks are expected.
+    ! [remote rejected] main (push declined due to repository rule violations)
+   ```
+
+**Adaptación del merge:** la consigna propone "squash and merge". PayTrace usa un commit de merge, porque
+los registros de DAW y los informes citan commits de cada rama y un squash los dejaría fuera de `main`.
+
+**Borrador de mini-review**
+- Un CI en rojo solo avisa. Lo que impide integrar es la regla que exige sus checks.
+- Exigir aprobaciones en un proyecto individual lo dejaría trabado, porque nadie puede aprobar su propio
+  Pull Request.
+- Con la bypass list vacía, la regla vale también para quien administra el repositorio. Esa persona aún
+  puede editar o desactivar el ruleset: la protección evita errores, no un cambio deliberado.
+
+**Reflexión de Carina:** pendiente.
