@@ -38,3 +38,10 @@
 {"at": "2026-12-30T13:06:00Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "e47fe9d794f9f7c3f99d726e7bf7dfc6fca863b93bbb4b047807eae084c1c379", "ticket": "FEAT-004"}
 {"at": "2026-12-30T13:06:01Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "aa573d22d064418585f36a3260ee975924e3d7eb6ad58eb59a3cf1c257b38684", "ticket": "FEAT-004"}
 {"at": "2026-12-30T13:06:01Z", "detail": "", "digest": "f7ea7a33ba655bd6d671f291b1710d62460e8e72e74f09ed19b10ec25df76c4c", "key": "block 1", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FEAT-004"}
+{"at": "2026-12-30T13:06:23Z", "event": "start", "name": "daw-implementer", "record": "subagent"}
+{"at": "2026-12-30T13:06:23Z", "event": "end", "name": "daw-implementer", "record": "subagent"}
+{"at": "2026-12-30T13:10:47Z", "idle_from": "last-tool", "idle_since": "2026-12-30T13:10:29Z", "record": "turn"}
+{"action": "correcci\u00f3n: DAW le\u00eda como tests dos textos de la spec que no lo son (Block 2)", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2026-12-30T13:11:17Z", "to": "PLAN", "what": "openspec"}
+{"at": "2026-12-30T13:11:17Z", "block": null, "phase": "PLAN", "record": "block", "ticket": "FEAT-004"}
+{"at": "2026-12-30T13:11:17Z", "gates": ["spec", "threat"], "phase": "PLAN", "record": "spent", "ticket": "FEAT-004"}
+{"at": "2026-12-30T13:11:17Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-004"}
