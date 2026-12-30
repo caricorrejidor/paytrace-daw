@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T13:24:50Z",
+  "at": "2026-12-30T16:05:32Z",
   "base": {
     "not_measured": "`uv` exited 127: the command could not start (Using CPython 3.12.16\nCreating virtual environment at: .venv\nwarning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.\n         If the cache and target direc)",
     "sha": "606306583c1fafa39be2ab99b13c200ddf552267"
@@ -37,7 +37,7 @@
     "frontend/src/bandeja.ts": "fd86fdc7b28eac404a6dd5a1877355bcf66e5afea68f65f8199d5460bca07e25",
     "frontend/src/componentes/Buscador.tsx": "06d9714178156cb650e541746b43dfea646653251bffc341d754f65dc8aef679",
     "frontend/src/componentes/Diagnostico.tsx": "fdacf71f4dd94bb0cebf18b5f0aed0e80c3ae427ebb008ca002b557d8b9eaa14",
-    "frontend/src/componentes/ListaOperaciones.tsx": "0653392a30a43c8bf0fa652cc7542fe0ddb960bd03e5123c11d8efb0a76a5219",
+    "frontend/src/componentes/ListaOperaciones.tsx": "c8b63607977ded9738fcf7d93fba66959db325ed26e5e598b76d78ddcaadc14f",
     "frontend/src/componentes/Trace.tsx": "903620e36b49af95cec89180deeb6beb2e47358fa1f14672c5d52231c16cbfa5",
     "scripts/pruebas.py": "f030910a901dc8dae7b92d7ac91dbcdc86ebfd06763dd0695e22370e72b3193c"
   },
@@ -45,7 +45,7 @@
   "format": "lcov",
   "report": {
     "path": "coverage/lcov.info",
-    "sha256": "3cb8cb6398dc34887f6a0545e5935d70157acc768f02362cde2f5a91b30de1ae"
+    "sha256": "670cacbe5a81f33574a52ab93e87f19a48ac455f9c8ac4060c70a81d79d30db6"
   },
   "result": "measured",
   "totals": {

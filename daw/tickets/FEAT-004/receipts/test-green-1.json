@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T13:24:50Z",
+  "at": "2026-12-30T16:05:05Z",
   "block": 1,
   "block_run": {
     "argv": [
@@ -15,7 +15,7 @@
       "tests/test_bandeja.py::test_resumen_con_evento_faltante",
       "tests/test_api.py::test_responde_en_dos_segundos_p95"
     ],
-    "duration_s": 5.894,
+    "duration_s": 23.017,
     "exit_code": 0
   },
   "command": "uv run --locked python scripts/pruebas.py",
@@ -27,18 +27,19 @@
       "python",
       "scripts/pruebas.py"
     ],
-    "duration_s": 18.174,
+    "duration_s": 19.986,
     "exit_code": 0
   },
   "production": {
     "AGENTS.md": "cf35b66d50c60c7c97fe2383307cb4fe1b0dfa971bcc5ac99be151d874e2fceb",
-    "README.md": "f0775854be5d1ffc85c6e4539092845aed265c27cf90de73b52a1e6f8dc3d8f2",
+    "README.md": "7676010ab5d559afd1a64072979cc3d84020e7bbf24bd43fe8f26079dc424f30",
     "app/bandeja.py": "b297f6ede4d93c0672bb67762f3e7a43ce6d68deba9d25328eb19d12d4c80636",
     "app/main.py": "201f10cf44967ecf66311e301eaa4a668a8ad0fb0620e071a66cd1b5894b264a",
     "frontend/src/api.ts": "571cad970c023e2397d81d72de34b1964bb680648c18abb21805fb3b21b6dc6b",
     "frontend/src/bandeja.ts": "fd86fdc7b28eac404a6dd5a1877355bcf66e5afea68f65f8199d5460bca07e25",
-    "frontend/src/componentes/ListaOperaciones.tsx": "0653392a30a43c8bf0fa652cc7542fe0ddb960bd03e5123c11d8efb0a76a5219",
-    "frontend/src/estilos.css": "2e98270fe32dc9610784782af63e436c6f459f8ad42db1f2d0d82f56c99fd39c"
+    "frontend/src/componentes/ListaOperaciones.tsx": "c8b63607977ded9738fcf7d93fba66959db325ed26e5e598b76d78ddcaadc14f",
+    "frontend/src/estilos.css": "b8974807442e918207877b422ce5a693cf7934e9ee981dc1d8c3448ff0c01925",
+    "frontend/vite.config.ts": "974aaeefa9757a2f4cb4b541ee7f1f8c652e0f9a49f88b852b23e8a7e843a57d"
   },
   "result": "green",
   "selection": [

@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-30T15:56:16Z",
+  "block": 3,
+  "command": "uv run --locked python scripts/pruebas.py",
+  "duration_s": 10.409,
+  "exit_code": 1,
+  "failing": [
+    "frontend/src/App.test.tsx::test_rotulos_del_inicio_y_de_los_codigos",
+    "frontend/src/App.test.tsx::test_ordena_por_inicio",
+    "frontend/src/estilos.test.ts::test_vista_unica_solo_debajo_de_1100_px",
+    "frontend/src/estilos.test.ts::test_texto_de_14_px_o_mas"
+  ],
+  "result": "red",
+  "runs": [
+    {
+      "duration_s": 2.955,
+      "exit_code": 1,
+      "test": "frontend/src/App.test.tsx::test_rotulos_del_inicio_y_de_los_codigos"
+    },
+    {
+      "duration_s": 2.799,
+      "exit_code": 1,
+      "test": "frontend/src/App.test.tsx::test_ordena_por_inicio"
+    },
+    {
+      "duration_s": 2.335,
+      "exit_code": 1,
+      "test": "frontend/src/estilos.test.ts::test_vista_unica_solo_debajo_de_1100_px"
+    },
+    {
+      "duration_s": 2.32,
+      "exit_code": 1,
+      "test": "frontend/src/estilos.test.ts::test_texto_de_14_px_o_mas"
+    }
+  ],
+  "selection": [
+    "frontend/src/App.test.tsx::test_rotulos_del_inicio_y_de_los_codigos",
+    "frontend/src/App.test.tsx::test_ordena_por_inicio",
+    "frontend/src/estilos.test.ts::test_vista_unica_solo_debajo_de_1100_px",
+    "frontend/src/estilos.test.ts::test_texto_de_14_px_o_mas"
+  ]
+}
