@@ -1,0 +1,119 @@
+{
+  "at": "2026-12-30T13:12:31Z",
+  "block": 2,
+  "command": "uv run --locked python scripts/pruebas.py",
+  "duration_s": 41.964,
+  "exit_code": 1,
+  "failing": [
+    "frontend/src/bandeja.test.ts::test_ordena_como_instantes",
+    "frontend/src/bandeja.test.ts::test_ordena_por_id",
+    "frontend/src/bandeja.test.ts::test_empate_se_ordena_por_id",
+    "frontend/src/bandeja.test.ts::test_operacion_sin_fecha_va_al_final",
+    "frontend/src/bandeja.test.ts::test_opciones_salen_de_los_datos",
+    "frontend/src/App.test.tsx::test_muestra_lista_con_estados",
+    "frontend/src/App.test.tsx::test_varios_codigos_o_ninguno",
+    "frontend/src/App.test.tsx::test_filtra_por_estado",
+    "frontend/src/App.test.tsx::test_filtra_por_codigo",
+    "frontend/src/App.test.tsx::test_filtros_sin_resultados_y_quitarlos",
+    "frontend/src/App.test.tsx::test_cambia_el_orden",
+    "frontend/src/App.test.tsx::test_buscar_una_operacion_filtrada",
+    "frontend/src/App.test.tsx::test_volver_conserva_filtros_y_orden",
+    "frontend/src/App.test.tsx::test_rotulo_datos_simulados",
+    "frontend/src/App.test.tsx::test_error_al_cargar_la_lista"
+  ],
+  "result": "red",
+  "runs": [
+    {
+      "duration_s": 2.383,
+      "exit_code": 1,
+      "test": "frontend/src/bandeja.test.ts::test_ordena_como_instantes"
+    },
+    {
+      "duration_s": 2.258,
+      "exit_code": 1,
+      "test": "frontend/src/bandeja.test.ts::test_ordena_por_id"
+    },
+    {
+      "duration_s": 2.274,
+      "exit_code": 1,
+      "test": "frontend/src/bandeja.test.ts::test_empate_se_ordena_por_id"
+    },
+    {
+      "duration_s": 2.391,
+      "exit_code": 1,
+      "test": "frontend/src/bandeja.test.ts::test_operacion_sin_fecha_va_al_final"
+    },
+    {
+      "duration_s": 2.443,
+      "exit_code": 1,
+      "test": "frontend/src/bandeja.test.ts::test_opciones_salen_de_los_datos"
+    },
+    {
+      "duration_s": 3.026,
+      "exit_code": 1,
+      "test": "frontend/src/App.test.tsx::test_muestra_lista_con_estados"
+    },
+    {
+      "duration_s": 3.606,
+      "exit_code": 1,
+      "test": "frontend/src/App.test.tsx::test_varios_codigos_o_ninguno"
+    },
+    {
+      "duration_s": 2.838,
+      "exit_code": 1,
+      "test": "frontend/src/App.test.tsx::test_filtra_por_estado"
+    },
+    {
+      "duration_s": 3.157,
+      "exit_code": 1,
+      "test": "frontend/src/App.test.tsx::test_filtra_por_codigo"
+    },
+    {
+      "duration_s": 3.015,
+      "exit_code": 1,
+      "test": "frontend/src/App.test.tsx::test_filtros_sin_resultados_y_quitarlos"
+    },
+    {
+      "duration_s": 2.719,
+      "exit_code": 1,
+      "test": "frontend/src/App.test.tsx::test_cambia_el_orden"
+    },
+    {
+      "duration_s": 3.001,
+      "exit_code": 1,
+      "test": "frontend/src/App.test.tsx::test_buscar_una_operacion_filtrada"
+    },
+    {
+      "duration_s": 2.968,
+      "exit_code": 1,
+      "test": "frontend/src/App.test.tsx::test_volver_conserva_filtros_y_orden"
+    },
+    {
+      "duration_s": 2.95,
+      "exit_code": 1,
+      "test": "frontend/src/App.test.tsx::test_rotulo_datos_simulados"
+    },
+    {
+      "duration_s": 2.935,
+      "exit_code": 1,
+      "test": "frontend/src/App.test.tsx::test_error_al_cargar_la_lista"
+    }
+  ],
+  "selection": [
+    "frontend/src/bandeja.test.ts::test_ordena_como_instantes",
+    "frontend/src/bandeja.test.ts::test_ordena_por_id",
+    "frontend/src/bandeja.test.ts::test_empate_se_ordena_por_id",
+    "frontend/src/bandeja.test.ts::test_operacion_sin_fecha_va_al_final",
+    "frontend/src/bandeja.test.ts::test_opciones_salen_de_los_datos",
+    "frontend/src/App.test.tsx::test_muestra_lista_con_estados",
+    "frontend/src/App.test.tsx::test_varios_codigos_o_ninguno",
+    "frontend/src/App.test.tsx::test_filtra_por_estado",
+    "frontend/src/App.test.tsx::test_filtra_por_codigo",
+    "frontend/src/App.test.tsx::test_filtros_sin_resultados_y_quitarlos",
+    "frontend/src/App.test.tsx::test_cambia_el_orden",
+    "frontend/src/App.test.tsx::test_buscar_una_operacion_filtrada",
+    "frontend/src/App.test.tsx::test_volver_conserva_filtros_y_orden",
+    "frontend/src/App.test.tsx::test_rotulo_datos_simulados",
+    "frontend/src/App.test.tsx::test_error_al_cargar_la_lista"
+  ]
+}

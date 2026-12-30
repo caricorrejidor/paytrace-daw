@@ -25,6 +25,14 @@ muestre `Uvicorn running on http://127.0.0.1:8000`, abrí <http://127.0.0.1:8000
 
 Para detener la aplicación, presioná `Ctrl+C` en esa terminal.
 
+## Bandeja de investigación
+
+La lista muestra la fecha, el último evento, los códigos de motivo y el estado de cada operación.
+Podés filtrarla por estado y por código, y ordenarla por fecha o por ID. Los filtros se conservan al
+volver de una operación, y la búsqueda por ID encuentra también las que ellos ocultan.
+
+Un código de motivo es un dato del trace, no la causa: la causa aparece al pedir el diagnóstico.
+
 ## Operaciones para probar
 
 | ID | Estado | Qué muestra al pedir el diagnóstico |

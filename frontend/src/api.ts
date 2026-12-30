@@ -1,6 +1,9 @@
 export interface ResumenOperacion {
   id: string;
   estado: string;
+  momento: string | null;
+  ultimo_evento: string | null;
+  codigos_motivo: string[];
 }
 
 export interface Evento {
@@ -11,7 +14,9 @@ export interface Evento {
   emisor: string;
 }
 
-export interface Operacion extends ResumenOperacion {
+export interface Operacion {
+  id: string;
+  estado: string;
   trace: Evento[];
 }
 

@@ -54,3 +54,16 @@
 {"at": "2026-12-30T13:11:32Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-004"}
 {"at": "2026-12-30T13:11:36Z", "block": "1/2", "phase": "CODE", "record": "block", "ticket": "FEAT-004"}
 {"at": "2026-12-30T13:11:36Z", "digest": "f7ea7a33ba65", "name": "review-block-1.md", "record": "evidence", "ticket": "FEAT-004"}
+{"at": "2026-12-30T13:12:31Z", "file": "test-red-2.json", "name": "test-red-2.json", "record": "receipt", "sha256": "04090d728bcc0a60f2b2f7c75bfdf4a9a965e939f1dfd84bf500520e3b72eecc", "ticket": "FEAT-004"}
+{"at": "2026-12-30T13:14:26Z", "file": "test-green-2.json", "name": "test-green-2.json", "record": "receipt", "sha256": "10d1fcbee598029d083acf163f389e1c58db3cb90315d6ecb0dd0ef5da828496", "ticket": "FEAT-004"}
+{"at": "2026-12-30T13:14:26Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "af968acb2d2543462cb3c96553b25c40e93658d33eabc5922eb0679ce11fcdac", "ticket": "FEAT-004"}
+{"at": "2026-12-30T13:14:54Z", "idle_from": "last-tool", "idle_since": "2026-12-30T13:14:41Z", "record": "turn"}
+{"at": "2026-12-30T13:16:36Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T13:16:36Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T13:16:36Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2026-12-30T13:16:36Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2026-12-30T13:17:28Z", "idle_from": "last-tool", "idle_since": "2026-12-30T13:17:14Z", "record": "turn"}
+{"at": "2026-12-30T13:22:48Z", "idle_from": "last-tool", "idle_since": "2026-12-30T13:22:31Z", "record": "turn"}
+{"at": "2026-12-30T13:23:37Z", "file": "test-green-2.json", "name": "test-green-2.json", "record": "receipt", "sha256": "7d315356678bdd1b57ba5d8131bfbbd74e2b455576dea2d4d25bb2dec6e91cdf", "ticket": "FEAT-004"}
+{"at": "2026-12-30T13:23:37Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "e7517a4ef6419c36a1cf81ae4891d9268851955de169dc60056ccea45e23490a", "ticket": "FEAT-004"}
+{"at": "2026-12-30T13:24:02Z", "detail": "", "digest": "f000bd4a630f86c7a8025dc741854fb1d7685ba77011838dfd7666a9172d7cb5", "key": "block 2", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FEAT-004"}

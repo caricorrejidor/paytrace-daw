@@ -1,0 +1,70 @@
+{
+  "at": "2026-12-30T13:23:37Z",
+  "block": 2,
+  "block_run": {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/pruebas.py",
+      "frontend/src/bandeja.test.ts::test_ordena_como_instantes",
+      "frontend/src/bandeja.test.ts::test_ordena_por_id",
+      "frontend/src/bandeja.test.ts::test_empate_se_ordena_por_id",
+      "frontend/src/bandeja.test.ts::test_operacion_sin_fecha_va_al_final",
+      "frontend/src/bandeja.test.ts::test_opciones_salen_de_los_datos",
+      "frontend/src/App.test.tsx::test_muestra_lista_con_estados",
+      "frontend/src/App.test.tsx::test_varios_codigos_o_ninguno",
+      "frontend/src/App.test.tsx::test_filtra_por_estado",
+      "frontend/src/App.test.tsx::test_filtra_por_codigo",
+      "frontend/src/App.test.tsx::test_filtros_sin_resultados_y_quitarlos",
+      "frontend/src/App.test.tsx::test_cambia_el_orden",
+      "frontend/src/App.test.tsx::test_buscar_una_operacion_filtrada",
+      "frontend/src/App.test.tsx::test_volver_conserva_filtros_y_orden",
+      "frontend/src/App.test.tsx::test_rotulo_datos_simulados",
+      "frontend/src/App.test.tsx::test_error_al_cargar_la_lista"
+    ],
+    "duration_s": 3.258,
+    "exit_code": 0
+  },
+  "command": "uv run --locked python scripts/pruebas.py",
+  "full_run": {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/pruebas.py"
+    ],
+    "duration_s": 14.057,
+    "exit_code": 0
+  },
+  "production": {
+    "AGENTS.md": "cf35b66d50c60c7c97fe2383307cb4fe1b0dfa971bcc5ac99be151d874e2fceb",
+    "README.md": "f0775854be5d1ffc85c6e4539092845aed265c27cf90de73b52a1e6f8dc3d8f2",
+    "app/bandeja.py": "b297f6ede4d93c0672bb67762f3e7a43ce6d68deba9d25328eb19d12d4c80636",
+    "app/main.py": "201f10cf44967ecf66311e301eaa4a668a8ad0fb0620e071a66cd1b5894b264a",
+    "frontend/src/api.ts": "571cad970c023e2397d81d72de34b1964bb680648c18abb21805fb3b21b6dc6b",
+    "frontend/src/bandeja.ts": "fd86fdc7b28eac404a6dd5a1877355bcf66e5afea68f65f8199d5460bca07e25",
+    "frontend/src/componentes/ListaOperaciones.tsx": "0653392a30a43c8bf0fa652cc7542fe0ddb960bd03e5123c11d8efb0a76a5219",
+    "frontend/src/estilos.css": "2e98270fe32dc9610784782af63e436c6f459f8ad42db1f2d0d82f56c99fd39c"
+  },
+  "result": "green",
+  "selection": [
+    "frontend/src/bandeja.test.ts::test_ordena_como_instantes",
+    "frontend/src/bandeja.test.ts::test_ordena_por_id",
+    "frontend/src/bandeja.test.ts::test_empate_se_ordena_por_id",
+    "frontend/src/bandeja.test.ts::test_operacion_sin_fecha_va_al_final",
+    "frontend/src/bandeja.test.ts::test_opciones_salen_de_los_datos",
+    "frontend/src/App.test.tsx::test_muestra_lista_con_estados",
+    "frontend/src/App.test.tsx::test_varios_codigos_o_ninguno",
+    "frontend/src/App.test.tsx::test_filtra_por_estado",
+    "frontend/src/App.test.tsx::test_filtra_por_codigo",
+    "frontend/src/App.test.tsx::test_filtros_sin_resultados_y_quitarlos",
+    "frontend/src/App.test.tsx::test_cambia_el_orden",
+    "frontend/src/App.test.tsx::test_buscar_una_operacion_filtrada",
+    "frontend/src/App.test.tsx::test_volver_conserva_filtros_y_orden",
+    "frontend/src/App.test.tsx::test_rotulo_datos_simulados",
+    "frontend/src/App.test.tsx::test_error_al_cargar_la_lista"
+  ]
+}

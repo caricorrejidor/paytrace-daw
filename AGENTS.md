@@ -46,6 +46,7 @@ Todos los datos son simulados.
 | How the frontend suite is run | `npm --prefix frontend test` |
 | How style is checked | `uv run --locked ruff check .` y `npm --prefix frontend run lint` |
 | How frontend types are checked | `npm --prefix frontend run typecheck` |
+| How the frontend is built | `npm --prefix frontend run build` |
 | What a skipped test owes | Motivo documentado |
 
 Configurar y verificar la medición de cobertura antes

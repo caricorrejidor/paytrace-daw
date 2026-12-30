@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T13:06:00Z",
+  "at": "2026-12-30T13:23:37Z",
   "base": {
     "not_measured": "`uv` exited 127: the command could not start (Using CPython 3.12.16\nCreating virtual environment at: .venv\nwarning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.\n         If the cache and target direc)",
     "sha": "606306583c1fafa39be2ab99b13c200ddf552267"
@@ -7,23 +7,23 @@
   "change": {
     "against": "origin/main",
     "base": "606306583c1fafa39be2ab99b13c200ddf552267",
-    "coverable": 19,
-    "covered": 19,
+    "coverable": 53,
+    "covered": 53,
     "pct": 100.0,
     "uncovered": {}
   },
   "counts": {
     "branch": [
-      187,
-      187
+      220,
+      220
     ],
     "function": [
-      76,
-      76
+      95,
+      95
     ],
     "line": [
-      451,
-      451
+      484,
+      484
     ]
   },
   "files": {
@@ -33,10 +33,11 @@
     "app/dominio.py": "a5eee96dbfcc7e1614892aa86c02e4944ed7fbc8c5f0409bbeb2f7d4deb93b97",
     "app/main.py": "201f10cf44967ecf66311e301eaa4a668a8ad0fb0620e071a66cd1b5894b264a",
     "frontend/src/App.tsx": "c5e9ed332bb8483f8e2f7bc56981fa8206e4c6e1cc56eab79f02bc458787da00",
-    "frontend/src/api.ts": "cdc3223bca7c179155843e938f59c1de85774cadf3b0ced317d59d3c1845c8ca",
+    "frontend/src/api.ts": "571cad970c023e2397d81d72de34b1964bb680648c18abb21805fb3b21b6dc6b",
+    "frontend/src/bandeja.ts": "fd86fdc7b28eac404a6dd5a1877355bcf66e5afea68f65f8199d5460bca07e25",
     "frontend/src/componentes/Buscador.tsx": "06d9714178156cb650e541746b43dfea646653251bffc341d754f65dc8aef679",
     "frontend/src/componentes/Diagnostico.tsx": "fdacf71f4dd94bb0cebf18b5f0aed0e80c3ae427ebb008ca002b557d8b9eaa14",
-    "frontend/src/componentes/ListaOperaciones.tsx": "b7146e3503dc1300926ea4913d14b6d8e858ee109fdf388afed183912f85eefc",
+    "frontend/src/componentes/ListaOperaciones.tsx": "0653392a30a43c8bf0fa652cc7542fe0ddb960bd03e5123c11d8efb0a76a5219",
     "frontend/src/componentes/Trace.tsx": "903620e36b49af95cec89180deeb6beb2e47358fa1f14672c5d52231c16cbfa5",
     "scripts/pruebas.py": "f030910a901dc8dae7b92d7ac91dbcdc86ebfd06763dd0695e22370e72b3193c"
   },
@@ -44,7 +45,7 @@
   "format": "lcov",
   "report": {
     "path": "coverage/lcov.info",
-    "sha256": "48a3783a2b323ec23a53bd7054f0cf6a4ff7b9629cddc26e485b0e9b5e9ef3ff"
+    "sha256": "3cb8cb6398dc34887f6a0545e5935d70157acc768f02362cde2f5a91b30de1ae"
   },
   "result": "measured",
   "totals": {

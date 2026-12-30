@@ -109,7 +109,8 @@ svg {
 }
 
 button,
-input {
+input,
+select {
   min-height: 44px;
   border: 1px solid var(--control);
   border-radius: 3px;
@@ -122,7 +123,8 @@ input {
     color 150ms;
 }
 
-button {
+button,
+select {
   cursor: pointer;
 }
 
@@ -150,6 +152,7 @@ button {
 
 /* Los textos de la API van en minúscula; la mayúscula inicial es solo visual. */
 .estado span::first-letter,
+tbody td::first-letter,
 .explicacion::first-letter,
 .carriles strong::first-letter,
 .hecho h4::first-letter {
@@ -202,7 +205,8 @@ h1 {
   font-weight: 600;
 }
 
-.buscador button:hover {
+.buscador button:hover,
+.quitar-filtros:hover {
   background: var(--texto);
   color: var(--fondo);
 }
@@ -229,7 +233,7 @@ h1 {
 .mesa {
   flex: 1;
   display: grid;
-  grid-template-columns: 248px minmax(0, 1fr);
+  grid-template-columns: 460px minmax(0, 1fr);
 }
 
 .caso {
@@ -257,29 +261,96 @@ h1 {
 }
 
 .lista > p {
+  padding: 0 12px 10px;
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  max-width: 460px;
+  padding: 0 12px 14px;
+}
+
+/* El orden ocupa las dos columnas: sus opciones son largas. */
+.filtros > :last-child {
+  grid-column: 1 / -1;
+}
+
+.filtros label {
+  color: var(--secundario);
+  font-size: 0.875rem;
+}
+
+.filtros select {
+  width: 100%;
+  padding: 0 8px;
+}
+
+/* El estado se ve igual que en la tabla: "Fallida". */
+.filtros > :first-child select {
+  text-transform: capitalize;
+}
+
+.quitar-filtros {
+  margin-left: 12px;
   padding: 0 12px;
+  font-weight: 600;
 }
 
 table {
   width: 100%;
   table-layout: fixed;
   border-spacing: 0;
+  font-size: 0.875rem;
+  text-align: left;
 }
 
 th,
 td {
-  padding: 0;
+  padding: 8px 8px 8px 0;
+  vertical-align: baseline;
   transition: background-color 150ms;
 }
 
-tbody th {
-  position: relative;
-  border-radius: 3px 0 0 3px;
+tr > :first-child {
+  width: 35%;
+  padding-left: 12px;
+}
+
+tr > :nth-child(2) {
+  width: 24%;
+}
+
+tr > :nth-child(3) {
+  width: 20%;
+}
+
+tr > :last-child {
+  width: 21%;
+}
+
+thead th {
+  border-bottom: 1px solid var(--linea);
+  color: var(--secundario);
   font-weight: 500;
 }
 
-tbody td {
-  padding-right: 12px;
+/* El área del botón se ubica respecto de la fila. */
+tbody tr {
+  position: relative;
+}
+
+tbody th {
+  border-radius: 3px 0 0 3px;
+  font-weight: 400;
+}
+
+tbody th .secundario {
+  font-size: 0.8125rem;
+}
+
+tbody td:last-child {
   border-radius: 0 3px 3px 0;
 }
 
@@ -289,19 +360,17 @@ tbody tr:is(:hover, :has([aria-current="true"])) > * {
 
 tbody button {
   display: block;
-  width: 100%;
-  padding: 0 12px;
+  min-height: 0;
+  padding: 0;
   border: 0;
-  font-family: var(--mono);
-  text-align: left;
+  font: 500 1rem/1.5 var(--mono);
 }
 
-/* El botón se extiende sobre la columna de al lado, que mide lo mismo, así se
-   puede tocar toda la fila. */
+/* El botón se extiende sobre las cuatro columnas, así se puede tocar toda la fila. */
 tbody button::after {
   content: "";
   position: absolute;
-  inset: 0 -100% 0 0;
+  inset: 0;
   border: 1px solid transparent;
   border-radius: 3px;
 }
@@ -333,7 +402,12 @@ tbody button:focus-visible::after {
 }
 
 td .estado {
-  justify-content: flex-end;
+  font-size: inherit;
+}
+
+/* Alinea la fila con el texto del estado, y no con su ícono. */
+td .estado > span {
+  align-self: baseline;
 }
 
 .estado svg {
@@ -704,7 +778,7 @@ dt {
 }
 
 /* Sin lugar para la lista lateral: se ve la lista o la operación. */
-@media (width < 1100px) {
+@media (width < 1320px) {
   .mesa {
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
@@ -792,6 +866,47 @@ dt {
   .buscador label,
   .buscador p {
     grid-column: 1 / -1;
+  }
+
+  /* Las cuatro columnas entran en 320 px sin cortar palabras. */
+  table,
+  tbody td.secundario,
+  tbody th .secundario {
+    font-size: 0.75rem;
+  }
+
+  th,
+  td {
+    padding-right: 6px;
+  }
+
+  tr > :first-child {
+    width: 33%;
+  }
+
+  tr > :nth-child(2) {
+    width: 26%;
+  }
+
+  tr > :nth-child(3) {
+    width: 19%;
+  }
+
+  tr > :last-child {
+    width: 22%;
+  }
+
+  tbody button {
+    font-size: 0.875rem;
+  }
+
+  td .estado {
+    gap: 4px;
+  }
+
+  td .estado svg {
+    width: 14px;
+    height: 14px;
   }
 
   .ficha p {
