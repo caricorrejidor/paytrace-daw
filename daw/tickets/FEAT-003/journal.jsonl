@@ -39,3 +39,7 @@
 {"at": "2026-12-30T10:38:02Z", "detail": "", "digest": "2d9bd07c38ed687d9cfa2063db9b06502bf796c73a4a60e2bd4d076ae81b830e", "key": "block 1", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FEAT-003"}
 {"at": "2026-12-30T10:38:19Z", "block": "1/3", "phase": "CODE", "record": "block", "ticket": "FEAT-003"}
 {"at": "2026-12-30T10:38:19Z", "digest": "2d9bd07c38ed", "name": "review-block-1.md", "record": "evidence", "ticket": "FEAT-003"}
+{"action": "correcci\u00f3n: el reporte LCOV de Python necesita el formato de funciones que lee DAW (Block 2)", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FEAT-003", "tier": "FEATURE", "timestamp": "2026-12-30T10:38:22Z", "to": "PLAN", "what": "openspec"}
+{"at": "2026-12-30T10:38:22Z", "block": null, "phase": "PLAN", "record": "block", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:38:22Z", "gates": ["spec", "threat"], "phase": "PLAN", "record": "spent", "ticket": "FEAT-003"}
+{"at": "2026-12-30T10:38:22Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-003"}

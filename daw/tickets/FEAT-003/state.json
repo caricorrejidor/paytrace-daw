@@ -1,11 +1,9 @@
 {
   "tier": "FEATURE",
-  "phase": "CODE",
+  "phase": "PLAN",
   "autonomy": "minimal",
   "gates": {
-    "define": true,
-    "spec": true,
-    "threat": true
+    "define": true
   },
   "history": [
     {
@@ -48,6 +46,17 @@
       "ticket": "FEAT-003",
       "autonomy": "minimal",
       "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T10:38:22Z",
+      "from": "CODE",
+      "to": "PLAN",
+      "action": "corrección: el reporte LCOV de Python necesita el formato de funciones que lee DAW (Block 2)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-003",
+      "autonomy": "minimal",
+      "what": "openspec"
     }
   ],
   "config": {
@@ -65,5 +74,5 @@
     "pid_started": "1798626157",
     "taken_at": "2026-12-30T10:25:40Z"
   },
-  "block": "1/3"
+  "block": null
 }
