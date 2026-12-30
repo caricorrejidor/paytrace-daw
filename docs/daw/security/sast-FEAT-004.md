@@ -7,11 +7,12 @@
 | Date | 2026-12-30 |
 
 Alcance: `app/bandeja.py`, `app/main.py` y los cambios en `frontend/src/`. El ticket no agrega ni
-cambia dependencias. Un agente que no escribió el código clasificó los avisos y revisó el cambio.
+cambia dependencias. Un agente que no escribió el código clasificó los primeros cuatro avisos y revisó el cambio. Las
+correcciones de la review (`641d3f5`) las revisó Claude: cambian textos y estilos, sin datos ni entradas nuevas.
 
 | Rule | Verdict | Notes |
 |---|---|---|
-| F-SAST-01 | ✅ | sin secretos; los 4 avisos de gitleaks son falsos positivos, explicados abajo; `.env` está en `.gitignore` |
+| F-SAST-01 | ✅ | sin secretos; los 6 avisos de gitleaks son falsos positivos, explicados abajo; `.env` está en `.gitignore` |
 | F-SAST-02 | ✅ | no hay base de datos ni consultas |
 | F-SAST-03 | ✅ | la aplicación no inicia procesos |
 | F-SAST-04 | ✅ | solo se lee el JSON propio con los datos simulados, sin cambios en el ticket |
@@ -31,7 +32,7 @@ cambia dependencias. Un agente que no escribió el código clasificó los avisos
 
 ## Falsos positivos
 
-gitleaks marcó cuatro valores con la regla `generic-api-key`, todos en recibos de DAW. Son la huella
+gitleaks marcó seis valores con la regla `generic-api-key`, todos en recibos de DAW. Son la huella
 SHA-256 de `frontend/src/api.ts`: recalculada en cada commit, coincide.
 
 | Archivo | Commit |
@@ -39,6 +40,8 @@ SHA-256 de `frontend/src/api.ts`: recalculada en cada commit, coincide.
 | `daw/tickets/FEAT-004/receipts/test-coverage.json:36` | 909b432 y 549da70 |
 | `daw/tickets/FEAT-004/receipts/test-green-1.json:37` | 909b432 |
 | `daw/tickets/FEAT-004/receipts/test-green-2.json:47` | 549da70 |
+| `daw/tickets/FEAT-004/receipts/test-green-1.json:38` | 6a9185c |
+| `daw/tickets/FEAT-004/receipts/test-green-3.json:36` | 09432f8 |
 
 ## Observaciones
 
