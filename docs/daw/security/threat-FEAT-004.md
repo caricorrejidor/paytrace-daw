@@ -12,7 +12,7 @@
 | Component | Source in the spec |
 |---|---|
 | `app/bandeja.py` y `GET /api/operaciones` | Block 1 |
-| `frontend/src/bandeja.ts` y `frontend/src/componentes/ListaOperaciones.tsx` | Block 2 |
+| `frontend/src/bandeja.ts` y `frontend/src/componentes/ListaOperaciones.tsx` | Block 2, Block 3 |
 
 ## Trust boundaries
 
@@ -31,7 +31,7 @@
 
 ### `frontend/src/bandeja.ts` y `frontend/src/componentes/ListaOperaciones.tsx`
 - **Spoofing:** la pantalla solo se comunica con su propio origen, por la política de seguridad de contenido existente.
-- **Tampering:** un texto del trace con HTML podría alterar la página; React lo escapa y no se usa `dangerouslySetInnerHTML` (R-01).
+- **Tampering:** un texto del trace con HTML podría alterar la página; React lo escapa y no se usa `dangerouslySetInnerHTML` (R-01). Los rótulos que `estilos.css` muestra con `attr(data-rotulo)` son textos fijos del código, no datos del trace.
 - **Repudiation:** los filtros viven en la memoria de la página y no producen acciones sobre los datos.
 - **Information Disclosure:** los filtros no se guardan en la URL ni en el navegador.
 - **Denial of Service:** el filtro y el orden recorren una lista chica; el volumen que cambiaría esto está en `docs/adr/adr-003-filtrar-y-ordenar-en-la-pantalla.md`.

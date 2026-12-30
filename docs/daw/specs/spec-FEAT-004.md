@@ -7,29 +7,33 @@
 | Ticket | FEAT-004 |
 | Tier | FEATURE |
 | Date | 2026-12-30 |
-| Spec loops | 2 |
-| Loops since last human decision | 2 |
+| Spec loops | 3 |
+| Loops since last human decision | 0 |
 
 ## Summary
 Un módulo puro resume cada operación (fecha, último evento y códigos) y `GET /api/operaciones` devuelve
 ese resumen. La pantalla filtra y ordena la lista recibida con funciones puras, como explica
-`docs/adr/adr-003-filtrar-y-ordenar-en-la-pantalla.md`. El diagnóstico no se modifica. Son dos bloques:
-la API y la pantalla.
+`docs/adr/adr-003-filtrar-y-ordenar-en-la-pantalla.md`. El diagnóstico no se modifica. Son tres bloques:
+la API, la pantalla y las correcciones de la review de IA.
+
+El contador de vueltas vuelve a 0 porque esta aplica una decisión de Carina: aceptó H1, H3 y la revisión
+de H5 en el Pull Request #7.
 
 ## Coverage: change → blocks
 | Requirement | Covered by |
 |---|---|
-| FR-01 | Block 1, Block 2 |
+| FR-01 | Block 1, Block 2, Block 3 |
 | FR-02 | Block 2 |
 | FR-03 | Block 2 |
-| FR-04 | Block 2 |
+| FR-04 | Block 2, Block 3 |
 | FR-05 | Block 2 |
 | FR-06 | Block 2 |
 | NFR-01 | Block 1. Strategy: un recorrido en memoria por pedido; p95 medido en un test con 100 pedidos |
 | NFR-02 | Block 1, Block 2. Strategy: no cambia `app/datos/operaciones.json`; se conserva el rótulo |
 
 ## Dependencies between blocks
-Block 2 usa los campos que agrega Block 1. Orden: 1, 2.
+Block 2 usa los campos que agrega Block 1. Block 3 corrige la pantalla de Block 2: donde difieren, vale
+Block 3. Orden: 1, 2, 3.
 
 ## Block 1 — Resumen de cada operación en la API
 
@@ -175,6 +179,76 @@ En `frontend/src/App.test.tsx`:
 Pasan las dos suites con cobertura de 80 % o más, y `lint`, `typecheck` y `build` terminan sin errores.
 En un navegador, a 1440, 1024 y 320 px, no hay desplazamiento horizontal ni texto cortado, y toda la
 fila responde al mouse y muestra el foco del teclado.
+
+## Block 3 — Correcciones de la review de IA
+
+**Files**
+- `frontend/src/componentes/ListaOperaciones.tsx` (modified) — rótulos del inicio y de los códigos
+- `frontend/src/estilos.css` (modified) — anchos, tamaño de texto y filas apiladas
+- `frontend/src/App.test.tsx` (modified) — test nuevo y textos que cambian
+- `frontend/src/estilos.test.ts` (new) — tests de las dos reglas de FEAT-002
+- `frontend/vite.config.ts` (modified) — Vitest entrega el contenido de la hoja de estilos a su test
+- `README.md` (modified) — la fecha y el orden se describen como inicio
+
+**Logic**
+Implements FR-01 and FR-04. No cambian la API, el filtro ni el criterio de orden.
+
+Rótulos (H1 y H3):
+- La fecha va precedida por "Inicio", fuera del `<time>`: "Inicio 05/01/2026 16:05". Sin fecha sigue
+  diciendo "Sin eventos", sin "Inicio".
+- Las opciones del orden son "Inicio más reciente primero", "Inicio más antiguo primero" e "ID". Sus valores internos no cambian.
+- La columna se titula "Códigos en el recorrido", como la sección "Recorrido por emisor" del detalle. El
+  filtro conserva "Código de motivo", el término de `PRD.md`.
+- Las celdas de último evento y de códigos llevan su rótulo en `data-rotulo`, que la hoja de estilos
+  muestra cuando no se ven los encabezados. Con el rótulo delante, el dato queda en minúscula, como lo
+  da la API: "Último evento: reversa del débito".
+
+Anchos y texto (H5). Block 2 se apartó de `docs/daw/specs/spec-FEAT-002.md` en dos reglas, que se restituyen:
+- **Vista única solo por debajo de 1100 px.** La lista mide 340 px entre 1100 y 1359 px, y 500 px desde
+  1360. El detalle mide 760 px en el caso más angosto, contra 852 en FEAT-002.
+- **Texto de 14 px o más** en toda la pantalla.
+- Si la lista tiene menos de 430 px de contenido, medidos con `@container`, no entran cuatro columnas de 14 px:
+  cada fila se apila. Arriba, el ID y el estado; debajo, el inicio, el último evento y los
+  códigos, cada uno con su rótulo. Los encabezados se ocultan a la vista.
+- El área del botón, su foco y el borde de la fila actual siguen cubriendo toda la fila.
+
+Diferencias con FEAT-002 que se mantienen, porque la lista ahora tiene cuatro datos por fila:
+- La lista mide 340 o 500 px, y no 248.
+- En la lista, el código va en color neutro. El color de falla queda para el recorrido, donde el código
+  se ve junto al evento que lo trajo.
+
+Tests existentes que se adaptan sin quitar comprobaciones: los que citan "Código de motivo" como
+encabezado, la fecha sin "Inicio" y las opciones del orden. "Inicio" y la fecha van en un solo elemento, para que
+`filas()` siga leyendo todos los textos de la tabla.
+
+**Data model**
+- Reutiliza `ResumenOperacion` de Block 1 — sin cambios de esquema; restricciones declaradas ahí: id not
+  null y unique, estado not null, momento y ultimo_evento nullable, codigos_motivo not null, default vacía.
+
+**Input validation**
+- Los controles siguen siendo `<select>`: solo admiten las opciones ofrecidas, sin texto libre ni un largo máximo que validar.
+
+**Error handling**
+- Operación sin eventos (fecha faltante) — "Sin eventos" en lugar de la fecha, sin el rótulo "Inicio".
+
+**Required tests**
+
+En `frontend/src/App.test.tsx`:
+- [ ] test_rotulos_del_inicio_y_de_los_codigos — validates AC-12, con OP-0005: "Inicio" en la fila, los encabezados y el rótulo de las dos celdas; una operación con fecha faltante no dice "Inicio"
+- [ ] test_ordena_por_inicio — validates AC-06 y AC-07: textos de las tres opciones, la inicial y las filas de cada orden por fecha
+
+En `frontend/src/estilos.test.ts`:
+- [ ] test_vista_unica_solo_debajo_de_1100_px — la regla que oculta la lista está dentro del corte de 1100 px
+- [ ] test_texto_de_14_px_o_mas — ningún tamaño de la hoja de estilos baja de 14 px
+
+Los tests de `frontend/src/estilos.test.ts` leen la hoja de estilos con `?raw` y fallan si llega vacía, como la
+entrega Vitest por defecto. Evitan que las reglas se pierdan, pero no
+comprueban cómo se ve la pantalla. Eso se hace en un navegador.
+
+**Completion criterion**
+Pasan las dos suites con cobertura de 80 % o más, y `lint`, `typecheck` y `build` terminan sin errores. En
+un navegador, de 1920 a 320 px: lista y operación juntas desde 1100 px, ningún texto visible menor a
+14 px, sin desplazamiento horizontal ni texto cortado, y toda la fila responde al mouse y muestra el foco.
 
 ## Final verification
 Las dos suites pasan con el comando único, los cinco checks del CI quedan en verde y el diagnóstico no
