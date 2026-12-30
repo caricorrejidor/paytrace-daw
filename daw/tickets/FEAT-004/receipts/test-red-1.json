@@ -1,0 +1,56 @@
+{
+  "at": "2026-12-30T13:01:11Z",
+  "block": 1,
+  "command": "uv run --locked python scripts/pruebas.py",
+  "duration_s": 12.03,
+  "exit_code": 1,
+  "failing": [
+    "tests/test_api.py::test_lista_operaciones_con_estado",
+    "tests/test_bandeja.py::test_resumen_con_codigos_distintos",
+    "tests/test_bandeja.py::test_resumen_no_repite_codigos",
+    "tests/test_bandeja.py::test_resumen_sin_codigos",
+    "tests/test_bandeja.py::test_resumen_con_evento_faltante",
+    "tests/test_api.py::test_responde_en_dos_segundos_p95"
+  ],
+  "result": "red",
+  "runs": [
+    {
+      "duration_s": 2.68,
+      "exit_code": 1,
+      "test": "tests/test_api.py::test_lista_operaciones_con_estado"
+    },
+    {
+      "duration_s": 0.781,
+      "exit_code": 1,
+      "test": "tests/test_bandeja.py::test_resumen_con_codigos_distintos"
+    },
+    {
+      "duration_s": 0.853,
+      "exit_code": 1,
+      "test": "tests/test_bandeja.py::test_resumen_no_repite_codigos"
+    },
+    {
+      "duration_s": 0.931,
+      "exit_code": 1,
+      "test": "tests/test_bandeja.py::test_resumen_sin_codigos"
+    },
+    {
+      "duration_s": 0.773,
+      "exit_code": 1,
+      "test": "tests/test_bandeja.py::test_resumen_con_evento_faltante"
+    },
+    {
+      "duration_s": 6.012,
+      "exit_code": 1,
+      "test": "tests/test_api.py::test_responde_en_dos_segundos_p95"
+    }
+  ],
+  "selection": [
+    "tests/test_api.py::test_lista_operaciones_con_estado",
+    "tests/test_bandeja.py::test_resumen_con_codigos_distintos",
+    "tests/test_bandeja.py::test_resumen_no_repite_codigos",
+    "tests/test_bandeja.py::test_resumen_sin_codigos",
+    "tests/test_bandeja.py::test_resumen_con_evento_faltante",
+    "tests/test_api.py::test_responde_en_dos_segundos_p95"
+  ]
+}

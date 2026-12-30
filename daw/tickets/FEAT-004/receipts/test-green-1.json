@@ -1,0 +1,51 @@
+{
+  "at": "2026-12-30T13:06:00Z",
+  "block": 1,
+  "block_run": {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/pruebas.py",
+      "tests/test_api.py::test_lista_operaciones_con_estado",
+      "tests/test_bandeja.py::test_resumen_con_codigos_distintos",
+      "tests/test_bandeja.py::test_resumen_no_repite_codigos",
+      "tests/test_bandeja.py::test_resumen_sin_codigos",
+      "tests/test_bandeja.py::test_resumen_con_evento_faltante",
+      "tests/test_api.py::test_responde_en_dos_segundos_p95"
+    ],
+    "duration_s": 7.832,
+    "exit_code": 0
+  },
+  "command": "uv run --locked python scripts/pruebas.py",
+  "full_run": {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/pruebas.py"
+    ],
+    "duration_s": 16.87,
+    "exit_code": 0
+  },
+  "production": {
+    "README.md": "7b9c272294edd30711cdb4e1433f82d1256ce106a976e8b4ce2294da2b7e0b78",
+    "app/bandeja.py": "b297f6ede4d93c0672bb67762f3e7a43ce6d68deba9d25328eb19d12d4c80636",
+    "app/main.py": "201f10cf44967ecf66311e301eaa4a668a8ad0fb0620e071a66cd1b5894b264a",
+    "frontend/src/api.ts": "cdc3223bca7c179155843e938f59c1de85774cadf3b0ced317d59d3c1845c8ca",
+    "frontend/src/bandeja.ts": null,
+    "frontend/src/componentes/ListaOperaciones.tsx": "b7146e3503dc1300926ea4913d14b6d8e858ee109fdf388afed183912f85eefc",
+    "frontend/src/estilos.css": "1fa9af406f777bd87aa853d5e0d95535839073e4a16c8f28dd9e2b3e9cad0657"
+  },
+  "result": "green",
+  "selection": [
+    "tests/test_api.py::test_lista_operaciones_con_estado",
+    "tests/test_bandeja.py::test_resumen_con_codigos_distintos",
+    "tests/test_bandeja.py::test_resumen_no_repite_codigos",
+    "tests/test_bandeja.py::test_resumen_sin_codigos",
+    "tests/test_bandeja.py::test_resumen_con_evento_faltante",
+    "tests/test_api.py::test_responde_en_dos_segundos_p95"
+  ]
+}
