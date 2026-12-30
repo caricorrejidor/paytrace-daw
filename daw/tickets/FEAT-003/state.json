@@ -1,13 +1,14 @@
 {
   "tier": "FEATURE",
-  "phase": "VERIFY",
+  "phase": "CLOSEOUT",
   "autonomy": "minimal",
   "gates": {
     "define": true,
     "spec": true,
     "threat": true,
     "tests": true,
-    "sast": true
+    "sast": true,
+    "verify": true
   },
   "history": [
     {
@@ -78,6 +79,17 @@
       "from": "CODE",
       "to": "VERIFY",
       "action": "277 tests aprobados, cobertura 100 % y SAST sin hallazgos",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T11:12:15Z",
+      "from": "VERIFY",
+      "to": "CLOSEOUT",
+      "action": "verificación independiente aprobada: 7 AC, 3 bloques, 8 reglas",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-003",
