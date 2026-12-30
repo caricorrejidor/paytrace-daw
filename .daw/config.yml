@@ -3,9 +3,9 @@
 version: 2
 tests:
   local:
-    command: "uv run --locked pytest --cov-report=lcov:coverage/lcov.info"
+    command: "uv run --locked python scripts/pruebas.py"
     select: "{tests}"
-    paths: ["tests/**", "**/test_*.py", "**/*_test.py"]
+    paths: ["tests/**", "**/test_*.py", "**/*_test.py", "frontend/src/**/*.test.ts", "frontend/src/**/*.test.tsx"]
   coverage:
     report: "coverage/lcov.info"
     format: lcov
