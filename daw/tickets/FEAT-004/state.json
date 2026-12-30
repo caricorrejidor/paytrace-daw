@@ -1,10 +1,8 @@
 {
   "tier": "FEATURE",
-  "phase": "PLAN",
+  "phase": "DEFINE",
   "autonomy": "minimal",
-  "gates": {
-    "define": true
-  },
+  "gates": {},
   "history": [
     {
       "timestamp": "2026-12-30T11:35:28Z",
@@ -136,6 +134,17 @@
       "from": "CODE",
       "to": "PLAN",
       "action": "corrective loop: la spec fija el corte en 1320 px y los rotulos actuales",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T15:50:44Z",
+      "from": "PLAN",
+      "to": "DEFINE",
+      "action": "corrective loop: AC-01 y AC-06 citan rotulos que cambian por H1 y H3",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-004",

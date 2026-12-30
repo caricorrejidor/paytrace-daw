@@ -103,3 +103,6 @@
 {"at": "2026-12-30T15:50:40Z", "block": null, "phase": "PLAN", "record": "block", "ticket": "FEAT-004"}
 {"at": "2026-12-30T15:50:40Z", "gates": ["spec", "threat"], "phase": "PLAN", "record": "spent", "ticket": "FEAT-004"}
 {"at": "2026-12-30T15:50:40Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-004"}
+{"action": "corrective loop: AC-01 y AC-06 citan rotulos que cambian por H1 y H3", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2026-12-30T15:50:44Z", "to": "DEFINE", "what": "openspec"}
+{"at": "2026-12-30T15:50:44Z", "gates": ["define"], "phase": "DEFINE", "record": "spent", "ticket": "FEAT-004"}
+{"at": "2026-12-30T15:50:44Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-004"}
