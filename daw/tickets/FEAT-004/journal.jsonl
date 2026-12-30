@@ -143,3 +143,7 @@
 {"at": "2026-12-30T16:05:34Z", "detail": "", "digest": "fced7cfcd308169f6b1b7b8d66abfc39c0a8e2f21ffbdd4bd9d2194fecda10c1", "key": "block 3", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FEAT-004"}
 {"at": "2026-12-30T16:05:52Z", "block": "3/3", "phase": "CODE", "record": "block", "ticket": "FEAT-004"}
 {"at": "2026-12-30T16:05:52Z", "digest": "fced7cfcd308", "name": "review-block-3.md", "record": "evidence", "ticket": "FEAT-004"}
+{"at": "2026-12-30T16:07:25Z", "file": "tests-FEAT-004.md", "name": "tests-validated-21f63d1f58ba", "record": "receipt", "ticket": "FEAT-004", "tier": "FEATURE"}
+{"asof": "2026-12-30", "at": "2026-12-30T16:07:25Z", "file": "sast-FEAT-004.md", "name": "sast-validated-5eb3354100e0", "record": "receipt", "ticket": "FEAT-004", "tier": "FEATURE"}
+{"action": "correcciones de la review implementadas: 299 tests y SAST en verde", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2026-12-30T16:07:41Z", "to": "VERIFY", "what": "openspec"}
+{"at": "2026-12-30T16:07:41Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FEAT-004"}

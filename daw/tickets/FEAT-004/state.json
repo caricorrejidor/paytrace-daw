@@ -1,11 +1,13 @@
 {
   "tier": "FEATURE",
-  "phase": "CODE",
+  "phase": "VERIFY",
   "autonomy": "minimal",
   "gates": {
     "define": true,
     "spec": true,
-    "threat": true
+    "threat": true,
+    "tests": true,
+    "sast": true
   },
   "history": [
     {
@@ -171,6 +173,17 @@
       "from": "PLAN",
       "to": "CODE",
       "action": "spec corregida con los veredictos de la review y revalidada",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T16:07:41Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "correcciones de la review implementadas: 299 tests y SAST en verde",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-004",
