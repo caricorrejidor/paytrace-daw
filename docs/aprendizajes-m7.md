@@ -5,6 +5,14 @@ la IA a partir de los registros. Las reflexiones personales quedan marcadas y la
 
 No se consultaron las lecciones en la plataforma: se siguió el resumen de las consignas que entregó Carina.
 
+## Quién hizo y quién aprobó cada cosa
+
+- DAW registra en `daw/tickets/` el usuario de Git del equipo. Por eso los pasos de FEAT-003 figuran a
+  nombre de Carina, aunque los ejecutó la IA dentro de una autorización escrita previa. La marca
+  `minimal` indica los cambios de fase que avanzaron sin una confirmación humana en cada paso.
+- Un gate de DAW, un check en verde, una revisión de otro agente de IA o la aprobación técnica de un merge
+  no son una revisión humana del código. Una revisión humana se registra solo cuando Carina la hace.
+
 ## L3 — Primer Pull Request
 
 **Adaptación:** la práctica se documenta sobre los Pull Requests reales de PayTrace, en lugar de crear
