@@ -5,6 +5,8 @@
 | Ticket | FIX-003 |
 | Tier | FIX |
 | Fecha | 2027-01-01 |
+| Define loops | 1 |
+| Loops since last human decision | 0 |
 | PRD relacionado | `PRD.md`. No trata la documentación del curso; no hay brecha que corregir |
 
 ## Contexto y problema
@@ -31,13 +33,14 @@ La documentación del curso que está en `main` tiene tres faltantes:
 3. FEAT-003 y FEAT-004 documentan las lecciones del M7 una por una.
 4. FIX-002 completa las reflexiones y se integra en `a24cddc`, sin nombrar L13.
 
-**Componente afectado:** documentación. La aplicación, los tests y el CI no cambian.
+**Componente afectado:** documentación. La aplicación no cambia.
 
 ## Objetivos
 
 - Reunir los aprendizajes del M7 con enlaces a su evidencia.
 - Dejar escrito qué falta para completar el M7.
 - Permitir ubicar el código de cada módulo sin inventar datos históricos.
+- Detectar si un cambio posterior rompe esta documentación.
 
 ## Requerimientos funcionales
 
@@ -45,10 +48,12 @@ La documentación del curso que está en `main` tiene tres faltantes:
 - FR-02: `docs/aprendizajes-m7.md` debe conservar las cinco reflexiones sin cambios.
 - FR-03: `docs/hitos-del-curso.md` debe indicar repositorio, commit, evidencia y certeza de cada módulo.
 - FR-04: `docs/hitos-del-curso.md` debe describir la estrategia de versiones aprobada por Carina.
+- FR-05: `tests/test_documentacion.py` debe comprobar el resumen, los hitos y los enlaces internos.
 
 ## Requerimientos no funcionales
 
-- NFR-01: Cantidad de archivos modificados fuera de `docs/aprendizajes-m7.md`, `docs/hitos-del-curso.md`, `CHANGELOG.md` y los registros propios de FIX-003: 0.
+- NFR-01: Cantidad de archivos modificados fuera de `docs/aprendizajes-m7.md`, `docs/hitos-del-curso.md`, `tests/test_documentacion.py`, `CHANGELOG.md` y los registros propios de FIX-003: 0.
+- NFR-02: Cantidad de conexiones de red que hace `tests/test_documentacion.py`: 0.
 
 ## Criterios de aceptación
 
@@ -56,15 +61,20 @@ La documentación del curso que está en `main` tiene tres faltantes:
 - AC-02 (FR-01): THE resumen SHALL indicar que L13 está pendiente.
 - AC-03 (FR-02): IF una de las 5 reflexiones difiere en algún carácter de la versión del commit `a24cddc`, THEN THE control documental SHALL fallar e indicar la sección.
 - AC-04 (FR-03): THE archivo `docs/hitos-del-curso.md` SHALL contener una fila por cada módulo del M1 al M7, y las de M3 y M4 SHALL decir "Pendiente de confirmación".
-- AC-05 (FR-03): IF un commit citado no existe en su repositorio o un enlace no responde, THEN THE control documental SHALL fallar e indicar cuál.
+- AC-05 (FR-03): IF un commit citado no existe en su repositorio o un enlace externo no responde, THEN THE control documental SHALL fallar e indicar cuál.
 - AC-06 (FR-04): THE archivo `docs/hitos-del-curso.md` SHALL describir `v0.1.0`, `curso-m7-base`, `curso-m7` y `v0.2.0`, e indicar cuáles todavía no existen.
+- AC-07 (FR-05): IF falta el resumen, 1 de sus 8 temas o 1 de los hitos del M1 al M7, THEN THE archivo `tests/test_documentacion.py` SHALL fallar e indicar cuál.
+- AC-08 (FR-05): IF un enlace interno de los dos documentos no lleva a un archivo o carpeta del repositorio, THEN THE archivo `tests/test_documentacion.py` SHALL fallar e indicar cuál.
+- AC-09 (FR-05): IF un hito cita más de 1 commit posible y no dice "Pendiente de confirmación", THEN THE archivo `tests/test_documentacion.py` SHALL fallar e indicar cuál.
+- AC-10 (FR-05): WHEN se agregan temas al resumen o módulos posteriores al M7, THE archivo `tests/test_documentacion.py` SHALL seguir pasando.
 
 ## Fuera de alcance
 
 - Implementar L13, Docker, A2, A9 o cualquier otra mejora.
 - Crear o mover tags, publicar releases o modificar `v0.1.0`.
 - Cambiar los repositorios de módulos anteriores.
-- Cambiar la aplicación, los tests, el CI, `.daw/` o `AGENTS.md`.
+- Cambiar la aplicación, los tests que ya existen, el workflow del CI, `.daw/` o `AGENTS.md`.
+- Comprobar enlaces externos desde los tests. Lo hace una sola vez el control documental.
 
 ## Dependencias
 
@@ -78,4 +88,5 @@ La documentación del curso que está en `main` tiene tres faltantes:
 | Afirmar qué se entregó sin evidencia | Cada fila indica su certeza; M3 y M4 quedan pendientes |
 | Confundir el resumen de la IA con una reflexión de Carina | El resumen indica quién lo redactó |
 | Alterar una reflexión al editar el archivo | Comparación exacta contra `a24cddc` |
+| Un test demasiado rígido, que impida ampliar los documentos | Comprueba lo mínimo; un test agrega un tema y el M8 |
 | Presentar como existente un tag que no se creó | La tabla de versiones indica el estado de cada uno |

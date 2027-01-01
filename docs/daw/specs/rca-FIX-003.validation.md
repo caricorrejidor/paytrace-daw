@@ -2,7 +2,7 @@
 /daw-validate-prd docs/daw/specs/rca-FIX-003.md — PASSED
 ────────────────────────────────────────────────────────────────
   ✅ F-PRD-08: all mandatory sections present and written in
-  ✅ F-PRD-05: 4 FR, 1 NFR, 6 AC — unique, gapless
+  ✅ F-PRD-05: 5 FR, 2 NFR, 10 AC — unique, gapless
   ✅ F-PRD-01: every FR is validated by at least one AC
   ✅ F-PRD-03: every NFR carries a quantitative value
   ✅ F-PRD-06: no ambiguous verbs in requirements
