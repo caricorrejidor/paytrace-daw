@@ -1,8 +1,10 @@
 {
   "tier": "FIX",
-  "phase": "DEFINE",
+  "phase": "PLAN",
   "autonomy": "minimal",
-  "gates": {},
+  "gates": {
+    "define": true
+  },
   "history": [
     {
       "timestamp": "2027-01-01T19:39:57Z",
@@ -61,6 +63,17 @@
       "from": "PLAN",
       "to": "DEFINE",
       "action": "corrective loop: sumar tests/test_documentacion.py al alcance, autorizado por Carina",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T19:59:58Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "RCA revalidado con el test de la documentación",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FIX",
       "ticket": "FIX-003",

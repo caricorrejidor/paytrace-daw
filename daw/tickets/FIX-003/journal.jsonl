@@ -25,3 +25,7 @@
 {"action": "corrective loop: sumar tests/test_documentacion.py al alcance, autorizado por Carina", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T19:59:29Z", "to": "DEFINE", "what": "openspec"}
 {"at": "2027-01-01T19:59:29Z", "gates": ["define"], "phase": "DEFINE", "record": "spent", "ticket": "FIX-003"}
 {"at": "2027-01-01T19:59:29Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FIX-003"}
+{"at": "2027-01-01T19:59:31Z", "detail": "", "key": "docs/daw/specs/rca-FIX-003.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FIX-003"}
+{"at": "2027-01-01T19:59:31Z", "file": "rca-FIX-003.md", "name": "prd-validated-1fe3e7c025ca", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
+{"action": "RCA revalidado con el test de la documentaci\u00f3n", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T19:59:58Z", "to": "PLAN", "what": "openspec"}
+{"at": "2027-01-01T19:59:58Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FIX-003"}
