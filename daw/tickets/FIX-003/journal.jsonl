@@ -1,0 +1,5 @@
+{"at": "2027-01-01T19:40:25Z", "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401", "file": "config-FIX-003.json", "name": "config-FIX-003.json", "record": "receipt", "ticket": "FIX-003"}
+{"action": "clasificar: resumen integrador del M7 e \u00edndice de hitos del curso", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "IDLE", "ticket": "FIX-003", "timestamp": "2027-01-01T19:39:57Z", "to": "CLASSIFY"}
+{"action": "FIX documental: plan aprobado por Carina; etapa 1", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLASSIFY", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T19:40:25Z", "to": "DEFINE", "what": "openspec"}
+{"at": "2027-01-01T19:40:27Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FIX-003"}
+{"at": "2027-01-01T19:40:27Z", "digest": "dab2d6bbce01", "name": "context-check-FIX-003.md", "record": "evidence", "ticket": "FIX-003"}

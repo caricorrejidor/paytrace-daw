@@ -1,0 +1,34 @@
+{
+  "tier": "FIX",
+  "phase": "DEFINE",
+  "autonomy": "minimal",
+  "gates": {},
+  "history": [
+    {
+      "timestamp": "2027-01-01T19:39:57Z",
+      "from": "IDLE",
+      "to": "CLASSIFY",
+      "action": "clasificar: resumen integrador del M7 e índice de hitos del curso",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "ticket": "FIX-003"
+    },
+    {
+      "timestamp": "2027-01-01T19:40:25Z",
+      "from": "CLASSIFY",
+      "to": "DEFINE",
+      "action": "FIX documental: plan aprobado por Carina; etapa 1",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    }
+  ],
+  "config": {
+    "workspace_sha": null,
+    "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401"
+  },
+  "what": "openspec",
+  "ticket": "FIX-003",
+  "title": "Resumir los aprendizajes del M7 e indexar los hitos del curso"
+}
