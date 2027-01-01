@@ -179,3 +179,7 @@
 {"action": "corrective loop: falta el requisito ante una respuesta invalida (A1)", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2027-01-01T02:03:23Z", "to": "DEFINE", "what": "openspec"}
 {"at": "2027-01-01T02:03:23Z", "gates": ["define"], "phase": "DEFINE", "record": "spent", "ticket": "FEAT-004"}
 {"at": "2027-01-01T02:03:23Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:03:55Z", "detail": "", "key": "openspec/changes/feat-004-bandeja-investigacion", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:03:55Z", "file": "proposal.md", "name": "prd-validated-2f0047322859", "openspec": "openspec/changes/feat-004-bandeja-investigacion", "record": "receipt", "ticket": "FEAT-004", "tier": "FEATURE"}
+{"action": "requisito FR-07 validado: 9 reglas, 0 fallas; decision de Carina sobre A1", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2027-01-01T02:04:06Z", "to": "PLAN", "what": "openspec"}
+{"at": "2027-01-01T02:04:06Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-004"}

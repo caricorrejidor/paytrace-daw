@@ -1,8 +1,10 @@
 {
   "tier": "FEATURE",
-  "phase": "DEFINE",
+  "phase": "PLAN",
   "autonomy": "minimal",
-  "gates": {},
+  "gates": {
+    "define": true
+  },
   "history": [
     {
       "timestamp": "2026-12-30T11:35:28Z",
@@ -273,6 +275,17 @@
       "from": "PLAN",
       "to": "DEFINE",
       "action": "corrective loop: falta el requisito ante una respuesta invalida (A1)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:04:06Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "requisito FR-07 validado: 9 reglas, 0 fallas; decision de Carina sobre A1",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-004",
