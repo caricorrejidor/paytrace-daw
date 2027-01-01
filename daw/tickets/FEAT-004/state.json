@@ -1,10 +1,8 @@
 {
   "tier": "FEATURE",
-  "phase": "PLAN",
+  "phase": "DEFINE",
   "autonomy": "minimal",
-  "gates": {
-    "define": true
-  },
+  "gates": {},
   "history": [
     {
       "timestamp": "2026-12-30T11:35:28Z",
@@ -264,6 +262,17 @@
       "from": "CODE",
       "to": "PLAN",
       "action": "corrective loop: la spec no preve validar la respuesta de la lista (A1)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:03:23Z",
+      "from": "PLAN",
+      "to": "DEFINE",
+      "action": "corrective loop: falta el requisito ante una respuesta invalida (A1)",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-004",

@@ -27,3 +27,4 @@ Written by DAW from `journal.jsonl` at every transition; never edit it. Any diff
 - 2027-01-01T02:03:12Z · CLOSEOUT → VERIFY · Carina Correjidor <732105+caricorrejidor@users.noreply.github.com> · minimal
 - 2027-01-01T02:03:14Z · VERIFY → CODE · Carina Correjidor <732105+caricorrejidor@users.noreply.github.com> · minimal
 - 2027-01-01T02:03:19Z · CODE → PLAN · Carina Correjidor <732105+caricorrejidor@users.noreply.github.com> · minimal
+- 2027-01-01T02:03:23Z · PLAN → DEFINE · Carina Correjidor <732105+caricorrejidor@users.noreply.github.com> · minimal
