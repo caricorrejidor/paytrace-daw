@@ -22,3 +22,6 @@
 {"action": "corrective loop: DAW exige un test en rojo antes de los documentos; Carina autoriz\u00f3 agregarlo", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T19:59:22Z", "to": "PLAN", "what": "openspec"}
 {"at": "2027-01-01T19:59:22Z", "gates": ["spec", "threat"], "phase": "PLAN", "record": "spent", "ticket": "FIX-003"}
 {"at": "2027-01-01T19:59:22Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FIX-003"}
+{"action": "corrective loop: sumar tests/test_documentacion.py al alcance, autorizado por Carina", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T19:59:29Z", "to": "DEFINE", "what": "openspec"}
+{"at": "2027-01-01T19:59:29Z", "gates": ["define"], "phase": "DEFINE", "record": "spent", "ticket": "FIX-003"}
+{"at": "2027-01-01T19:59:29Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FIX-003"}
