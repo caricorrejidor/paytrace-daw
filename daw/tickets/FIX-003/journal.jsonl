@@ -34,3 +34,32 @@
 {"at": "2027-01-01T20:00:01Z", "file": "threat-FIX-003.md", "name": "threat-validated-3d666409521b", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
 {"action": "spec con ocho tests en rojo previstos; amenazas revalidadas", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T20:00:30Z", "to": "CODE", "what": "openspec"}
 {"at": "2027-01-01T20:00:30Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:00:51Z", "file": "test-red-1.json", "name": "test-red-1.json", "record": "receipt", "sha256": "93a435ad3d7b7c4766288f8bb28162a4fefc48fb6a6b977679669c2fc933910d", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:01:09Z", "file": "test-red-1.json", "name": "test-red-1.json", "record": "receipt", "sha256": "46f92408b7422d7e3effc6a5fca37128cb766161944ef9bc18458ce2db095952", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:03:18Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "284ddcfa0c202e390dd21035c8703203b72a0b1955ac6c553e4a3b35c8ba8d92", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:03:22Z", "file": "test-coverage-base.json", "name": "test-coverage-base.json", "record": "receipt", "sha256": "a21a5c4c09e2c04b43feb5a611e5e58470061db1498cdc4e5a3df6104f56a71d", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:03:22Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "fbbaf66033b076d0acc2c89b2f824db7baae48abb2443396055d3243b1ee0bea", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:04:37Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-01T20:04:37Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"asof": "2027-01-01", "at": "2027-01-01T20:04:47Z", "file": "sast-FIX-003.md", "name": "sast-validated-ab87467d890a", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
+{"at": "2027-01-01T20:04:47Z", "file": "tests-FIX-003.md", "name": "tests-validated-a0d0dadb37e2", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
+{"at": "2027-01-01T20:07:35Z", "idle_from": "last-tool", "idle_since": "2027-01-01T20:07:17Z", "record": "turn"}
+{"at": "2027-01-01T20:08:52Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "d725102c111ae6d2c0e4992e93acdcb5cda3f3c189dd26a7445550d8cf1eb793", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:08:52Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "ff5d05ecee48bde5c45e3c034316f87a3db2096831296c7d0aca1e9c5fd3e30b", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:08:53Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-01T20:08:53Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-01T20:09:40Z", "idle_from": "last-tool", "idle_since": "2027-01-01T20:09:28Z", "record": "turn"}
+{"at": "2027-01-01T20:11:25Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "21dbab9f9f9aed170c68e5d96af29e14af9536fe704c5de6040a641567056637", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:11:25Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "03284d3ae4dec994f5a4077d5360617d2736fe401232ce339c1736152676a7ce", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:12:05Z", "file": "tests-FIX-003.md", "name": "tests-validated-53d44c98f118", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
+{"asof": "2027-01-01", "at": "2027-01-01T20:12:05Z", "file": "sast-FIX-003.md", "name": "sast-validated-1ddc98d2ac88", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
+{"at": "2027-01-01T20:12:59Z", "idle_from": "last-tool", "idle_since": "2027-01-01T20:12:50Z", "record": "turn"}
+{"at": "2027-01-01T20:13:43Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "0a4738b91fe0343df1cf237bba99ab904edd9feb6af8e37cd1a62512b2bea5d4", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:13:43Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "c60bf6b6708f230b30d5a3aa682cc993df0200ee7852553e30f060d30544df2a", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:14:42Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "5f1a15183ff702465e40c589a586fb45e7039c398c5f8df8b2425c6667586ea0", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:14:42Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "5d8024ad715e315139335ccc6fe6af43872b2450f7dddb9cdd5229fc30acb92c", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:14:51Z", "file": "tests-FIX-003.md", "name": "tests-validated-b63acf3e639f", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
+{"asof": "2027-01-01", "at": "2027-01-01T20:14:51Z", "file": "sast-FIX-003.md", "name": "sast-validated-4ca65d0d1935", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
+{"at": "2027-01-01T20:14:51Z", "detail": "", "digest": "937dea3588ca9caf4633e2e7b803e334477bb1f1e2bd7bfe30b272b66152bd57", "key": "block 1", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:15:03Z", "block": "1/1", "phase": "CODE", "record": "block", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:15:03Z", "digest": "937dea3588ca", "name": "review-block-1.md", "record": "evidence", "ticket": "FIX-003"}
