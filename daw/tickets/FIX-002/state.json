@@ -1,13 +1,11 @@
 {
   "tier": "FIX",
-  "phase": "VERIFY",
+  "phase": "CODE",
   "autonomy": "minimal",
   "gates": {
     "define": true,
     "spec": true,
-    "threat": true,
-    "tests": true,
-    "sast": true
+    "threat": true
   },
   "history": [
     {
@@ -78,6 +76,17 @@
       "from": "CODE",
       "to": "VERIFY",
       "action": "atribuciones precisadas; controles repetidos en verde",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T18:32:53Z",
+      "from": "VERIFY",
+      "to": "CODE",
+      "action": "corrective loop: F-VER-08 no puede medir la cobertura de un FIX sin bloques",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FIX",
       "ticket": "FIX-002",

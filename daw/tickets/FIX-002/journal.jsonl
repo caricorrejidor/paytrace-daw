@@ -29,3 +29,8 @@
 {"asof": "2027-01-01", "at": "2027-01-01T18:28:49Z", "file": "sast-FIX-002.md", "name": "sast-validated-0c33a29995b7", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
 {"action": "atribuciones precisadas; controles repetidos en verde", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:28:53Z", "to": "VERIFY", "what": "openspec"}
 {"at": "2027-01-01T18:28:53Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:29:33Z", "idle_from": "last-tool", "idle_since": "2027-01-01T18:29:32Z", "record": "turn"}
+{"at": "2027-01-01T18:32:40Z", "idle_from": "stop", "idle_since": "2027-01-01T18:31:09Z", "record": "turn"}
+{"action": "corrective loop: F-VER-08 no puede medir la cobertura de un FIX sin bloques", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:32:53Z", "to": "CODE", "what": "openspec"}
+{"at": "2027-01-01T18:32:53Z", "gates": ["sast", "tests"], "phase": "CODE", "record": "spent", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:32:53Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-002"}
