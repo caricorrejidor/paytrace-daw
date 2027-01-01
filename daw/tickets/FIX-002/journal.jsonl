@@ -45,3 +45,10 @@
 {"at": "2027-01-01T18:36:01Z", "file": "threat-FIX-002.md", "name": "threat-validated-2c4463247374", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
 {"action": "spec con un bloque validada; amenazas revalidadas", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:36:04Z", "to": "CODE", "what": "openspec"}
 {"at": "2027-01-01T18:36:04Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:36:37Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "56d4dcd003ecd68004eb2f44c2d39ae32907fdbedbff1e24472d99c004005a62", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:36:37Z", "file": "test-coverage-base.json", "name": "test-coverage-base.json", "record": "receipt", "sha256": "a6bd069afff266fb9c52076f6c4754ff52ef2e499cf13976cf254a40c7560b42", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:36:37Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "5962d24e42f79dc50c9dc99bdfebc40882f2b8377540f011280a74919edd9a6d", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:37:30Z", "file": "tests-FIX-002.md", "name": "tests-validated-a34509ba0ce0", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"asof": "2027-01-01", "at": "2027-01-01T18:37:31Z", "file": "sast-FIX-002.md", "name": "sast-validated-b79b300524fa", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"action": "cobertura medida por DAW; informes actualizados", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:37:43Z", "to": "VERIFY", "what": "openspec"}
+{"at": "2027-01-01T18:37:43Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FIX-002"}

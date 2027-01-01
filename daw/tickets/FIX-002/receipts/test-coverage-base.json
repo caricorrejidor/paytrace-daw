@@ -1,0 +1,7 @@
+{
+  "at": "2027-01-01T18:36:37Z",
+  "command": "uv run --locked python scripts/pruebas.py",
+  "not_measured": "`uv` exited 127: the command could not start (Using CPython 3.12.16\nCreating virtual environment at: .venv\nwarning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.\n         If the cache and target direc)",
+  "report_path": "coverage/lcov.info",
+  "sha": "6865df0221f29d500d80c80c89004202af598688"
+}
