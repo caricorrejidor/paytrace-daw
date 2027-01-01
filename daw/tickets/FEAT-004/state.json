@@ -254,11 +254,11 @@
   "title": "Bandeja de investigación de transferencias",
   "owner": {
     "who": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
-    "session": "e3c8fccf-c344-4e21-9acf-9a21ac45f423",
+    "session": "721fe339-f91b-4c91-b3cb-d43fd5c9d83e",
     "host": "DESKTOP-BTKDDUU",
-    "pid": 180163,
-    "pid_started": "1798635160",
-    "taken_at": "2026-12-30T12:55:53Z"
+    "pid": 240594,
+    "pid_started": "1798768825",
+    "taken_at": "2027-01-01T02:02:51Z"
   },
   "block": "3/3"
 }
