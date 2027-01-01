@@ -63,3 +63,5 @@
 {"at": "2027-01-01T20:14:51Z", "detail": "", "digest": "937dea3588ca9caf4633e2e7b803e334477bb1f1e2bd7bfe30b272b66152bd57", "key": "block 1", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FIX-003"}
 {"at": "2027-01-01T20:15:03Z", "block": "1/1", "phase": "CODE", "record": "block", "ticket": "FIX-003"}
 {"at": "2027-01-01T20:15:03Z", "digest": "937dea3588ca", "name": "review-block-1.md", "record": "evidence", "ticket": "FIX-003"}
+{"action": "341 tests en verde, seguridad sin vulnerabilidades y dos revisiones de IA", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T20:15:07Z", "to": "VERIFY", "what": "openspec"}
+{"at": "2027-01-01T20:15:07Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FIX-003"}
