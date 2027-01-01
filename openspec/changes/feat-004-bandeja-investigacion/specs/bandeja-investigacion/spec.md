@@ -61,6 +61,17 @@ THE sistema SHALL conservar los filtros y el orden cuando el analista vuelve de 
 - **WHEN** el analista filtra por "AM04", abre OP-0001 y vuelve
 - **THEN** THE sistema SHALL mostrar la bandeja filtrada por "AM04", con OP-0001 y OP-0003
 
+### Requirement: FR-07 Datos de la lista con otro formato
+THE sistema SHALL comprobar que los datos recibidos de la lista tienen el formato esperado antes de mostrarlos: un ID y un estado en texto, una fecha de inicio válida o ausente, un último evento en texto o ausente y una lista de códigos en texto.
+
+#### Scenario: AC-13 Respuesta inválida
+- **IF** la respuesta de la lista no es una lista de transferencias, o al menos una transferencia no tiene el formato esperado
+- **THEN** THE sistema SHALL mostrar "No se pudo completar la consulta. Intentá de nuevo. Recargá la página para volver a cargar la lista", sin mostrar ninguna transferencia ni filtro, y mantener disponible la búsqueda por ID
+
+#### Scenario: AC-14 Valores desconocidos
+- **WHEN** la lista trae un estado, un tipo de evento o un código de motivo que la pantalla no conoce, con el formato esperado
+- **THEN** THE sistema SHALL mostrar la transferencia con esos valores, sin ningún mensaje de error
+
 ### Requirement: NFR-01 Tiempo de respuesta
 THE sistema SHALL responder el pedido de la bandeja en 2 segundos o menos (p95), ejecutado en el equipo del analista.
 
