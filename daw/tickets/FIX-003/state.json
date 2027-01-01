@@ -136,13 +136,6 @@
   "what": "openspec",
   "ticket": "FIX-003",
   "title": "Resumir los aprendizajes del M7 e indexar los hitos del curso",
-  "owner": {
-    "who": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
-    "session": "721fe339-f91b-4c91-b3cb-d43fd5c9d83e",
-    "host": "DESKTOP-BTKDDUU",
-    "pid": 295154,
-    "pid_started": "1798831308",
-    "taken_at": "2027-01-01T19:40:30Z"
-  },
+  "owner": null,
   "block": "1/1"
 }
