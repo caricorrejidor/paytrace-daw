@@ -37,3 +37,11 @@
 {"action": "corrective loop: agregar una spec con un bloque para que DAW mida la cobertura, autorizado por Carina", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:33:16Z", "to": "PLAN", "what": "openspec"}
 {"at": "2027-01-01T18:33:16Z", "gates": ["spec", "threat"], "phase": "PLAN", "record": "spent", "ticket": "FIX-002"}
 {"at": "2027-01-01T18:33:16Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:34:15Z", "event": "start", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2027-01-01T18:34:15Z", "event": "end", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2027-01-01T18:35:49Z", "idle_from": "last-tool", "idle_since": "2027-01-01T18:35:28Z", "record": "turn"}
+{"at": "2027-01-01T18:36:01Z", "detail": "", "key": "docs/daw/specs/spec-FIX-002.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:36:01Z", "file": "spec-FIX-002.md", "name": "spec-validated-f0587972423d", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"at": "2027-01-01T18:36:01Z", "file": "threat-FIX-002.md", "name": "threat-validated-2c4463247374", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"action": "spec con un bloque validada; amenazas revalidadas", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:36:04Z", "to": "CODE", "what": "openspec"}
+{"at": "2027-01-01T18:36:04Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-002"}

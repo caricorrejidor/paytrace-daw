@@ -1,9 +1,11 @@
 {
   "tier": "FIX",
-  "phase": "PLAN",
+  "phase": "CODE",
   "autonomy": "minimal",
   "gates": {
-    "define": true
+    "define": true,
+    "spec": true,
+    "threat": true
   },
   "history": [
     {
@@ -96,6 +98,17 @@
       "from": "CODE",
       "to": "PLAN",
       "action": "corrective loop: agregar una spec con un bloque para que DAW mida la cobertura, autorizado por Carina",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T18:36:04Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec con un bloque validada; amenazas revalidadas",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FIX",
       "ticket": "FIX-002",
