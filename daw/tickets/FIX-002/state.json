@@ -1,13 +1,11 @@
 {
   "tier": "FIX",
-  "phase": "VERIFY",
+  "phase": "CODE",
   "autonomy": "minimal",
   "gates": {
     "define": true,
     "spec": true,
-    "threat": true,
-    "tests": true,
-    "sast": true
+    "threat": true
   },
   "history": [
     {
@@ -56,6 +54,17 @@
       "from": "CODE",
       "to": "VERIFY",
       "action": "documentos completos, suites en verde y SAST sin hallazgos",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T18:27:03Z",
+      "from": "VERIFY",
+      "to": "CODE",
+      "action": "corrective loop: precisar dos atribuciones y el alcance del SAST",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FIX",
       "ticket": "FIX-002",

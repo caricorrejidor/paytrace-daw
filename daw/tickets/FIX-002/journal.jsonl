@@ -19,3 +19,9 @@
 {"asof": "2027-01-01", "at": "2027-01-01T18:24:52Z", "file": "sast-FIX-002.md", "name": "sast-validated-cec6e07d2996", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
 {"action": "documentos completos, suites en verde y SAST sin hallazgos", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:25:03Z", "to": "VERIFY", "what": "openspec"}
 {"at": "2027-01-01T18:25:03Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:25:15Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-01T18:25:17Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-01T18:26:55Z", "idle_from": "last-tool", "idle_since": "2027-01-01T18:26:28Z", "record": "turn"}
+{"action": "corrective loop: precisar dos atribuciones y el alcance del SAST", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:27:03Z", "to": "CODE", "what": "openspec"}
+{"at": "2027-01-01T18:27:03Z", "gates": ["sast", "tests"], "phase": "CODE", "record": "spent", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:27:03Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-002"}
