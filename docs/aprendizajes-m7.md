@@ -128,3 +128,78 @@ los registros de DAW y los informes citan commits de cada rama y un squash los d
   puede editar o desactivar el ruleset: la protección evita errores, no un cambio deliberado.
 
 **Reflexión de Carina:** pendiente.
+
+## L9 — Code review con IA
+
+**Predicciones de Carina, anteriores a la review**, sobre el
+[PR #7](https://github.com/caricorrejidor/paytrace-daw/pull/7) en el commit `c14093b`:
+
+> 1. Podría existir una inconsistencia al mostrar el código de motivo cuando el último evento de la
+>    transferencia es una reversa posterior al rechazo. Me interesa comprobar que no se pierda
+>    información relevante para la investigación.
+> 2. Podrían faltar tests para casos límite, especialmente cuando se combinan los filtros de estado y
+>    código de motivo y no existen operaciones que coincidan.
+> 3. Podría haber un problema en el ordenamiento de fechas si se comparan como cadenas de texto en lugar
+>    de representar correctamente el orden cronológico, considerando distintos husos horarios.
+
+La review la hace un agente de IA que no escribió el código y no conoce estas predicciones.
+
+**Hallazgos y veredictos.** La tabla completa, con archivo, línea, propuesta y los motivos textuales de
+Carina, está en el
+[comentario del PR #7](https://github.com/caricorrejidor/paytrace-daw/pull/7#issuecomment-8226249779).
+
+| # | Severidad | Hallazgo | Veredicto de Carina | Resultado |
+|---|---|---|---|---|
+| H1 | Media | La fecha es la del primer evento y nada lo aclara | Aceptar | Corregido: "Inicio" en la fila y en el orden |
+| H2 | Baja | No se ve la zona horaria | Postergar | En `docs/mejoras-futuras.md` |
+| H3 | Baja | AC01 parece pertenecer a la reversa | Aceptar | Corregido: "Códigos en el recorrido" |
+| H4 | Baja | No se filtran las operaciones sin código | Postergar | En `docs/mejoras-futuras.md` |
+| H5 | Baja | De 1100 a 1319 px, abrir una operación oculta la lista | Aceptar su revisión | Era una regresión de FEAT-002: corregida |
+
+**Resultado de las predicciones**
+
+| Predicción | Resultado |
+|---|---|
+| 1. Código de motivo con una reversa posterior | Confirmada en parte: el código no se pierde, pero no se veía que era de un evento anterior (H3) |
+| 2. Tests de filtros combinados sin resultados | No confirmada: el caso ya tenía test, en los dos órdenes de elección |
+| 3. Fechas comparadas como texto | No confirmada: se comparan como instantes. Lo que confunde es no ver la zona (H2) |
+
+**Borrador de mini-review**
+- La review encontró problemas que los tests no podían ver: el código cumplía los requisitos, pero la
+  pantalla se podía interpretar mal.
+- La review también omitió algo. Al comparar con la spec de FEAT-002 por H5 apareció una segunda
+  regresión: textos de 12 y 13 px, cuando el mínimo aprobado es 14.
+- H1 y H3 venían de los requisitos. Por eso se corrigieron desde DEFINE y ahora tienen su criterio, AC-12.
+- Las dos reglas de FEAT-002 no tenían un test que las protegiera. Ahora lo tienen.
+
+**Reflexión de Carina:** pendiente.
+
+## L11 — Revisión humana
+
+**Revisión de Carina**, sobre el [PR #7](https://github.com/caricorrejidor/paytrace-daw/pull/7) en el commit
+`1d80421`, informada el 2027-01-01.
+
+| Aspecto | Registro |
+|---|---|
+| Tipo | Revisión humana asistida por IA. **No** es una revisión humana independiente |
+| Veredicto técnico | Favorable para FEAT-004, dentro de su alcance actual |
+| Decisiones confirmadas | H1 a H5 y A1 a A8, incluido rechazar la lista completa si una operación tiene un formato inválido |
+| Mejoras prioritarias | A2, como FIX independiente, y A9, aislamiento de evidencias entre tickets y bloques |
+| Merge | Este veredicto no lo autoriza: requiere una confirmación aparte |
+
+La revisión llega hasta `1d80421`. El commit que agrega este registro es posterior, lo redactó la IA y solo
+cambia documentación.
+
+**Limitaciones de la verificación**
+- No consta la revisión de otra persona. Las demás revisiones son de agentes de IA o asistidas por IA.
+- La pantalla la comprobaron agentes de IA en un navegador, sin pruebas E2E automáticas (A7). La última vez, la
+  del error por una lista inválida, no incluyó el ancho de 320 px ni los clics y el foco.
+- El formato se comprueba solo en `/api/operaciones`, no en `/api/operacion` ni en `/api/diagnostico`.
+- No hay tests de contrato entre la API y la pantalla (A6).
+- DAW no pudo medir la cobertura de `main`, así que no hay comparación con ella. La de esta rama sí se midió.
+- En el bloque 1, el hook no exigió por su cuenta el test en rojo, por el defecto de A9. El orden se comprobó
+  con los horarios del recibo rojo y del archivo.
+- Los recibos de DAW prueban que cada informe está completo, no que sus conclusiones sean correctas.
+- Todos los datos son simulados.
+
+**Reflexión de Carina:** pendiente.

@@ -9,6 +9,8 @@ export default defineConfig({
     environment: "jsdom",
     // Distinta de la zona de los datos, para detectar si la hora se convierte.
     env: { TZ: "UTC" },
+    // Sin esto, estilos.test.ts recibe la hoja de estilos vacía.
+    css: true,
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],

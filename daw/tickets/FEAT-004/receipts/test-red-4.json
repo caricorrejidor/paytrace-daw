@@ -1,0 +1,28 @@
+{
+  "at": "2027-01-01T02:09:36Z",
+  "block": 4,
+  "command": "uv run --locked python scripts/pruebas.py",
+  "duration_s": 9.154,
+  "exit_code": 1,
+  "failing": [
+    "frontend/src/App.test.tsx::test_lista_con_formato_invalido_muestra_error",
+    "frontend/src/App.test.tsx::test_valores_desconocidos_no_son_un_error"
+  ],
+  "result": "red",
+  "runs": [
+    {
+      "duration_s": 3.412,
+      "exit_code": 1,
+      "test": "frontend/src/App.test.tsx::test_lista_con_formato_invalido_muestra_error"
+    },
+    {
+      "duration_s": 5.742,
+      "exit_code": 1,
+      "test": "frontend/src/App.test.tsx::test_valores_desconocidos_no_son_un_error"
+    }
+  ],
+  "selection": [
+    "frontend/src/App.test.tsx::test_lista_con_formato_invalido_muestra_error",
+    "frontend/src/App.test.tsx::test_valores_desconocidos_no_son_un_error"
+  ]
+}

@@ -63,6 +63,24 @@ const OPERACIONES = [
   ]),
 ];
 
+function resumen(
+  id: string,
+  estado: string,
+  momento: string | null,
+  ultimoEvento: string | null,
+  codigos: string[] = [],
+) {
+  return { id, estado, momento, ultimo_evento: ultimoEvento, codigos_motivo: codigos };
+}
+
+const RESUMENES = [
+  resumen("OP-0001", "fallida", "2026-01-05T09:15:00-03:00", "rechazo en origen", ["AM04"]),
+  resumen("OP-0002", "OK", "2026-01-05T10:30:00-03:00", "acreditación en destino"),
+  resumen("OP-0003", "fallida", "2026-01-05T11:45:00-03:00", "rechazo en origen", ["AM04"]),
+  resumen("OP-0004", "fallida", "2026-01-05T14:20:00-03:00", "reversa del débito"),
+  resumen("OP-0005", "fallida", "2026-01-05T16:05:00-03:00", "reversa del débito", ["AC01"]),
+];
+
 function diagnostico(causa: string, citados: string[], recomendacion: string) {
   return {
     diagnostico: {
@@ -103,7 +121,7 @@ function json(cuerpo: unknown, status = 200): Response {
 function responder(url: string): Response {
   const { pathname, searchParams } = new URL(url, "http://127.0.0.1:8000");
   if (pathname === "/api/operaciones") {
-    return json(OPERACIONES.map(({ id, estado }) => ({ id, estado })));
+    return json(RESUMENES);
   }
   const id = searchParams.get("id") ?? "";
   if (["", "op1", "op-0001", "OP-0001&x=1"].includes(id)) {
@@ -163,6 +181,45 @@ function buscar(texto: string) {
 
 async function elegir(id: string) {
   fireEvent.click(await screen.findByRole("button", { name: id }));
+}
+
+function verLista() {
+  return screen.findByRole("table", { name: "Operaciones" });
+}
+
+function encabezados(): (string | null)[] {
+  return screen.getAllByRole("columnheader").map((celda) => celda.textContent);
+}
+
+/** Textos de cada fila: el ID, el inicio y las demás columnas. */
+function filas(): (string | null)[][] {
+  const [, ...cuerpo] = screen.getAllByRole("row");
+  return cuerpo.map((fila) =>
+    [
+      ...within(fila).getByRole("rowheader").children,
+      ...within(fila).getAllByRole("cell"),
+    ].map((parte) => parte.textContent),
+  );
+}
+
+function idsDeLaLista() {
+  return filas().map(([id]) => id);
+}
+
+function control(nombre: string) {
+  return screen.getByRole<HTMLSelectElement>("combobox", { name: nombre });
+}
+
+/** Elige una opción por el texto que ve el analista. */
+function elegirOpcion(nombre: string, texto: string) {
+  const opcion = within(control(nombre)).getByRole<HTMLOptionElement>("option", {
+    name: texto,
+  });
+  fireEvent.change(control(nombre), { target: { value: opcion.value } });
+}
+
+function opcionElegida(nombre: string) {
+  return control(nombre).selectedOptions[0]?.textContent;
 }
 
 function verOperacion(id: string) {
@@ -234,26 +291,242 @@ async function esperarAviso(aviso: string, titulo: string) {
   esperarSinDiagnostico();
 }
 
+/** El error ocupa el lugar de la lista. El caso va en la comparación para saber cuál falló. */
+async function esperarErrorDeLaLista(caso: string) {
+  await waitFor(() =>
+    expect({
+      caso,
+      mensaje: screen.queryByRole("alert")?.textContent,
+      tablas: screen.queryAllByRole("table").length,
+      filtros: screen.queryAllByRole("combobox").length,
+    }).toEqual({
+      caso,
+      mensaje: `${ERROR_GENERICO}. Recargá la página para volver a cargar la lista`,
+      tablas: 0,
+      filtros: 0,
+    }),
+  );
+}
+
 test("test_muestra_lista_con_estados", async () => {
   render(<App />);
 
-  const tabla = await screen.findByRole("table", { name: "Operaciones" });
-  const encabezados = within(tabla).getAllByRole("columnheader");
-  expect(encabezados.map((e) => e.textContent)).toEqual(["ID", "Estado"]);
-  const filas = within(tabla).getAllByRole("row").slice(1);
-  expect(
-    filas.map((fila) => [
-      within(fila).getByRole("rowheader").textContent,
-      within(fila).getByRole("cell").textContent,
-    ]),
-  ).toEqual([
-    ["OP-0001", "fallida"],
-    ["OP-0002", "OK"],
-    ["OP-0003", "fallida"],
-    ["OP-0004", "fallida"],
-    ["OP-0005", "fallida"],
+  const tabla = await verLista();
+  expect(encabezados()).toEqual([
+    "Operación",
+    "Último evento",
+    "Códigos en el recorrido",
+    "Estado",
   ]);
+  expect(tabla.querySelector(".solo-lector")).toBeNull();
+  // Son todos los textos de la tabla: la causa no aparece.
+  expect(filas()).toEqual([
+    ["OP-0005", "Inicio 05/01/2026 16:05", "reversa del débito", "AC01", "fallida"],
+    ["OP-0004", "Inicio 05/01/2026 14:20", "reversa del débito", "Sin código", "fallida"],
+    ["OP-0003", "Inicio 05/01/2026 11:45", "rechazo en origen", "AM04", "fallida"],
+    ["OP-0002", "Inicio 05/01/2026 10:30", "acreditación en destino", "Sin código", "OK"],
+    ["OP-0001", "Inicio 05/01/2026 09:15", "rechazo en origen", "AM04", "fallida"],
+  ]);
+  expect(opcionElegida("Ordenar por")).toBe("Inicio más reciente primero");
+  expect(tabla.querySelector("time")?.dateTime).toBe("2026-01-05T16:05:00-03:00");
   esperarSinOperacion();
+});
+
+test("test_varios_codigos_o_ninguno", async () => {
+  const operaciones = [
+    resumen("OP-0001", "fallida", "2026-01-05T09:15:00-03:00", "rechazo en origen", [
+      "AC01",
+      "AB05",
+    ]),
+    resumen("OP-0002", "fallida", null, null),
+  ];
+  reemplazar("/api/operaciones", () => json(operaciones));
+  render(<App />);
+  await verLista();
+
+  expect(filas()).toEqual([
+    ["OP-0001", "Inicio 05/01/2026 09:15", "rechazo en origen", "AC01, AB05", "fallida"],
+    ["OP-0002", "Sin eventos", "Sin eventos", "Sin código", "fallida"],
+  ]);
+});
+
+test("test_rotulos_del_inicio_y_de_los_codigos", async () => {
+  const conReversa = resumen(
+    "OP-0005",
+    "fallida",
+    "2026-01-05T16:05:00-03:00",
+    "reversa del débito",
+    ["AC01"],
+  );
+  const sinFecha = resumen("OP-0006", "fallida", null, null);
+  reemplazar("/api/operaciones", () => json([conReversa, sinFecha]));
+  render(<App />);
+  await verLista();
+
+  expect(filas().map(([, inicio]) => inicio)).toEqual([
+    "Inicio 05/01/2026 16:05",
+    "Sin eventos",
+  ]);
+  expect(encabezados()).toEqual([
+    "Operación",
+    "Último evento",
+    "Códigos en el recorrido",
+    "Estado",
+  ]);
+  // En pantallas angostas, el rótulo reemplaza al encabezado de la columna.
+  const [, fila] = screen.getAllByRole("row");
+  const rotulos = within(fila!)
+    .getAllByRole("cell")
+    .map((celda) => [celda.dataset.rotulo, celda.textContent]);
+  expect(rotulos).toEqual([
+    ["Último evento", "reversa del débito"],
+    ["Códigos en el recorrido", "AC01"],
+    [undefined, "fallida"],
+  ]);
+});
+
+test("test_filtra_por_estado", async () => {
+  render(<App />);
+  await verLista();
+
+  elegirOpcion("Estado", "OK");
+
+  expect(idsDeLaLista()).toEqual(["OP-0002"]);
+  const aviso = screen.getByText("Mostrando 1 de 5 operaciones");
+  expect(aviso.role).toBe("status");
+  expect(aviso.classList.contains("solo-lector")).toBe(false);
+
+  elegirOpcion("Estado", "Todos");
+  expect(idsDeLaLista()).toHaveLength(5);
+});
+
+test("test_filtra_por_codigo", async () => {
+  const conDosCodigos = resumen(
+    "OP-0006",
+    "fallida",
+    "2026-01-05T17:00:00-03:00",
+    "rechazo en origen",
+    ["AC01", "AB05"],
+  );
+  reemplazar("/api/operaciones", () => json([...RESUMENES, conDosCodigos]));
+  render(<App />);
+  await verLista();
+
+  elegirOpcion("Código de motivo", "AM04");
+  expect(idsDeLaLista()).toEqual(["OP-0003", "OP-0001"]);
+  elegirOpcion("Código de motivo", "AC01");
+  expect(idsDeLaLista()).toEqual(["OP-0006", "OP-0005"]);
+  elegirOpcion("Código de motivo", "AB05");
+  expect(idsDeLaLista()).toEqual(["OP-0006"]);
+});
+
+test("test_filtros_sin_resultados_y_quitarlos", async () => {
+  render(<App />);
+  await verLista();
+  expect(screen.queryByRole("button", { name: "Quitar filtros" })).toBeNull();
+
+  elegirOpcion("Ordenar por", "Inicio más antiguo primero");
+  elegirOpcion("Estado", "OK");
+  elegirOpcion("Código de motivo", "AM04");
+
+  const aviso = screen.getByText("Ninguna operación coincide con los filtros");
+  expect(aviso.role).toBe("status");
+  expect(aviso.classList.contains("solo-lector")).toBe(false);
+  expect(screen.queryByRole("table")).toBeNull();
+
+  fireEvent.click(screen.getByRole("button", { name: "Quitar filtros" }));
+
+  expect(idsDeLaLista()).toEqual(["OP-0001", "OP-0002", "OP-0003", "OP-0004", "OP-0005"]);
+  expect(opcionElegida("Estado")).toBe("Todos");
+  expect(opcionElegida("Código de motivo")).toBe("Todos");
+  expect(opcionElegida("Ordenar por")).toBe("Inicio más antiguo primero");
+  expect(document.activeElement).toBe(screen.getByRole("heading", { name: "Operaciones" }));
+  expect(screen.queryByRole("button", { name: "Quitar filtros" })).toBeNull();
+
+  // Elegidos al revés, un filtro tampoco borra al otro.
+  elegirOpcion("Código de motivo", "AM04");
+  elegirOpcion("Estado", "OK");
+  expect(screen.getByText("Ninguna operación coincide con los filtros")).toBeTruthy();
+});
+
+test("test_lista_vacia_no_culpa_a_los_filtros", async () => {
+  reemplazar("/api/operaciones", () => json([]));
+  render(<App />);
+
+  expect(await screen.findByText("Mostrando 0 de 0 operaciones")).toBeTruthy();
+  expect(screen.queryByRole("button", { name: "Quitar filtros" })).toBeNull();
+  expect(screen.queryByRole("table")).toBeNull();
+});
+
+test("test_cambia_el_orden", async () => {
+  const operaciones = [
+    resumen("OP-0001", "OK", "2026-01-05T12:00:00-03:00", "orden enviada"),
+    resumen("OP-0002", "OK", "2026-01-05T09:00:00-03:00", "orden enviada"),
+    resumen("OP-0003", "OK", "2026-01-05T15:00:00-03:00", "orden enviada"),
+  ];
+  reemplazar("/api/operaciones", () => json(operaciones));
+  render(<App />);
+  await verLista();
+
+  elegirOpcion("Ordenar por", "Inicio más antiguo primero");
+  expect(idsDeLaLista()).toEqual(["OP-0002", "OP-0001", "OP-0003"]);
+  elegirOpcion("Ordenar por", "ID");
+  expect(idsDeLaLista()).toEqual(["OP-0001", "OP-0002", "OP-0003"]);
+  elegirOpcion("Ordenar por", "Inicio más reciente primero");
+  expect(idsDeLaLista()).toEqual(["OP-0003", "OP-0001", "OP-0002"]);
+});
+
+test("test_ordena_por_inicio", async () => {
+  // OP-0001 y OP-0002 empiezan en el mismo instante: decide el ID.
+  const operaciones = [
+    resumen("OP-0002", "OK", "2026-01-05T12:00:00-03:00", "orden enviada"),
+    resumen("OP-0001", "OK", "2026-01-05T12:00:00-03:00", "orden enviada"),
+    resumen("OP-0003", "OK", "2026-01-05T15:00:00-03:00", "orden enviada"),
+  ];
+  reemplazar("/api/operaciones", () => json(operaciones));
+  render(<App />);
+  await verLista();
+
+  const opciones = within(control("Ordenar por")).getAllByRole("option");
+  expect(opciones.map((opcion) => opcion.textContent)).toEqual([
+    "Inicio más reciente primero",
+    "Inicio más antiguo primero",
+    "ID",
+  ]);
+  expect(opcionElegida("Ordenar por")).toBe("Inicio más reciente primero");
+  expect(idsDeLaLista()).toEqual(["OP-0003", "OP-0001", "OP-0002"]);
+
+  elegirOpcion("Ordenar por", "Inicio más antiguo primero");
+  expect(idsDeLaLista()).toEqual(["OP-0001", "OP-0002", "OP-0003"]);
+});
+
+test("test_buscar_una_operacion_filtrada", async () => {
+  render(<App />);
+  await verLista();
+  elegirOpcion("Estado", "OK");
+
+  buscar("OP-0001");
+  await verOperacion("OP-0001");
+
+  expect(eventosDelTrace()).toHaveLength(2);
+  expect(opcionElegida("Estado")).toBe("OK");
+  expect(idsDeLaLista()).toEqual(["OP-0002"]);
+});
+
+test("test_volver_conserva_filtros_y_orden", async () => {
+  render(<App />);
+  await verLista();
+  elegirOpcion("Código de motivo", "AM04");
+  elegirOpcion("Ordenar por", "Inicio más antiguo primero");
+
+  await elegir("OP-0001");
+  await verOperacion("OP-0001");
+  fireEvent.click(screen.getByRole("button", { name: "Volver a operaciones" }));
+
+  esperarSinOperacion();
+  expect(opcionElegida("Código de motivo")).toBe("AM04");
+  expect(opcionElegida("Ordenar por")).toBe("Inicio más antiguo primero");
+  expect(idsDeLaLista()).toEqual(["OP-0001", "OP-0003"]);
 });
 
 test("test_consulta_por_busqueda_y_por_lista", async () => {
@@ -339,7 +612,7 @@ test("test_carga_de_la_lista_se_anuncia", async () => {
 
   await screen.findByRole("table", { name: "Operaciones" });
   expect(anuncio.isConnected).toBe(true);
-  expect(anuncio.textContent).toBe("Operaciones cargadas");
+  expect(anuncio.textContent).toBe("Mostrando 5 de 5 operaciones");
 });
 
 test("test_campo_limita_a_20_caracteres", () => {
@@ -399,7 +672,8 @@ test("test_trace_muestra_eventos_y_datos", async () => {
       expect(within(evento).getByText(dato)).toBeTruthy();
     }
   });
-  expect(screen.getAllByText("AC01")).toHaveLength(1);
+  const recorrido = screen.getByRole("list", { name: "Recorrido por emisor" });
+  expect(within(recorrido).getAllByText("AC01")).toHaveLength(1);
   expect(ficha()).toBe("5 de enero de 2026 · 4 eventos en 9 s");
 });
 
@@ -493,12 +767,18 @@ test("test_aviso_caso_no_cubierto", async () => {
 });
 
 test("test_rotulo_datos_simulados", async () => {
+  const rotulo = "Datos simulados: ninguna operación ni persona es real";
   render(<App />);
-  expect(screen.getByText(/datos simulados/i)).toBeTruthy();
+  expect(screen.getByText(rotulo)).toBeTruthy();
+
+  // Acompaña a la bandeja con todos sus datos.
+  await verLista();
+  expect(encabezados()).toContain("Último evento");
+  expect(screen.getByText(rotulo)).toBeTruthy();
 
   await diagnosticar("OP-0001");
   await verCausa();
-  expect(screen.getByText(/datos simulados/i)).toBeTruthy();
+  expect(screen.getByText(rotulo)).toBeTruthy();
 });
 
 test("test_error_de_conexion_muestra_mensaje", async () => {
@@ -531,10 +811,103 @@ test("test_error_al_cargar_la_lista", async () => {
   const alerta = await screen.findByRole("alert");
   expect(alerta.textContent).toContain(ERROR_GENERICO);
   expect(alerta.textContent).toMatch(/recargá la página/i);
+  expect(screen.queryAllByRole("combobox")).toEqual([]);
+  expect(screen.queryByRole("table")).toBeNull();
 
   // La búsqueda sigue disponible.
   buscar("OP-0001");
   await verOperacion("OP-0001");
+
+  // Al recargar con conexión, aparecen los filtros y la tabla.
+  cleanup();
+  api.mockImplementation(async (url) => responder(url));
+  render(<App />);
+  await verLista();
+  expect(screen.getAllByRole("combobox")).toHaveLength(3);
+});
+
+test("test_lista_con_formato_invalido_muestra_error", async () => {
+  const valida = resumen("OP-0001", "fallida", "2026-01-05T09:15:00-03:00", "orden enviada", [
+    "AM04",
+  ]);
+  // Un campo en undefined no viaja en el JSON: es un campo que falta.
+  const con = (cambio: Record<string, unknown>) => () => json([{ ...valida, ...cambio }]);
+  const casos: Record<string, () => Response> = {
+    "sin codigos_motivo": con({ codigos_motivo: undefined }),
+    "sin id": con({ id: undefined }),
+    "sin estado": con({ estado: undefined }),
+    "sin momento": con({ momento: undefined }),
+    "sin ultimo_evento": con({ ultimo_evento: undefined }),
+    "respuesta null": () => json(null),
+    "respuesta que es un objeto": () => json({ operaciones: [valida] }),
+    "elemento null": () => json([null]),
+    "elemento de texto": () => json(["OP-0001"]),
+    "id numérico": con({ id: 1 }),
+    "estado null": con({ estado: null }),
+    "momento numérico": con({ momento: 1767615300000 }),
+    "momento dentro de una lista": con({ momento: [valida.momento] }),
+    "momento que no es una fecha": con({ momento: "1" }),
+    "momento sin hora": con({ momento: "2026-01-05" }),
+    "momento sin zona": con({ momento: "2026-01-05T09:15:00" }),
+    "momento con texto de más": con({ momento: "2026-01-05T09:15:00-03:00 (ART)" }),
+    "momento con el año extendido": con({ momento: "+002026-01-05T09:15:00-03:00" }),
+    "momento en el mes 13": con({ momento: "2026-13-05T09:15:00-03:00" }),
+    "ultimo_evento numérico": con({ ultimo_evento: 1 }),
+    "codigos_motivo null": con({ codigos_motivo: null }),
+    "codigos_motivo de texto": con({ codigos_motivo: "AM04" }),
+    "un código que no es texto": con({ codigos_motivo: ["AM04", null] }),
+    "una sola operación inválida entre válidas": () =>
+      json([...RESUMENES, { ...valida, id: "OP-0006", codigos_motivo: undefined }]),
+    "cuerpo que no es JSON": () => new Response("<!doctype html>", { status: 200 }),
+  };
+
+  for (const [caso, respuesta] of Object.entries(casos)) {
+    cleanup(); // Cada caso empieza con la pantalla recién abierta.
+    reemplazar("/api/operaciones", respuesta);
+    render(<App />);
+
+    await esperarErrorDeLaLista(caso);
+  }
+
+  // La búsqueda sigue disponible.
+  buscar("OP-0001");
+  await verOperacion("OP-0001");
+  expect(eventosDelTrace()).toHaveLength(2);
+});
+
+test("test_valores_desconocidos_no_son_un_error", async () => {
+  const desconocida = {
+    ...resumen("OP-0001", "en revisión", "2026-01-05T12:00:00Z", "consulta al proveedor", [
+      "ZZ99",
+    ]),
+    canal: "móvil",
+  };
+  const operaciones = [
+    desconocida,
+    resumen("OP-0002", "OK", "2026-01-05T11:00:00+00:00", "orden enviada"),
+    resumen("OP-0003", "OK", "2026-01-05T07:00:00.123456-03:00", "orden enviada"),
+    resumen("OP-0004", "OK", null, "orden enviada"),
+  ];
+  reemplazar("/api/operaciones", () => json(operaciones));
+  render(<App />);
+  await verLista();
+
+  expect(filas()).toEqual([
+    ["OP-0001", "Inicio 05/01/2026 12:00", "consulta al proveedor", "ZZ99", "en revisión"],
+    ["OP-0002", "Inicio 05/01/2026 11:00", "orden enviada", "Sin código", "OK"],
+    ["OP-0003", "Inicio 05/01/2026 07:00", "orden enviada", "Sin código", "OK"],
+    ["OP-0004", "Sin eventos", "orden enviada", "Sin código", "OK"],
+  ]);
+  expect(screen.queryByRole("alert")).toBeNull();
+  elegirOpcion("Estado", "en revisión");
+  elegirOpcion("Código de motivo", "ZZ99");
+  expect(idsDeLaLista()).toEqual(["OP-0001"]);
+
+  // Con los mismos valores, lo que se rechaza es el formato.
+  cleanup();
+  reemplazar("/api/operaciones", () => json([{ ...desconocida, codigos_motivo: undefined }]));
+  render(<App />);
+  await esperarErrorDeLaLista("sin codigos_motivo");
 });
 
 test("test_error_en_diagnostico_conserva_el_trace", async () => {
@@ -755,16 +1128,17 @@ test("test_estado_pendiente_no_parece_falla", async () => {
   api.mockImplementation(async (url) =>
     json(
       url === "/api/operaciones"
-        ? operaciones
+        ? operaciones.map(({ id, estado }) => resumen(id, estado, null, null))
         : operaciones.find(({ id }) => url.endsWith(id)),
     ),
   );
   render(<App />);
-  await screen.findByRole("table", { name: "Operaciones" });
+  const tabla = await verLista();
+  const detalle = screen.getByRole("region", { name: "Detalle" });
 
   const apariencia = (texto: string) =>
-    screen.getAllByText(texto).map((nodo) => {
-      const etiqueta = nodo.closest(".estado");
+    [tabla, detalle].map((zona) => {
+      const etiqueta = within(zona).getByText(texto).closest(".estado");
       return {
         icono: etiqueta?.querySelector("svg") != null,
         falla: etiqueta?.classList.contains("estado-fallida"),

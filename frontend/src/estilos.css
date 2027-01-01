@@ -109,7 +109,8 @@ svg {
 }
 
 button,
-input {
+input,
+select {
   min-height: 44px;
   border: 1px solid var(--control);
   border-radius: 3px;
@@ -122,7 +123,8 @@ input {
     color 150ms;
 }
 
-button {
+button,
+select {
   cursor: pointer;
 }
 
@@ -150,6 +152,7 @@ button {
 
 /* Los textos de la API van en minúscula; la mayúscula inicial es solo visual. */
 .estado span::first-letter,
+tbody td::first-letter,
 .explicacion::first-letter,
 .carriles strong::first-letter,
 .hecho h4::first-letter {
@@ -202,7 +205,8 @@ h1 {
   font-weight: 600;
 }
 
-.buscador button:hover {
+.buscador button:hover,
+.quitar-filtros:hover {
   background: var(--texto);
   color: var(--fondo);
 }
@@ -229,7 +233,7 @@ h1 {
 .mesa {
   flex: 1;
   display: grid;
-  grid-template-columns: 248px minmax(0, 1fr);
+  grid-template-columns: 500px minmax(0, 1fr);
 }
 
 .caso {
@@ -245,6 +249,7 @@ h1 {
 /* Lista de operaciones */
 
 .lista {
+  container-type: inline-size;
   position: relative;
   padding: 28px 16px 28px calc(var(--margen) - 12px);
   border-right: 1px solid var(--linea);
@@ -257,29 +262,95 @@ h1 {
 }
 
 .lista > p {
+  padding: 0 12px 10px;
+}
+
+.filtros {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px;
+  max-width: 460px;
+  padding: 0 12px 14px;
+}
+
+/* El orden ocupa las dos columnas: sus opciones son largas. */
+.filtros > :last-child {
+  grid-column: 1 / -1;
+}
+
+.filtros label {
+  color: var(--secundario);
+  font-size: 0.875rem;
+}
+
+.filtros select {
+  width: 100%;
+  padding: 0 8px;
+}
+
+/* El estado se ve igual que en la tabla: "Fallida". */
+.filtros > :first-child select {
+  text-transform: capitalize;
+}
+
+.quitar-filtros {
+  margin-left: 12px;
   padding: 0 12px;
+  font-weight: 600;
 }
 
 table {
   width: 100%;
   table-layout: fixed;
   border-spacing: 0;
+  font-size: 0.875rem;
+  text-align: left;
 }
 
 th,
 td {
-  padding: 0;
+  padding: 8px 8px 8px 0;
+  vertical-align: baseline;
   transition: background-color 150ms;
 }
 
-tbody th {
-  position: relative;
-  border-radius: 3px 0 0 3px;
+tr > :first-child {
+  padding-left: 12px;
+}
+
+thead th:first-child {
+  width: 43%;
+}
+
+thead th:nth-child(2) {
+  width: 21%;
+}
+
+thead th:nth-child(3) {
+  width: 17%;
+}
+
+thead th {
+  border-bottom: 1px solid var(--linea);
+  color: var(--secundario);
   font-weight: 500;
 }
 
-tbody td {
-  padding-right: 12px;
+/* El área del botón se ubica respecto de la fila. */
+tbody tr {
+  position: relative;
+}
+
+tbody th {
+  border-radius: 3px 0 0 3px;
+  font-weight: 400;
+}
+
+tbody time {
+  white-space: nowrap;
+}
+
+tbody td:last-child {
   border-radius: 0 3px 3px 0;
 }
 
@@ -289,19 +360,17 @@ tbody tr:is(:hover, :has([aria-current="true"])) > * {
 
 tbody button {
   display: block;
-  width: 100%;
-  padding: 0 12px;
+  min-height: 0;
+  padding: 0;
   border: 0;
-  font-family: var(--mono);
-  text-align: left;
+  font: 500 1rem/1.5 var(--mono);
 }
 
-/* El botón se extiende sobre la columna de al lado, que mide lo mismo, así se
-   puede tocar toda la fila. */
+/* El botón se extiende sobre toda la fila, así se la puede tocar en cualquier parte. */
 tbody button::after {
   content: "";
   position: absolute;
-  inset: 0 -100% 0 0;
+  inset: 0;
   border: 1px solid transparent;
   border-radius: 3px;
 }
@@ -332,8 +401,9 @@ tbody button:focus-visible::after {
   font-weight: 500;
 }
 
-td .estado {
-  justify-content: flex-end;
+/* Alinea la fila con el texto del estado, y no con su ícono. */
+td .estado > span {
+  align-self: baseline;
 }
 
 .estado svg {
@@ -701,6 +771,61 @@ dt {
 .codigo strong {
   color: var(--falla);
   font-weight: 600;
+}
+
+/* La lista se angosta para que la operación conserve su lugar al lado. */
+@media (width < 1360px) {
+  .mesa {
+    grid-template-columns: 340px minmax(0, 1fr);
+  }
+}
+
+/* Sin lugar para cuatro columnas de 14 px: cada fila se apila y lleva sus rótulos. */
+@container (width < 430px) {
+  /* Sin display: none, para que los lectores de pantalla conserven los encabezados. */
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  tbody,
+  tbody tr {
+    display: grid;
+  }
+
+  tbody tr {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    padding: 8px 12px;
+    border-radius: 3px;
+  }
+
+  tbody tr:is(:hover, :has([aria-current="true"])) {
+    background: var(--panel);
+  }
+
+  tbody tr > * {
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+
+  tbody tr > :first-child {
+    grid-area: 1 / 1;
+    padding: 0;
+  }
+
+  tbody tr > :last-child {
+    grid-area: 1 / 2;
+  }
+
+  [data-rotulo]::before {
+    content: attr(data-rotulo) ": ";
+    color: var(--secundario);
+    font-family: var(--sans);
+  }
 }
 
 /* Sin lugar para la lista lateral: se ve la lista o la operación. */

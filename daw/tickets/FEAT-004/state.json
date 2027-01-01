@@ -1,0 +1,422 @@
+{
+  "tier": "FEATURE",
+  "phase": "CLOSEOUT",
+  "autonomy": "minimal",
+  "gates": {
+    "define": true,
+    "spec": true,
+    "threat": true,
+    "tests": true,
+    "sast": true,
+    "verify": true,
+    "commit": true
+  },
+  "history": [
+    {
+      "timestamp": "2026-12-30T11:35:28Z",
+      "from": "IDLE",
+      "to": "CLASSIFY",
+      "action": "clasificar: bandeja de investigación de transferencias (M7, L9)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "ticket": "FEAT-004"
+    },
+    {
+      "timestamp": "2026-12-30T12:54:25Z",
+      "from": "CLASSIFY",
+      "to": "DEFINE",
+      "action": "FEATURE: funcionalidad visible y cambio de API; minimal a pedido de la usuaria",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T12:55:14Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "requisitos validados: 9 reglas, 0 fallas",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T12:59:24Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec validada: 15 reglas; modelo de amenazas: 7 reglas",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T13:11:17Z",
+      "from": "CODE",
+      "to": "PLAN",
+      "action": "corrección: DAW leía como tests dos textos de la spec que no lo son (Block 2)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T13:11:32Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec corregida y revalidada: nombres de tests del Block 2",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T13:30:53Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "295 tests en verde, cobertura 100 % y SAST aprobado",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T13:36:33Z",
+      "from": "VERIFY",
+      "to": "CLOSEOUT",
+      "action": "11 de 11 criterios verificados por un agente independiente",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T13:36:54Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: commit",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004"
+    },
+    {
+      "timestamp": "2026-12-30T13:37:22Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: pr",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004"
+    },
+    {
+      "timestamp": "2026-12-30T15:50:28Z",
+      "from": "CLOSEOUT",
+      "to": "VERIFY",
+      "action": "corrective loop: Carina acepto H1, H3 y H5 de la review de IA (PR 7)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T15:50:35Z",
+      "from": "VERIFY",
+      "to": "CODE",
+      "action": "corrective loop: corregir H1, H3 y H5 exige cambiar pantalla, spec y requisitos",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T15:50:40Z",
+      "from": "CODE",
+      "to": "PLAN",
+      "action": "corrective loop: la spec fija el corte en 1320 px y los rotulos actuales",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T15:50:44Z",
+      "from": "PLAN",
+      "to": "DEFINE",
+      "action": "corrective loop: AC-01 y AC-06 citan rotulos que cambian por H1 y H3",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T15:51:38Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "requisitos corregidos con los veredictos de la review y revalidados",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T15:54:08Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec corregida con los veredictos de la review y revalidada",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T16:07:41Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "correcciones de la review implementadas: 299 tests y SAST en verde",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T16:10:35Z",
+      "from": "VERIFY",
+      "to": "CODE",
+      "action": "corrective loop: ningun test protege los rotulos de las filas apiladas (AC-12)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T16:11:35Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "rotulos protegidos por un test: 300 tests y SAST en verde",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T16:12:02Z",
+      "from": "VERIFY",
+      "to": "CLOSEOUT",
+      "action": "verificacion de las correcciones completa: 12 de 12 criterios",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2026-12-30T16:12:10Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: commit",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004"
+    },
+    {
+      "timestamp": "2026-12-30T16:12:59Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: pr",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004"
+    },
+    {
+      "timestamp": "2027-01-01T02:03:12Z",
+      "from": "CLOSEOUT",
+      "to": "VERIFY",
+      "action": "corrective loop: Carina aprobo corregir A1, validacion de la respuesta de la lista (PR 7)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:03:14Z",
+      "from": "VERIFY",
+      "to": "CODE",
+      "action": "corrective loop: A1 exige cambiar requisitos, spec y codigo",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:03:19Z",
+      "from": "CODE",
+      "to": "PLAN",
+      "action": "corrective loop: la spec no preve validar la respuesta de la lista (A1)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:03:23Z",
+      "from": "PLAN",
+      "to": "DEFINE",
+      "action": "corrective loop: falta el requisito ante una respuesta invalida (A1)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:04:06Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "requisito FR-07 validado: 9 reglas, 0 fallas; decision de Carina sobre A1",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:06:28Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec con Block 4 validada: 15 reglas; amenazas: 7 reglas",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:09:08Z",
+      "from": "CODE",
+      "to": "PLAN",
+      "action": "correccion: DAW lee Z como nombre de un test en la spec (Block 4)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:09:14Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec corregida y revalidada: nombres de tests del Block 4",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:30:21Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "lista recibida validada (A1): 302 tests y SAST en verde",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:39:54Z",
+      "from": "VERIFY",
+      "to": "CLOSEOUT",
+      "action": "verificacion completa: 14 de 14 criterios y 4 bloques",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:40:06Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: commit",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004"
+    },
+    {
+      "timestamp": "2027-01-01T02:41:30Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: pr",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004"
+    },
+    {
+      "timestamp": "2027-01-01T04:31:06Z",
+      "from": "CLOSEOUT",
+      "to": "VERIFY",
+      "action": "corrective loop: recibos verdes vencidos por docs/mejoras-futuras.md (355dd1e), codigo sin cambios",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T04:38:10Z",
+      "from": "VERIFY",
+      "to": "CLOSEOUT",
+      "action": "verificacion completa: cuarta ronda, 14 de 14 criterios y 4 bloques, recibos verdes renovados",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T04:38:21Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: commit",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004"
+    }
+  ],
+  "config": {
+    "workspace_sha": null,
+    "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401"
+  },
+  "what": "openspec",
+  "ticket": "FEAT-004",
+  "title": "Bandeja de investigación de transferencias",
+  "owner": {
+    "who": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+    "session": "721fe339-f91b-4c91-b3cb-d43fd5c9d83e",
+    "host": "DESKTOP-BTKDDUU",
+    "pid": 240594,
+    "pid_started": "1798768825",
+    "taken_at": "2027-01-01T02:02:51Z"
+  },
+  "block": "4/4"
+}
