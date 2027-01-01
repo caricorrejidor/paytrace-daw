@@ -34,3 +34,6 @@
 {"action": "corrective loop: F-VER-08 no puede medir la cobertura de un FIX sin bloques", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:32:53Z", "to": "CODE", "what": "openspec"}
 {"at": "2027-01-01T18:32:53Z", "gates": ["sast", "tests"], "phase": "CODE", "record": "spent", "ticket": "FIX-002"}
 {"at": "2027-01-01T18:32:53Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-002"}
+{"action": "corrective loop: agregar una spec con un bloque para que DAW mida la cobertura, autorizado por Carina", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:33:16Z", "to": "PLAN", "what": "openspec"}
+{"at": "2027-01-01T18:33:16Z", "gates": ["spec", "threat"], "phase": "PLAN", "record": "spent", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:33:16Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FIX-002"}
