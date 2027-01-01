@@ -1,0 +1,70 @@
+{
+  "at": "2027-01-01T20:01:09Z",
+  "block": 1,
+  "command": "uv run --locked python scripts/pruebas.py",
+  "duration_s": 9.593,
+  "exit_code": 1,
+  "failing": [
+    "tests/test_documentacion.py::test_resumen_con_los_ocho_temas",
+    "tests/test_documentacion.py::test_tema_faltante_rechazado",
+    "tests/test_documentacion.py::test_hitos_de_m1_a_m7",
+    "tests/test_documentacion.py::test_hito_faltante_rechazado",
+    "tests/test_documentacion.py::test_hito_pendiente_sin_identificar_rechazado",
+    "tests/test_documentacion.py::test_enlaces_internos_validos",
+    "tests/test_documentacion.py::test_enlace_interno_roto_rechazado",
+    "tests/test_documentacion.py::test_ampliaciones_aceptadas"
+  ],
+  "result": "red",
+  "runs": [
+    {
+      "duration_s": 1.067,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_resumen_con_los_ocho_temas"
+    },
+    {
+      "duration_s": 1.044,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_tema_faltante_rechazado"
+    },
+    {
+      "duration_s": 1.144,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_hitos_de_m1_a_m7"
+    },
+    {
+      "duration_s": 2.038,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_hito_faltante_rechazado"
+    },
+    {
+      "duration_s": 1.313,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_hito_pendiente_sin_identificar_rechazado"
+    },
+    {
+      "duration_s": 1.038,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_enlaces_internos_validos"
+    },
+    {
+      "duration_s": 1.011,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_enlace_interno_roto_rechazado"
+    },
+    {
+      "duration_s": 0.938,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_ampliaciones_aceptadas"
+    }
+  ],
+  "selection": [
+    "tests/test_documentacion.py::test_resumen_con_los_ocho_temas",
+    "tests/test_documentacion.py::test_tema_faltante_rechazado",
+    "tests/test_documentacion.py::test_hitos_de_m1_a_m7",
+    "tests/test_documentacion.py::test_hito_faltante_rechazado",
+    "tests/test_documentacion.py::test_hito_pendiente_sin_identificar_rechazado",
+    "tests/test_documentacion.py::test_enlaces_internos_validos",
+    "tests/test_documentacion.py::test_enlace_interno_roto_rechazado",
+    "tests/test_documentacion.py::test_ampliaciones_aceptadas"
+  ]
+}

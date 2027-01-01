@@ -1,0 +1,50 @@
+{
+  "at": "2027-01-01T20:14:42Z",
+  "block": 1,
+  "block_run": {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/pruebas.py",
+      "tests/test_documentacion.py::test_resumen_con_los_ocho_temas",
+      "tests/test_documentacion.py::test_tema_faltante_rechazado",
+      "tests/test_documentacion.py::test_hitos_de_m1_a_m7",
+      "tests/test_documentacion.py::test_hito_faltante_rechazado",
+      "tests/test_documentacion.py::test_hito_pendiente_sin_identificar_rechazado",
+      "tests/test_documentacion.py::test_enlaces_internos_validos",
+      "tests/test_documentacion.py::test_enlace_interno_roto_rechazado",
+      "tests/test_documentacion.py::test_ampliaciones_aceptadas"
+    ],
+    "duration_s": 4.132,
+    "exit_code": 0
+  },
+  "command": "uv run --locked python scripts/pruebas.py",
+  "full_run": {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/pruebas.py"
+    ],
+    "duration_s": 27.138,
+    "exit_code": 0
+  },
+  "production": {
+    "docs/aprendizajes-m7.md": "2ee1f62441320d8afdc7d68db314c19a660ed35b4908f0538dd8704ef42d8b08",
+    "docs/hitos-del-curso.md": "327e799a8a2315dd5c1c5aff0707e2ef08fd396b455955c4142ba0dd38332ba0"
+  },
+  "result": "green",
+  "selection": [
+    "tests/test_documentacion.py::test_resumen_con_los_ocho_temas",
+    "tests/test_documentacion.py::test_tema_faltante_rechazado",
+    "tests/test_documentacion.py::test_hitos_de_m1_a_m7",
+    "tests/test_documentacion.py::test_hito_faltante_rechazado",
+    "tests/test_documentacion.py::test_hito_pendiente_sin_identificar_rechazado",
+    "tests/test_documentacion.py::test_enlaces_internos_validos",
+    "tests/test_documentacion.py::test_enlace_interno_roto_rechazado",
+    "tests/test_documentacion.py::test_ampliaciones_aceptadas"
+  ]
+}

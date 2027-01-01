@@ -1,0 +1,148 @@
+{
+  "tier": "FIX",
+  "phase": "CLOSEOUT",
+  "autonomy": "minimal",
+  "gates": {
+    "define": true,
+    "spec": true,
+    "threat": true,
+    "tests": true,
+    "sast": true,
+    "verify": true,
+    "commit": true
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T19:39:57Z",
+      "from": "IDLE",
+      "to": "CLASSIFY",
+      "action": "clasificar: resumen integrador del M7 e índice de hitos del curso",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "ticket": "FIX-003"
+    },
+    {
+      "timestamp": "2027-01-01T19:40:25Z",
+      "from": "CLASSIFY",
+      "to": "DEFINE",
+      "action": "FIX documental: plan aprobado por Carina; etapa 1",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T19:41:59Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "RCA validado; sin brecha en el PRD",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T19:43:11Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec con un bloque y modelo de amenazas validados",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T19:59:22Z",
+      "from": "CODE",
+      "to": "PLAN",
+      "action": "corrective loop: DAW exige un test en rojo antes de los documentos; Carina autorizó agregarlo",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T19:59:29Z",
+      "from": "PLAN",
+      "to": "DEFINE",
+      "action": "corrective loop: sumar tests/test_documentacion.py al alcance, autorizado por Carina",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T19:59:58Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "RCA revalidado con el test de la documentación",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T20:00:30Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec con ocho tests en rojo previstos; amenazas revalidadas",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T20:15:07Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "341 tests en verde, seguridad sin vulnerabilidades y dos revisiones de IA",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T20:17:14Z",
+      "from": "VERIFY",
+      "to": "CLOSEOUT",
+      "action": "verificación independiente de IA aprobada; tres límites bajos anotados",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T20:17:18Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: commit",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-003"
+    }
+  ],
+  "config": {
+    "workspace_sha": null,
+    "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401"
+  },
+  "what": "openspec",
+  "ticket": "FIX-003",
+  "title": "Resumir los aprendizajes del M7 e indexar los hitos del curso",
+  "owner": {
+    "who": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+    "session": "721fe339-f91b-4c91-b3cb-d43fd5c9d83e",
+    "host": "DESKTOP-BTKDDUU",
+    "pid": 295154,
+    "pid_started": "1798831308",
+    "taken_at": "2027-01-01T19:40:30Z"
+  },
+  "block": "1/1"
+}
