@@ -3,7 +3,7 @@
 | Field | Value |
 |-------|-------|
 | Ticket | FIX-002 |
-| Spec | docs/daw/specs/fix-FIX-002.md |
+| Spec | docs/daw/specs/spec-FIX-002.md |
 | Tier | FIX |
 | Date | 2027-01-01 |
 
@@ -11,8 +11,8 @@
 
 | Component | Source in the spec |
 |---|---|
-| `docs/aprendizajes-m7.md` | Pasos 1, 2 y 4 |
-| `docs/mejoras-futuras.md` | Paso 3 |
+| `docs/aprendizajes-m7.md` | Block 1, pasos 1, 2 y 4 |
+| `docs/mejoras-futuras.md` | Block 1, paso 3 |
 
 ## Trust boundaries
 

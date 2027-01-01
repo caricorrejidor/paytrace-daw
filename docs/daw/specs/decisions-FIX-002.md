@@ -11,3 +11,5 @@ ejecución; Carina no las revisó una por una.
 | Comprobar los documentos con un control documental, sin agregar tests al código | Carina, a propuesta de la IA | 2027-01-01 | Tests |
 | Citar el hallazgo H-1 completo en la mejora del CI, no solo el script `test` | Claude, por delegación | 2027-01-01 | Paso 3 |
 | Enlazar los comentarios de cierre sin copiar los eventos, que ya están publicados allí | Claude, por delegación | 2027-01-01 | Paso 2 |
+| Agregar `spec-FIX-002.md`, con un único bloque, para que DAW pueda medir la cobertura (F-VER-08) | Carina, a propuesta de la IA | 2027-01-01 | `spec-FIX-002.md` |
+| Usar como tests del bloque los del comando que mide la cobertura, y dejar aparte los controles documentales | Claude, por delegación | 2027-01-01 | Block 1 |
