@@ -1,0 +1,60 @@
+{"at": "2027-01-01T18:13:59Z", "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401", "file": "config-FIX-002.json", "name": "config-FIX-002.json", "record": "receipt", "ticket": "FIX-002"}
+{"action": "clasificar: completar la documentaci\u00f3n de cierre del M7", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "IDLE", "ticket": "FIX-002", "timestamp": "2027-01-01T18:13:21Z", "to": "CLASSIFY"}
+{"action": "FIX documental confirmado por Carina; QUICK-FIX no permite actualizar el CHANGELOG", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLASSIFY", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:13:59Z", "to": "DEFINE", "what": "openspec"}
+{"at": "2027-01-01T18:14:00Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:14:00Z", "digest": "dab2d6bbce01", "name": "context-check-FIX-002.md", "record": "evidence", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:14:57Z", "detail": "", "key": "docs/daw/specs/rca-FIX-002.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:14:57Z", "file": "rca-FIX-002.md", "name": "prd-validated-2f6a7b469e58", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"action": "RCA validado; sin brecha en el PRD", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:15:19Z", "to": "PLAN", "what": "openspec"}
+{"at": "2027-01-01T18:15:19Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:15:22Z", "event": "start", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2027-01-01T18:15:22Z", "event": "end", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2027-01-01T18:16:14Z", "idle_from": "last-tool", "idle_since": "2027-01-01T18:15:56Z", "record": "turn"}
+{"at": "2027-01-01T18:16:50Z", "detail": "", "key": "docs/daw/specs/fix-FIX-002.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:16:50Z", "file": "fix-FIX-002.md", "name": "spec-validated-289591284fff", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"at": "2027-01-01T18:16:51Z", "file": "threat-FIX-002.md", "name": "threat-validated-e2c3a8a02d03", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"action": "fix-plan y modelo de amenazas validados", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:17:01Z", "to": "CODE", "what": "openspec"}
+{"at": "2027-01-01T18:17:01Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:24:52Z", "file": "tests-FIX-002.md", "name": "tests-validated-6695bf3d61af", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"asof": "2027-01-01", "at": "2027-01-01T18:24:52Z", "file": "sast-FIX-002.md", "name": "sast-validated-cec6e07d2996", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"action": "documentos completos, suites en verde y SAST sin hallazgos", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:25:03Z", "to": "VERIFY", "what": "openspec"}
+{"at": "2027-01-01T18:25:03Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:25:15Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-01T18:25:17Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-01T18:26:55Z", "idle_from": "last-tool", "idle_since": "2027-01-01T18:26:28Z", "record": "turn"}
+{"action": "corrective loop: precisar dos atribuciones y el alcance del SAST", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:27:03Z", "to": "CODE", "what": "openspec"}
+{"at": "2027-01-01T18:27:03Z", "gates": ["sast", "tests"], "phase": "CODE", "record": "spent", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:27:03Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:28:48Z", "file": "tests-FIX-002.md", "name": "tests-validated-a762ce8f9c1c", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"asof": "2027-01-01", "at": "2027-01-01T18:28:49Z", "file": "sast-FIX-002.md", "name": "sast-validated-0c33a29995b7", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"action": "atribuciones precisadas; controles repetidos en verde", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:28:53Z", "to": "VERIFY", "what": "openspec"}
+{"at": "2027-01-01T18:28:53Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:29:33Z", "idle_from": "last-tool", "idle_since": "2027-01-01T18:29:32Z", "record": "turn"}
+{"at": "2027-01-01T18:32:40Z", "idle_from": "stop", "idle_since": "2027-01-01T18:31:09Z", "record": "turn"}
+{"action": "corrective loop: F-VER-08 no puede medir la cobertura de un FIX sin bloques", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:32:53Z", "to": "CODE", "what": "openspec"}
+{"at": "2027-01-01T18:32:53Z", "gates": ["sast", "tests"], "phase": "CODE", "record": "spent", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:32:53Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-002"}
+{"action": "corrective loop: agregar una spec con un bloque para que DAW mida la cobertura, autorizado por Carina", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:33:16Z", "to": "PLAN", "what": "openspec"}
+{"at": "2027-01-01T18:33:16Z", "gates": ["spec", "threat"], "phase": "PLAN", "record": "spent", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:33:16Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:34:15Z", "event": "start", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2027-01-01T18:34:15Z", "event": "end", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2027-01-01T18:35:49Z", "idle_from": "last-tool", "idle_since": "2027-01-01T18:35:28Z", "record": "turn"}
+{"at": "2027-01-01T18:36:01Z", "detail": "", "key": "docs/daw/specs/spec-FIX-002.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:36:01Z", "file": "spec-FIX-002.md", "name": "spec-validated-f0587972423d", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"at": "2027-01-01T18:36:01Z", "file": "threat-FIX-002.md", "name": "threat-validated-2c4463247374", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"action": "spec con un bloque validada; amenazas revalidadas", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:36:04Z", "to": "CODE", "what": "openspec"}
+{"at": "2027-01-01T18:36:04Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:36:37Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "56d4dcd003ecd68004eb2f44c2d39ae32907fdbedbff1e24472d99c004005a62", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:36:37Z", "file": "test-coverage-base.json", "name": "test-coverage-base.json", "record": "receipt", "sha256": "a6bd069afff266fb9c52076f6c4754ff52ef2e499cf13976cf254a40c7560b42", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:36:37Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "5962d24e42f79dc50c9dc99bdfebc40882f2b8377540f011280a74919edd9a6d", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:37:30Z", "file": "tests-FIX-002.md", "name": "tests-validated-a34509ba0ce0", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"asof": "2027-01-01", "at": "2027-01-01T18:37:31Z", "file": "sast-FIX-002.md", "name": "sast-validated-b79b300524fa", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"action": "cobertura medida por DAW; informes actualizados", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:37:43Z", "to": "VERIFY", "what": "openspec"}
+{"at": "2027-01-01T18:37:43Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:38:36Z", "idle_from": "last-tool", "idle_since": "2027-01-01T18:38:15Z", "record": "turn"}
+{"at": "2027-01-01T18:38:53Z", "file": "verify-FIX-002.md", "name": "verify-validated-70e3060e8b60", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"action": "verificaci\u00f3n independiente aprobada; F-VER-08 medida", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:38:54Z", "to": "CLOSEOUT", "what": "openspec"}
+{"at": "2027-01-01T18:38:54Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FIX-002"}
+{"action": "claim: commit", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLOSEOUT", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:39:14Z", "to": "CLOSEOUT"}
+{"at": "2027-01-01T18:39:14Z", "gates": {"commit": true, "define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FIX-002"}

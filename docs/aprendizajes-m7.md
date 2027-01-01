@@ -31,7 +31,15 @@ otro repositorio.
 - Los cinco se integraron sin ninguna review registrada en GitHub y sin controles automáticos.
 - El tamaño dificulta revisar: el #3 suma 7.299 líneas en 71 archivos.
 
-**Reflexión de Carina:** pendiente.
+**Reflexión de Carina:**
+
+> Lo que más valoro del PR es que permite centralizar la trazabilidad de los cambios, las decisiones y las
+> revisiones antes de integrarlos.
+>
+> La pestaña que más utilizaría es Files changed, porque me permite analizar el código generado por la IA.
+>
+> Mientras que git push publica los commits en una rama remota, un PR propone su integración y permite
+> revisarlos antes del merge.
 
 ## L5 — Integración continua
 
@@ -68,11 +76,17 @@ Nombres exactos de los checks: `Tests y cobertura del servidor`, `Tests y cobert
   nueva, instala las versiones exactas de los lockfiles y termina en menos de 20 segundos.
 - El workflow tiene permiso de solo lectura, no usa secretos y fija cada acción por su SHA.
 - El CI solo controla lo que se le pide. Una revisión encontró que cambiar el script `test` de la pantalla
-  dejaría el check en verde sin probar nada. Quedó anotado para otro ticket.
+  dejaría el check en verde sin probar nada. Quedó anotado para otro ticket, en `docs/mejoras-futuras.md`.
 - Un número también puede estar mal medido: DAW informó 50 % de cobertura de funciones donde había 100 %,
   porque leía un formato anterior del reporte.
 
-**Reflexión de Carina:** pendiente.
+**Reflexión de Carina:**
+
+> Le pedí a la IA que implementara un CI en GitHub Actions para validar automáticamente tests, cobertura,
+> estilo, tipos y compilación. Detectamos que un check podía quedar en verde sin ejecutar realmente los tests si
+> se modificaba el script de testing, por lo que registramos esa mejora pendiente. Comprobamos el funcionamiento
+> del CI provocando fallos intencionales en dos tests y restaurándolos posteriormente. Aprendí que no alcanza con
+> confiar en lo que informa la IA: necesito evidencias verificables e independientes.
 
 ## L7 — Protección de `main`
 
@@ -127,7 +141,17 @@ los registros de DAW y los informes citan commits de cada rama y un squash los d
 - Con la bypass list vacía, la regla vale también para quien administra el repositorio. Esa persona aún
   puede editar o desactivar el ruleset: la protección evita errores, no un cambio deliberado.
 
-**Reflexión de Carina:** pendiente.
+**Reflexión de Carina:**
+
+> Protegí main exigiendo Pull Requests, checks aprobados, conversaciones resueltas y bloqueando los pushes
+> directos y force pushes, sin excepciones para administradores. Incorporé además la obligación de mantener la
+> rama actualizada antes del merge, para evitar integrar cambios sobre una base desactualizada.
+>
+> Como trabajo individualmente, dejé las aprobaciones obligatorias en cero, compensando parcialmente la ausencia
+> de revisión humana independiente mediante revisión de agentes de IA y mi propia revisión.
+>
+> Comprobé que GitHub bloqueaba la integración cuando el CI estaba en rojo y rechazaba los pushes directos.
+> Aprendí la diferencia entre establecer una regla y garantizar su cumplimiento mediante enforcement.
 
 ## L9 — Code review con IA
 
@@ -172,7 +196,20 @@ Carina, está en el
 - H1 y H3 venían de los requisitos. Por eso se corrigieron desde DEFINE y ahora tienen su criterio, AC-12.
 - Las dos reglas de FEAT-002 no tenían un test que las protegiera. Ahora lo tienen.
 
-**Reflexión de Carina:** pendiente.
+**Reflexión de Carina:**
+
+> La revisión independiente de IA detectó problemas de interpretación de los datos y de diseño responsive que no
+> había anticipado. De mis tres predicciones, una se confirmó parcialmente y las otras dos no, porque la
+> implementación ya contemplaba esos escenarios.
+>
+> De los cinco hallazgos iniciales, ninguno fue descartado como falso positivo, aunque dos quedaron postergados
+> por su impacto y alcance.
+>
+> En futuras revisiones agregaría al prompt la comparación con las especificaciones anteriores, la búsqueda de
+> regresiones, los casos límite y la justificación de la severidad de cada hallazgo.
+>
+> Aprendí que el valor de la revisión con IA no está en aceptar automáticamente sus observaciones, sino en
+> evaluarlas con criterio técnico y funcional.
 
 ## L11 — Revisión humana
 
@@ -202,4 +239,34 @@ cambia documentación.
 - Los recibos de DAW prueban que cada informe está completo, no que sus conclusiones sean correctas.
 - Todos los datos son simulados.
 
-**Reflexión de Carina:** pendiente.
+**Reflexión de Carina:**
+
+> Realicé una revisión humana asistida por IA de mi propio PR, priorizando la lógica de negocio, la calidad de
+> los datos y la confiabilidad de las evidencias.
+>
+> Una decisión funcional importante que evalué y confirmé fue rechazar la lista completa de transferencias cuando
+> una operación presenta un formato inválido, evitando que una lista parcial pueda interpretarse como completa.
+>
+> También decidí detener el merge hasta renovar las evidencias de verificación y priorizar el aislamiento de
+> evidencias entre tickets. Postergué mejoras de menor impacto para no ampliar innecesariamente el alcance.
+>
+> Aprendí que tener todos los tests en verde no garantiza que el producto sea correcto ni que sus evidencias sean
+> confiables. La IA puede asistir en el análisis, pero la responsabilidad de evaluar los riesgos y autorizar la
+> integración sigue siendo humana. Reconozco que mi revisión tampoco reemplaza una revisión humana independiente.
+
+## Registros de cierre en DAW
+
+DAW deja de commitear sus registros después del gate `pr`, y el cierre ocurre después del merge. Por eso, en
+`main`, los `state.json` de FEAT-003 y FEAT-004 siguen en `CLOSEOUT`. No se corrigen a mano: esta tabla deja
+constancia del cierre y remite a su evidencia.
+
+| Ticket | `CLOSEOUT → IDLE` | Merge | CI de `main` en ese commit | Evidencia del cierre |
+|---|---|---|---|---|
+| FEAT-003 | 2026-12-30T11:34:38Z | `606306583c1fafa39be2ab99b13c200ddf552267` | [Aprobado](https://github.com/caricorrejidor/paytrace-daw/actions/runs/52741482405) | [Comentario del PR #6](https://github.com/caricorrejidor/paytrace-daw/pull/6#issuecomment-8274565173) |
+| FEAT-004 | 2027-01-01T04:49:51Z | `6865df0221f29d500d80c80c89004202af598688` | [Aprobado](https://github.com/caricorrejidor/paytrace-daw/actions/runs/53089766265) | [Comentario del PR #7](https://github.com/caricorrejidor/paytrace-daw/pull/7#issuecomment-8274565501) |
+
+- Cada comentario conserva los eventos originales de DAW y su SHA-256.
+- La IA ejecutó las transiciones y redactó los comentarios. Carina autorizó su publicación. Nada de esto es una
+  revisión humana del código.
+- FEAT-003 conserva el evento de cierre, pero no la carpeta del ticket en IDLE: DAW la restauró al abrir
+  FEAT-004.

@@ -1,0 +1,170 @@
+{
+  "tier": "FIX",
+  "phase": "CLOSEOUT",
+  "autonomy": "minimal",
+  "gates": {
+    "define": true,
+    "spec": true,
+    "threat": true,
+    "tests": true,
+    "sast": true,
+    "verify": true,
+    "commit": true
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-01T18:13:21Z",
+      "from": "IDLE",
+      "to": "CLASSIFY",
+      "action": "clasificar: completar la documentación de cierre del M7",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "ticket": "FIX-002"
+    },
+    {
+      "timestamp": "2027-01-01T18:13:59Z",
+      "from": "CLASSIFY",
+      "to": "DEFINE",
+      "action": "FIX documental confirmado por Carina; QUICK-FIX no permite actualizar el CHANGELOG",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T18:15:19Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "RCA validado; sin brecha en el PRD",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T18:17:01Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "fix-plan y modelo de amenazas validados",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T18:25:03Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "documentos completos, suites en verde y SAST sin hallazgos",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T18:27:03Z",
+      "from": "VERIFY",
+      "to": "CODE",
+      "action": "corrective loop: precisar dos atribuciones y el alcance del SAST",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T18:28:53Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "atribuciones precisadas; controles repetidos en verde",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T18:32:53Z",
+      "from": "VERIFY",
+      "to": "CODE",
+      "action": "corrective loop: F-VER-08 no puede medir la cobertura de un FIX sin bloques",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T18:33:16Z",
+      "from": "CODE",
+      "to": "PLAN",
+      "action": "corrective loop: agregar una spec con un bloque para que DAW mida la cobertura, autorizado por Carina",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T18:36:04Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec con un bloque validada; amenazas revalidadas",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T18:37:43Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "cobertura medida por DAW; informes actualizados",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T18:38:54Z",
+      "from": "VERIFY",
+      "to": "CLOSEOUT",
+      "action": "verificación independiente aprobada; F-VER-08 medida",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T18:39:14Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: commit",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002"
+    }
+  ],
+  "config": {
+    "workspace_sha": null,
+    "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401"
+  },
+  "what": "openspec",
+  "ticket": "FIX-002",
+  "title": "Completar la documentación de cierre del M7",
+  "owner": {
+    "who": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+    "session": "721fe339-f91b-4c91-b3cb-d43fd5c9d83e",
+    "host": "DESKTOP-BTKDDUU",
+    "pid": 278174,
+    "pid_started": "1798790901",
+    "taken_at": "2027-01-01T18:14:08Z"
+  },
+  "block": null
+}

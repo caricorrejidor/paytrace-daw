@@ -1,0 +1,40 @@
+{
+  "at": "2027-01-01T18:36:37Z",
+  "block": 1,
+  "block_run": {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/pruebas.py",
+      "tests/test_pruebas.py::test_suite_fallida_termina_con_error",
+      "tests/test_pruebas.py::test_cobertura_insuficiente_rechazada",
+      "tests/test_pruebas.py::test_reporte_faltante_es_error"
+    ],
+    "duration_s": 1.073,
+    "exit_code": 0
+  },
+  "command": "uv run --locked python scripts/pruebas.py",
+  "full_run": {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/pruebas.py"
+    ],
+    "duration_s": 17.604,
+    "exit_code": 0
+  },
+  "production": {
+    "docs/aprendizajes-m7.md": "f1fe86d76a9754b24c82c7b8cfbed539d36a5fb33a6a5977b448ed1fa4be00c4",
+    "docs/mejoras-futuras.md": "15460b118569d7bccc81a9d1abf74d3508004ed78c6bb26fb19ff2a5f9d1a74f"
+  },
+  "result": "green",
+  "selection": [
+    "tests/test_pruebas.py::test_suite_fallida_termina_con_error",
+    "tests/test_pruebas.py::test_cobertura_insuficiente_rechazada",
+    "tests/test_pruebas.py::test_reporte_faltante_es_error"
+  ]
+}
