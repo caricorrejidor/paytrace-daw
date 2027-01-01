@@ -6,18 +6,18 @@
 |-------|-------|
 | Ticket | FEAT-004 |
 | Tier | FEATURE |
-| Date | 2026-12-30 |
-| Spec loops | 3 |
+| Date | 2026-12-31 |
+| Spec loops | 4 |
 | Loops since last human decision | 0 |
 
 ## Summary
 Un módulo puro resume cada operación (fecha, último evento y códigos) y `GET /api/operaciones` devuelve
 ese resumen. La pantalla filtra y ordena la lista recibida con funciones puras, como explica
-`docs/adr/adr-003-filtrar-y-ordenar-en-la-pantalla.md`. El diagnóstico no se modifica. Son tres bloques:
-la API, la pantalla y las correcciones de la review de IA.
+`docs/adr/adr-003-filtrar-y-ordenar-en-la-pantalla.md`. El diagnóstico no se modifica. Son cuatro bloques:
+la API, la pantalla, las correcciones de la review de IA y la validación de la lista recibida.
 
-El contador de vueltas vuelve a 0 porque esta aplica una decisión de Carina: aceptó H1, H3 y la revisión
-de H5 en el Pull Request #7.
+El contador de vueltas vuelve a 0 porque esta aplica una decisión de Carina: aceptó A1 entre las
+observaciones A1 a A8 del Pull Request #7. La vuelta anterior aplicó sus veredictos sobre H1, H3 y H5.
 
 ## Coverage: change → blocks
 | Requirement | Covered by |
@@ -28,12 +28,13 @@ de H5 en el Pull Request #7.
 | FR-04 | Block 2, Block 3 |
 | FR-05 | Block 2 |
 | FR-06 | Block 2 |
+| FR-07 | Block 4 |
 | NFR-01 | Block 1. Strategy: un recorrido en memoria por pedido; p95 medido en un test con 100 pedidos |
 | NFR-02 | Block 1, Block 2. Strategy: no cambia `app/datos/operaciones.json`; se conserva el rótulo |
 
 ## Dependencies between blocks
 Block 2 usa los campos que agrega Block 1. Block 3 corrige la pantalla de Block 2: donde difieren, vale
-Block 3. Orden: 1, 2, 3.
+Block 3. Block 4 comprueba los campos que declaran Block 1 y Block 2. Orden: 1, 2, 3, 4.
 
 ## Block 1 — Resumen de cada operación en la API
 
@@ -249,6 +250,56 @@ comprueban cómo se ve la pantalla. Eso se hace en un navegador.
 Pasan las dos suites con cobertura de 80 % o más, y `lint`, `typecheck` y `build` terminan sin errores. En
 un navegador, de 1920 a 320 px: lista y operación juntas desde 1100 px, ningún texto visible menor a
 14 px, sin desplazamiento horizontal ni texto cortado, y toda la fila responde al mouse y muestra el foco.
+
+## Block 4 — Validación de la lista recibida
+
+**Files**
+- `frontend/src/api.ts` (modified) — `listarOperaciones` comprueba la respuesta antes de devolverla
+- `frontend/src/App.test.tsx` (modified) — tests de la respuesta inválida y de los valores desconocidos
+- `docs/mejoras-futuras.md` (modified) — registro de A2 a A8. Lo escribe el orquestador, no el implementador
+
+**Logic**
+Implements FR-07. Hoy `pedir<T>` devuelve el JSON como `T` sin mirarlo. Si falta `codigos_motivo`,
+`opcionesDe` falla durante el render y React desmonta la pantalla.
+
+- `listarOperaciones` recibe la respuesta como `unknown` y la comprueba con una guarda de tipo escrita a
+  mano, sin dependencias nuevas. Si no cumple, lanza un `Error`; `App.tsx` ya lo convierte en la fase
+  "error" y `ListaOperaciones.tsx` ya muestra el mensaje. Ninguno de los dos cambia.
+- La comprobación es de todo o nada: un solo elemento inválido rechaza la lista completa.
+- Se comprueba el formato, no el valor: `estado`, `ultimo_evento` y los códigos aceptan cualquier texto.
+  Un campo adicional se ignora, para que la API pueda crecer.
+- `pedir<T>` no cambia para la consulta por ID ni para el diagnóstico.
+
+**Data model**
+- Reutiliza `ResumenOperacion` de Block 1 — sin cambios de esquema; restricciones declaradas ahí: id not
+  null y unique, estado not null, momento y ultimo_evento nullable, codigos_motivo not null, default vacía.
+
+**Input validation**
+- Respuesta: una lista; puede estar vacía. Cada elemento es un objeto, no null ni texto.
+- Los cinco campos tienen que estar: el contrato de Block 1 nunca los omite. En FR-07, una fecha o un
+  evento "ausente" es el valor null de ese contrato; un campo que falta es un formato inválido.
+- `id` y `estado`: texto.
+- `momento`: null, o texto `AAAA-MM-DDTHH:MM:SS`, con fracción de segundo opcional de cualquier largo y zona
+  `Z` o `±HH:MM`, que `Date.parse` interprete. Son las variantes que emite la API. No alcanza con
+  `Date.parse`, que también acepta textos como "1".
+- `ultimo_evento`: null o texto. Puede tener texto aunque `momento` sea null.
+- `codigos_motivo`: lista de textos; puede estar vacía.
+- Sin largo máximo: la respuesta viene del mismo origen, no del analista.
+- Límites conocidos: no se comprueban IDs repetidos, que la carga ya rechaza, ni días inexistentes como el
+  30 de febrero, que `Date.parse` acepta y la API no puede emitir.
+
+**Error handling**
+- Respuesta 200 con formato inválido, o cuyo cuerpo no es JSON — el mensaje de error existente de la lista, sin filtros ni tabla; la búsqueda por ID sigue disponible.
+
+**Required tests**
+
+En `frontend/src/App.test.tsx`:
+- [ ] test_lista_con_formato_invalido_muestra_error — validates AC-13, sad path: recorre un caso inválido por cada regla de "Input validation", además de una lista con una sola operación inválida entre válidas y un cuerpo que no es JSON; en cada caso comprueba el mensaje completo y que no haya tabla ni filtros, y al final abre una operación desde el buscador
+- [ ] test_valores_desconocidos_no_son_un_error — validates AC-14: un estado, un evento y un código desconocidos, con un campo adicional, se muestran en la fila y en los filtros; se aceptan fechas con `Z`, con `+00:00` y con seis decimales; la misma operación sin `codigos_motivo` sí da el error, lo que prueba que se juzga el formato y no el valor
+
+**Completion criterion**
+Los dos tests fallan antes del cambio y pasan después. Pasan las dos suites con cobertura de 80 % o más, y
+`lint`, `typecheck` y `build` terminan sin errores. `package.json` y `package-lock.json` no cambian.
 
 ## Final verification
 Las dos suites pasan con el comando único, los cinco checks del CI quedan en verde y el diagnóstico no
