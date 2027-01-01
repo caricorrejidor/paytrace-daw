@@ -44,4 +44,6 @@ de solo lectura, que no se versiona porque compara con la conversación y el reg
 
 ## Observaciones
 
+- Las suites, el estilo, los tipos y los controles documentales se repitieron después del ciclo correctivo, que
+  precisó dos atribuciones y el alcance de una nota del SAST. Mismos resultados.
 - Pytest muestra el aviso ya conocido de Starlette sobre `httpx`. No afecta los resultados.

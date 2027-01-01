@@ -29,6 +29,12 @@ código, configuración ni dependencias.
 | F-SAST-16 | ✅ | sin dependencias nuevas |
 | F-SAST-17 | ✅ | sin código dinámico |
 
+## Observaciones
+
+- F-SAST-10 se refiere a los archivos de `docs/`. DAW escribe en `daw/tickets/FIX-002/` la ruta local del proyecto
+  y el correo `noreply` de GitHub, igual que en los tickets anteriores que ya están en `main`. No es una
+  credencial ni una exposición nueva.
+
 ## Suppressions
 None.
 
