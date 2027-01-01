@@ -25,3 +25,7 @@
 {"action": "corrective loop: precisar dos atribuciones y el alcance del SAST", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:27:03Z", "to": "CODE", "what": "openspec"}
 {"at": "2027-01-01T18:27:03Z", "gates": ["sast", "tests"], "phase": "CODE", "record": "spent", "ticket": "FIX-002"}
 {"at": "2027-01-01T18:27:03Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:28:48Z", "file": "tests-FIX-002.md", "name": "tests-validated-a762ce8f9c1c", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"asof": "2027-01-01", "at": "2027-01-01T18:28:49Z", "file": "sast-FIX-002.md", "name": "sast-validated-0c33a29995b7", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"action": "atribuciones precisadas; controles repetidos en verde", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:28:53Z", "to": "VERIFY", "what": "openspec"}
+{"at": "2027-01-01T18:28:53Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FIX-002"}
