@@ -3,3 +3,7 @@
 {"action": "FIX documental confirmado por Carina; QUICK-FIX no permite actualizar el CHANGELOG", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLASSIFY", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:13:59Z", "to": "DEFINE", "what": "openspec"}
 {"at": "2027-01-01T18:14:00Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FIX-002"}
 {"at": "2027-01-01T18:14:00Z", "digest": "dab2d6bbce01", "name": "context-check-FIX-002.md", "record": "evidence", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:14:57Z", "detail": "", "key": "docs/daw/specs/rca-FIX-002.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:14:57Z", "file": "rca-FIX-002.md", "name": "prd-validated-2f6a7b469e58", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"action": "RCA validado; sin brecha en el PRD", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:15:19Z", "to": "PLAN", "what": "openspec"}
+{"at": "2027-01-01T18:15:19Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FIX-002"}
