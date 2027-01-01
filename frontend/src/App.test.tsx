@@ -291,6 +291,23 @@ async function esperarAviso(aviso: string, titulo: string) {
   esperarSinDiagnostico();
 }
 
+/** El error ocupa el lugar de la lista. El caso va en la comparación para saber cuál falló. */
+async function esperarErrorDeLaLista(caso: string) {
+  await waitFor(() =>
+    expect({
+      caso,
+      mensaje: screen.queryByRole("alert")?.textContent,
+      tablas: screen.queryAllByRole("table").length,
+      filtros: screen.queryAllByRole("combobox").length,
+    }).toEqual({
+      caso,
+      mensaje: `${ERROR_GENERICO}. Recargá la página para volver a cargar la lista`,
+      tablas: 0,
+      filtros: 0,
+    }),
+  );
+}
+
 test("test_muestra_lista_con_estados", async () => {
   render(<App />);
 
@@ -807,6 +824,90 @@ test("test_error_al_cargar_la_lista", async () => {
   render(<App />);
   await verLista();
   expect(screen.getAllByRole("combobox")).toHaveLength(3);
+});
+
+test("test_lista_con_formato_invalido_muestra_error", async () => {
+  const valida = resumen("OP-0001", "fallida", "2026-01-05T09:15:00-03:00", "orden enviada", [
+    "AM04",
+  ]);
+  // Un campo en undefined no viaja en el JSON: es un campo que falta.
+  const con = (cambio: Record<string, unknown>) => () => json([{ ...valida, ...cambio }]);
+  const casos: Record<string, () => Response> = {
+    "sin codigos_motivo": con({ codigos_motivo: undefined }),
+    "sin id": con({ id: undefined }),
+    "sin estado": con({ estado: undefined }),
+    "sin momento": con({ momento: undefined }),
+    "sin ultimo_evento": con({ ultimo_evento: undefined }),
+    "respuesta null": () => json(null),
+    "respuesta que es un objeto": () => json({ operaciones: [valida] }),
+    "elemento null": () => json([null]),
+    "elemento de texto": () => json(["OP-0001"]),
+    "id numérico": con({ id: 1 }),
+    "estado null": con({ estado: null }),
+    "momento numérico": con({ momento: 1767615300000 }),
+    "momento dentro de una lista": con({ momento: [valida.momento] }),
+    "momento que no es una fecha": con({ momento: "1" }),
+    "momento sin hora": con({ momento: "2026-01-05" }),
+    "momento sin zona": con({ momento: "2026-01-05T09:15:00" }),
+    "momento con texto de más": con({ momento: "2026-01-05T09:15:00-03:00 (ART)" }),
+    "momento con el año extendido": con({ momento: "+002026-01-05T09:15:00-03:00" }),
+    "momento en el mes 13": con({ momento: "2026-13-05T09:15:00-03:00" }),
+    "ultimo_evento numérico": con({ ultimo_evento: 1 }),
+    "codigos_motivo null": con({ codigos_motivo: null }),
+    "codigos_motivo de texto": con({ codigos_motivo: "AM04" }),
+    "un código que no es texto": con({ codigos_motivo: ["AM04", null] }),
+    "una sola operación inválida entre válidas": () =>
+      json([...RESUMENES, { ...valida, id: "OP-0006", codigos_motivo: undefined }]),
+    "cuerpo que no es JSON": () => new Response("<!doctype html>", { status: 200 }),
+  };
+
+  for (const [caso, respuesta] of Object.entries(casos)) {
+    cleanup(); // Cada caso empieza con la pantalla recién abierta.
+    reemplazar("/api/operaciones", respuesta);
+    render(<App />);
+
+    await esperarErrorDeLaLista(caso);
+  }
+
+  // La búsqueda sigue disponible.
+  buscar("OP-0001");
+  await verOperacion("OP-0001");
+  expect(eventosDelTrace()).toHaveLength(2);
+});
+
+test("test_valores_desconocidos_no_son_un_error", async () => {
+  const desconocida = {
+    ...resumen("OP-0001", "en revisión", "2026-01-05T12:00:00Z", "consulta al proveedor", [
+      "ZZ99",
+    ]),
+    canal: "móvil",
+  };
+  const operaciones = [
+    desconocida,
+    resumen("OP-0002", "OK", "2026-01-05T11:00:00+00:00", "orden enviada"),
+    resumen("OP-0003", "OK", "2026-01-05T07:00:00.123456-03:00", "orden enviada"),
+    resumen("OP-0004", "OK", null, "orden enviada"),
+  ];
+  reemplazar("/api/operaciones", () => json(operaciones));
+  render(<App />);
+  await verLista();
+
+  expect(filas()).toEqual([
+    ["OP-0001", "Inicio 05/01/2026 12:00", "consulta al proveedor", "ZZ99", "en revisión"],
+    ["OP-0002", "Inicio 05/01/2026 11:00", "orden enviada", "Sin código", "OK"],
+    ["OP-0003", "Inicio 05/01/2026 07:00", "orden enviada", "Sin código", "OK"],
+    ["OP-0004", "Sin eventos", "orden enviada", "Sin código", "OK"],
+  ]);
+  expect(screen.queryByRole("alert")).toBeNull();
+  elegirOpcion("Estado", "en revisión");
+  elegirOpcion("Código de motivo", "ZZ99");
+  expect(idsDeLaLista()).toEqual(["OP-0001"]);
+
+  // Con los mismos valores, lo que se rechaza es el formato.
+  cleanup();
+  reemplazar("/api/operaciones", () => json([{ ...desconocida, codigos_motivo: undefined }]));
+  render(<App />);
+  await esperarErrorDeLaLista("sin codigos_motivo");
 });
 
 test("test_error_en_diagnostico_conserva_el_trace", async () => {

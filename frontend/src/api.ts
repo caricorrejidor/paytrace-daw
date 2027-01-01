@@ -44,8 +44,13 @@ export const ERROR_GENERICO = "No se pudo completar la consulta. Intentá de nue
 /** La API rechazó el ID; `message` es el texto que ella devolvió. */
 export class IdRechazadoError extends Error {}
 
-export function listarOperaciones(): Promise<ResumenOperacion[]> {
-  return pedir("/api/operaciones");
+/** Rechaza la lista completa si alguna operación no tiene el formato esperado. */
+export async function listarOperaciones(): Promise<ResumenOperacion[]> {
+  const respuesta = await pedir<unknown>("/api/operaciones");
+  if (!Array.isArray(respuesta) || !respuesta.every(esResumenOperacion)) {
+    throw new Error("La lista de operaciones no tiene el formato esperado");
+  }
+  return respuesta;
 }
 
 export function consultarOperacion(id: string): Promise<Operacion> {
@@ -54,6 +59,31 @@ export function consultarOperacion(id: string): Promise<Operacion> {
 
 export function pedirDiagnostico(id: string): Promise<ResultadoDiagnostico> {
   return pedir(`/api/diagnostico?id=${encodeURIComponent(id)}`);
+}
+
+/** Comprueba el formato, no los valores: un estado o un código nuevos son válidos. */
+function esResumenOperacion(valor: unknown): valor is ResumenOperacion {
+  if (typeof valor !== "object" || valor === null) return false;
+  const campos: { [campo in keyof ResumenOperacion]?: unknown } = valor;
+  return (
+    esTexto(campos.id) &&
+    esTexto(campos.estado) &&
+    (campos.momento === null || esFechaConZona(campos.momento)) &&
+    (campos.ultimo_evento === null || esTexto(campos.ultimo_evento)) &&
+    Array.isArray(campos.codigos_motivo) &&
+    campos.codigos_motivo.every(esTexto)
+  );
+}
+
+function esTexto(valor: unknown): valor is string {
+  return typeof valor === "string";
+}
+
+const FECHA_CON_ZONA = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/;
+
+/** El formato no alcanza, porque admite un mes 13; `Date.parse` tampoco, porque admite "1". */
+function esFechaConZona(valor: unknown): boolean {
+  return esTexto(valor) && FECHA_CON_ZONA.test(valor) && !Number.isNaN(Date.parse(valor));
 }
 
 async function pedir<T>(url: string): Promise<T> {

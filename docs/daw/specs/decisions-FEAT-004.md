@@ -16,6 +16,11 @@ autorizó las decisiones técnicas, no que haya revisado esta.
 | Las filas se apilan según el ancho de la lista (`@container`) y no el de la ventana: a 1024 px la lista ocupa todo el ancho y las columnas entran | Claude, por delegación | 2026-12-30 | 3 |
 | Vitest procesa el CSS (`css: true`), porque por defecto lo entrega vacío y los tests de la hoja de estilos no comprobarían nada | Claude, por delegación | 2026-12-30 | 3 |
 | En las filas apiladas, un lector de pantalla puede anunciar dos veces el rótulo. Se acepta: así el dato conserva su rótulo aunque un navegador no exponga los encabezados | Claude, por delegación | 2026-12-30 | 3 |
+| A1 se corrige en este ticket; A2 será un FIX independiente y prioritario; A3 a A8 se postergan. Detalle en `docs/mejoras-futuras.md` | Carina | 2026-12-31 | 4 |
+| Una sola operación inválida rechaza la lista completa: una lista parcial haría creer que no falta ninguna | Claude, por delegación | 2026-12-31 | 4 |
+| La comprobación se limita a `/api/operaciones`. Las otras dos respuestas quedan en `docs/mejoras-futuras.md` | Claude, por delegación | 2026-12-31 | 4 |
+| No se comprueban IDs repetidos ni días inexistentes: la API no puede emitirlos | Claude, por delegación | 2026-12-31 | 4 |
+| Después del rojo se sumaron dos casos al test de formato inválido: una fecha dentro de una lista y un año con más de cuatro dígitos. Los pidieron las pruebas con mutaciones | Claude, por delegación | 2026-12-31 | 4 |
 
 ## Incidentes del proceso
 
@@ -27,3 +32,6 @@ autorizó las decisiones técnicas, no que haya revisado esta.
 - **Regreso a PLAN.** Al empezar el bloque 2, DAW leía como tests dos textos de la spec que no lo son.
   Se volvió a PLAN para corregir la redacción, sin cambiar requisitos ni diseño. Los tests del bloque
   ya estaban escritos; el código de producción se escribió después del recibo rojo.
+- **Segundo regreso a PLAN (Block 4).** DAW leía `Z` como nombre de un test, porque la spec no ponía los
+  nombres entre comillas invertidas. Se corrigió la redacción, sin cambiar requisitos ni diseño. Los tests
+  ya estaban escritos en CODE; `frontend/src/api.ts` se modificó después del recibo rojo.
