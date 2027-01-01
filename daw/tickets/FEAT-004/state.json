@@ -8,8 +8,7 @@
     "threat": true,
     "tests": true,
     "sast": true,
-    "verify": true,
-    "commit": true
+    "verify": true
   },
   "history": [
     {
@@ -361,6 +360,37 @@
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-004"
+    },
+    {
+      "timestamp": "2027-01-01T02:41:30Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: pr",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004"
+    },
+    {
+      "timestamp": "2027-01-01T04:31:06Z",
+      "from": "CLOSEOUT",
+      "to": "VERIFY",
+      "action": "corrective loop: recibos verdes vencidos por docs/mejoras-futuras.md (355dd1e), codigo sin cambios",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T04:38:10Z",
+      "from": "VERIFY",
+      "to": "CLOSEOUT",
+      "action": "verificacion completa: cuarta ronda, 14 de 14 criterios y 4 bloques, recibos verdes renovados",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
     }
   ],
   "config": {
