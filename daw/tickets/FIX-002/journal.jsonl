@@ -15,3 +15,7 @@
 {"at": "2027-01-01T18:16:51Z", "file": "threat-FIX-002.md", "name": "threat-validated-e2c3a8a02d03", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
 {"action": "fix-plan y modelo de amenazas validados", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:17:01Z", "to": "CODE", "what": "openspec"}
 {"at": "2027-01-01T18:17:01Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:24:52Z", "file": "tests-FIX-002.md", "name": "tests-validated-6695bf3d61af", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"asof": "2027-01-01", "at": "2027-01-01T18:24:52Z", "file": "sast-FIX-002.md", "name": "sast-validated-cec6e07d2996", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"action": "documentos completos, suites en verde y SAST sin hallazgos", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:25:03Z", "to": "VERIFY", "what": "openspec"}
+{"at": "2027-01-01T18:25:03Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FIX-002"}

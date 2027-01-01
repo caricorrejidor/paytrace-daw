@@ -1,11 +1,13 @@
 {
   "tier": "FIX",
-  "phase": "CODE",
+  "phase": "VERIFY",
   "autonomy": "minimal",
   "gates": {
     "define": true,
     "spec": true,
-    "threat": true
+    "threat": true,
+    "tests": true,
+    "sast": true
   },
   "history": [
     {
@@ -43,6 +45,17 @@
       "from": "PLAN",
       "to": "CODE",
       "action": "fix-plan y modelo de amenazas validados",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T18:25:03Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "documentos completos, suites en verde y SAST sin hallazgos",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FIX",
       "ticket": "FIX-002",
