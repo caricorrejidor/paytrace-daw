@@ -18,3 +18,7 @@
 {"at": "2027-01-01T19:42:50Z", "file": "threat-FIX-003.md", "name": "threat-validated-2a7d05667da1", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
 {"action": "spec con un bloque y modelo de amenazas validados", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T19:43:11Z", "to": "CODE", "what": "openspec"}
 {"at": "2027-01-01T19:43:11Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-003"}
+{"at": "2027-01-01T19:58:49Z", "idle_from": "stop", "idle_since": "2027-01-01T19:44:36Z", "record": "turn"}
+{"action": "corrective loop: DAW exige un test en rojo antes de los documentos; Carina autoriz\u00f3 agregarlo", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T19:59:22Z", "to": "PLAN", "what": "openspec"}
+{"at": "2027-01-01T19:59:22Z", "gates": ["spec", "threat"], "phase": "PLAN", "record": "spent", "ticket": "FIX-003"}
+{"at": "2027-01-01T19:59:22Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FIX-003"}

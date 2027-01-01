@@ -1,11 +1,9 @@
 {
   "tier": "FIX",
-  "phase": "CODE",
+  "phase": "PLAN",
   "autonomy": "minimal",
   "gates": {
-    "define": true,
-    "spec": true,
-    "threat": true
+    "define": true
   },
   "history": [
     {
@@ -48,6 +46,17 @@
       "ticket": "FIX-003",
       "autonomy": "minimal",
       "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T19:59:22Z",
+      "from": "CODE",
+      "to": "PLAN",
+      "action": "corrective loop: DAW exige un test en rojo antes de los documentos; Carina autorizó agregarlo",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-003",
+      "autonomy": "minimal",
+      "what": "openspec"
     }
   ],
   "config": {
@@ -64,5 +73,6 @@
     "pid": 295154,
     "pid_started": "1798831308",
     "taken_at": "2027-01-01T19:40:30Z"
-  }
+  },
+  "block": null
 }
