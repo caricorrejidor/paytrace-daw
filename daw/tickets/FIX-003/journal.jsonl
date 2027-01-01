@@ -65,3 +65,7 @@
 {"at": "2027-01-01T20:15:03Z", "digest": "937dea3588ca", "name": "review-block-1.md", "record": "evidence", "ticket": "FIX-003"}
 {"action": "341 tests en verde, seguridad sin vulnerabilidades y dos revisiones de IA", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T20:15:07Z", "to": "VERIFY", "what": "openspec"}
 {"at": "2027-01-01T20:15:07Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:16:30Z", "idle_from": "last-tool", "idle_since": "2027-01-01T20:16:13Z", "record": "turn"}
+{"at": "2027-01-01T20:16:55Z", "file": "verify-FIX-003.md", "name": "verify-validated-72e86a454794", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
+{"action": "verificaci\u00f3n independiente de IA aprobada; tres l\u00edmites bajos anotados", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T20:17:14Z", "to": "CLOSEOUT", "what": "openspec"}
+{"at": "2027-01-01T20:17:14Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FIX-003"}
