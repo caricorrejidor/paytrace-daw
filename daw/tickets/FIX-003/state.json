@@ -1,8 +1,10 @@
 {
   "tier": "FIX",
-  "phase": "DEFINE",
+  "phase": "PLAN",
   "autonomy": "minimal",
-  "gates": {},
+  "gates": {
+    "define": true
+  },
   "history": [
     {
       "timestamp": "2027-01-01T19:39:57Z",
@@ -17,6 +19,17 @@
       "from": "CLASSIFY",
       "to": "DEFINE",
       "action": "FIX documental: plan aprobado por Carina; etapa 1",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T19:41:59Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "RCA validado; sin brecha en el PRD",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FIX",
       "ticket": "FIX-003",
