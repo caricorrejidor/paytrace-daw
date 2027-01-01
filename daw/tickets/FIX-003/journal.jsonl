@@ -69,3 +69,5 @@
 {"at": "2027-01-01T20:16:55Z", "file": "verify-FIX-003.md", "name": "verify-validated-72e86a454794", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
 {"action": "verificaci\u00f3n independiente de IA aprobada; tres l\u00edmites bajos anotados", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T20:17:14Z", "to": "CLOSEOUT", "what": "openspec"}
 {"at": "2027-01-01T20:17:14Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FIX-003"}
+{"action": "claim: commit", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLOSEOUT", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T20:17:18Z", "to": "CLOSEOUT"}
+{"at": "2027-01-01T20:17:18Z", "gates": {"commit": true, "define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FIX-003"}
