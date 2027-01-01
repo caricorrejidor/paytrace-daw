@@ -1,0 +1,6 @@
+# History of FIX-002
+
+Written by DAW from `journal.jsonl` at every transition; never edit it. Any difference from the journal is refused.
+
+- 2027-01-01T18:13:21Z · IDLE → CLASSIFY · Carina Correjidor <732105+caricorrejidor@users.noreply.github.com> · attended
+- 2027-01-01T18:13:59Z · CLASSIFY → DEFINE · Carina Correjidor <732105+caricorrejidor@users.noreply.github.com> · minimal

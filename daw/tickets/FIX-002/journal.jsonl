@@ -1,0 +1,5 @@
+{"at": "2027-01-01T18:13:59Z", "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401", "file": "config-FIX-002.json", "name": "config-FIX-002.json", "record": "receipt", "ticket": "FIX-002"}
+{"action": "clasificar: completar la documentaci\u00f3n de cierre del M7", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "IDLE", "ticket": "FIX-002", "timestamp": "2027-01-01T18:13:21Z", "to": "CLASSIFY"}
+{"action": "FIX documental confirmado por Carina; QUICK-FIX no permite actualizar el CHANGELOG", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLASSIFY", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:13:59Z", "to": "DEFINE", "what": "openspec"}
+{"at": "2027-01-01T18:14:00Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:14:00Z", "digest": "dab2d6bbce01", "name": "context-check-FIX-002.md", "record": "evidence", "ticket": "FIX-002"}

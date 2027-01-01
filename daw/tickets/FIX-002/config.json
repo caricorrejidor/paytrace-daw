@@ -1,0 +1,70 @@
+{
+  "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401",
+  "effective": {
+    "limits": {
+      "gate-attempts": 3,
+      "review-rounds": 3,
+      "ticket-minutes": 180
+    },
+    "run": {
+      "full-access": false,
+      "timeout-minutes": 20
+    },
+    "tests": {
+      "coverage": {
+        "floor": 80,
+        "format": "lcov",
+        "report": "coverage/lcov.info"
+      },
+      "local": {
+        "command": "uv run --locked python scripts/pruebas.py",
+        "paths": [
+          "tests/**",
+          "**/test_*.py",
+          "**/*_test.py",
+          "frontend/src/**/*.test.ts",
+          "frontend/src/**/*.test.tsx"
+        ],
+        "select": "{tests}"
+      }
+    },
+    "tickets": {
+      "clock-tolerance-minutes": 5,
+      "heartbeat-minutes": 5,
+      "id-source": "counter",
+      "lease-minutes": 30
+    },
+    "verify": {
+      "allow-legacy": true,
+      "allow-no-ticket": false
+    },
+    "version": 2
+  },
+  "organization": {
+    "label": "/home/carin/proyectos/mug/paytrace-daw-clean/.daw/config.yml",
+    "text": "# DAW's settings for this project, validated against daw/config.schema.json.\n# Written by /daw-init; edit it between tickets, never during one.\nversion: 2\ntests:\n  local:\n    command: \"uv run --locked python scripts/pruebas.py\"\n    select: \"{tests}\"\n    paths: [\"tests/**\", \"**/test_*.py\", \"**/*_test.py\", \"frontend/src/**/*.test.ts\", \"frontend/src/**/*.test.tsx\"]\n  coverage:\n    report: \"coverage/lcov.info\"\n    format: lcov\n    floor: 80\n"
+  },
+  "origin": {
+    "limits.gate-attempts": "default",
+    "limits.review-rounds": "default",
+    "limits.ticket-minutes": "default",
+    "run.full-access": "default",
+    "run.timeout-minutes": "default",
+    "tests.coverage.floor": "organization",
+    "tests.coverage.format": "organization",
+    "tests.coverage.report": "organization",
+    "tests.local.command": "organization",
+    "tests.local.paths": "organization",
+    "tests.local.select": "organization",
+    "tickets.clock-tolerance-minutes": "default",
+    "tickets.heartbeat-minutes": "default",
+    "tickets.id-source": "default",
+    "tickets.lease-minutes": "default",
+    "verify.allow-legacy": "default",
+    "verify.allow-no-ticket": "default"
+  },
+  "repository": null,
+  "ticket": "FIX-002",
+  "user": null,
+  "workspace": null
+}

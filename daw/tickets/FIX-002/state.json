@@ -1,0 +1,34 @@
+{
+  "tier": "FIX",
+  "phase": "DEFINE",
+  "autonomy": "minimal",
+  "gates": {},
+  "history": [
+    {
+      "timestamp": "2027-01-01T18:13:21Z",
+      "from": "IDLE",
+      "to": "CLASSIFY",
+      "action": "clasificar: completar la documentación de cierre del M7",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "ticket": "FIX-002"
+    },
+    {
+      "timestamp": "2027-01-01T18:13:59Z",
+      "from": "CLASSIFY",
+      "to": "DEFINE",
+      "action": "FIX documental confirmado por Carina; QUICK-FIX no permite actualizar el CHANGELOG",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    }
+  ],
+  "config": {
+    "workspace_sha": null,
+    "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401"
+  },
+  "what": "openspec",
+  "ticket": "FIX-002",
+  "title": "Completar la documentación de cierre del M7"
+}
