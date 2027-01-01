@@ -254,6 +254,88 @@ cambia documentación.
 > confiables. La IA puede asistir en el análisis, pero la responsabilidad de evaluar los riesgos y autorizar la
 > integración sigue siendo humana. Reconozco que mi revisión tampoco reemplaza una revisión humana independiente.
 
+## Resumen integrador del M7
+
+Este resumen lo redactó la IA a partir de los registros del proyecto. No es una reflexión de Carina: las
+suyas están en cada lección. Abarca L3, L5, L7, L9 y L11.
+
+**L13, seguridad del repositorio, está pendiente.** Tendrá su propio ticket, y el M7 no está completo hasta
+integrarlo. El código de cada módulo está en [hitos del curso](hitos-del-curso.md).
+
+### 1. Pull Requests y trazabilidad
+
+- Un Pull Request reúne el cambio, su motivo, sus pruebas y las decisiones. El
+  [#7](https://github.com/caricorrejidor/paytrace-daw/pull/7) conserva los hallazgos y el veredicto de cada uno.
+- Integrar con un commit de merge mantiene en `main` los commits que citan los informes.
+- El tamaño dificulta revisar: los PR #6 y #7 superan las 3.000 líneas, más de la mitad en registros y
+  documentos.
+
+### 2. Integración continua y gates automáticos
+
+- El CI corre en GitHub, así que su resultado no depende de lo que informe la IA.
+- Un check solo vale si puede fallar. Por eso se provocó una
+  [corrida roja](https://github.com/caricorrejidor/paytrace-daw/actions/runs/52738196661) a propósito.
+- Los gates de DAW y el CI se complementan: DAW controla el proceso y el CI ejecuta los controles.
+
+### 3. Protección de ramas
+
+- El CI avisa; la regla de `main` impide integrar. El
+  [ruleset](https://github.com/caricorrejidor/paytrace-daw/rules/30885055) exige Pull Request y los cinco checks,
+  sin excepciones.
+- La protección evita errores, no un cambio deliberado: quien administra el repositorio puede editar la regla.
+
+### 4. Code review asistido por IA
+
+- La review encontró cinco problemas que los tests en verde no mostraban. Están en el
+  [comentario del PR #7](https://github.com/caricorrejidor/paytrace-daw/pull/7#issuecomment-8226249779).
+- También se le escapó una regresión, que apareció al comparar con la spec anterior.
+- Cada hallazgo necesita un veredicto humano: tres se corrigieron y dos se postergaron.
+
+### 5. Revisión humana y decisiones por riesgo
+
+- Carina priorizó la lógica de negocio, la calidad de los datos y la confiabilidad de las evidencias. Su revisión
+  está en la [sección L11](#l11--revisión-humana).
+- El impacto, el riesgo y el alcance definieron qué se corregía antes de integrar y qué pasaba a
+  [mejoras futuras](mejoras-futuras.md).
+- Fue una revisión asistida por IA y sobre un cambio propio. No consta la de otra persona.
+
+### 6. Seguridad del código generado
+
+- Los seis tickets, de FEAT-001 a FEAT-004, FIX-001 y FIX-002, tienen su modelo de amenazas y su análisis de
+  seguridad en [`docs/daw/security/`](daw/security/). Ninguno terminó con vulnerabilidades abiertas.
+- Esos análisis combinan herramientas y lectura de la IA. DAW comprueba que el informe esté completo, no que
+  acierte.
+- Un aviso también se verifica: los de Gitleaks en FEAT-004 eran huellas de archivos, no credenciales, como
+  explica su [informe](daw/security/sast-FEAT-004.md).
+- Estos controles se corrieron en cada ticket, no en GitHub. Automatizarlos es parte de L13, como anticipó la
+  [propuesta de FEAT-003](../openspec/changes/feat-003-ci-github-actions/proposal.md).
+
+### 7. Harness Engineering y confiabilidad de las evidencias
+
+El *harness* es lo que rodea al agente: instrucciones, hooks, gates, tests, CI y reglas de `main`.
+
+- Una instrucción se puede pasar por alto; un control que bloquea, no tan fácil. Lo importante conviene
+  apoyarlo en un control.
+- Una evidencia vale para un contenido exacto. En FEAT-004 vencieron los recibos y Carina detuvo el merge
+  hasta renovarlos, como cuentan la sección L11 y el [informe de verificación](daw/reports/verify-FEAT-004.md).
+- El control también se prueba: los controles documentales de FIX-002 se ensayaron con errores a propósito, según
+  su [informe de tests](daw/reports/tests-FIX-002.md).
+
+### 8. Limitaciones descubiertas en DAW
+
+Son de la versión 0.57.1. El detalle y las pruebas están en el
+[comentario del PR #8](https://github.com/caricorrejidor/paytrace-daw/pull/8#issuecomment-8288679525).
+
+| Limitación | Cómo se manejó en el M7 |
+|---|---|
+| Un FIX sin bloques no permite medir la cobertura (F-VER-08) | Spec con un solo bloque |
+| QUICK-FIX cuenta los registros del propio DAW | Se usó FIX para los cambios documentales |
+| Puede aceptar revisiones de otro ticket (A9) | Se hicieron las revisiones propias del ticket. Se recomienda apartar las evidencias viejas antes de empezar otro |
+| No mide la cobertura de `main` para compararla | Queda como aviso en la verificación |
+| El cierre de un ticket no llega a `main` | Desde FEAT-003 se publica en un comentario de su Pull Request |
+
+Los controles de DAW no se modificaron.
+
 ## Registros de cierre en DAW
 
 DAW deja de commitear sus registros después del gate `pr`, y el cierre ocurre después del merge. Por eso, en
