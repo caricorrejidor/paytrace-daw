@@ -56,3 +56,5 @@
 {"at": "2027-01-01T18:38:53Z", "file": "verify-FIX-002.md", "name": "verify-validated-70e3060e8b60", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
 {"action": "verificaci\u00f3n independiente aprobada; F-VER-08 medida", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:38:54Z", "to": "CLOSEOUT", "what": "openspec"}
 {"at": "2027-01-01T18:38:54Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FIX-002"}
+{"action": "claim: commit", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLOSEOUT", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:39:14Z", "to": "CLOSEOUT"}
+{"at": "2027-01-01T18:39:14Z", "gates": {"commit": true, "define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FIX-002"}
