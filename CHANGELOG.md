@@ -15,3 +15,4 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 
 - [FIX-001] Licencia y aviso originales de DAW, y atribuciones de DAW e IBM Plex en `THIRD_PARTY_NOTICES.md`. `.gitignore` ahora excluye archivos `.env` y claves privadas, y permite `.env.example`.
 - [FIX-002] Documentación de cierre del M7: reflexiones de las lecciones 3, 5, 7, 9 y 11, registros de cierre de FEAT-003 y FEAT-004, y la mejora pendiente del CI en `docs/mejoras-futuras.md`.
+- [FIX-003] Resumen integrador del M7 en `docs/aprendizajes-m7.md` e índice de los hitos del curso en `docs/hitos-del-curso.md`, con la estrategia de versiones. Un test comprueba los temas, los módulos y los enlaces internos.
