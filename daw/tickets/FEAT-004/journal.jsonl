@@ -183,3 +183,16 @@
 {"at": "2027-01-01T02:03:55Z", "file": "proposal.md", "name": "prd-validated-2f0047322859", "openspec": "openspec/changes/feat-004-bandeja-investigacion", "record": "receipt", "ticket": "FEAT-004", "tier": "FEATURE"}
 {"action": "requisito FR-07 validado: 9 reglas, 0 fallas; decision de Carina sobre A1", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2027-01-01T02:04:06Z", "to": "PLAN", "what": "openspec"}
 {"at": "2027-01-01T02:04:06Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:05:04Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-004.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:05:04Z", "file": "spec-FEAT-004.md", "name": "spec-validated-ec8d02abb8e5", "openspec": "openspec/changes/feat-004-bandeja-investigacion", "record": "receipt", "ticket": "FEAT-004", "tier": "FEATURE"}
+{"at": "2027-01-01T02:05:05Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-01T02:05:05Z", "event": "start", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2027-01-01T02:05:05Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-01T02:05:05Z", "event": "end", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2027-01-01T02:06:03Z", "idle_from": "last-tool", "idle_since": "2027-01-01T02:05:48Z", "record": "turn"}
+{"at": "2027-01-01T02:06:08Z", "idle_from": "stop", "idle_since": "2027-01-01T02:06:07Z", "record": "turn"}
+{"at": "2027-01-01T02:06:19Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-004.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:06:19Z", "file": "spec-FEAT-004.md", "name": "spec-validated-0408dcbab205", "openspec": "openspec/changes/feat-004-bandeja-investigacion", "record": "receipt", "ticket": "FEAT-004", "tier": "FEATURE"}
+{"at": "2027-01-01T02:06:19Z", "file": "threat-FEAT-004.md", "name": "threat-validated-fc090b81fb80", "record": "receipt", "ticket": "FEAT-004", "tier": "FEATURE"}
+{"action": "spec con Block 4 validada: 15 reglas; amenazas: 7 reglas", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2027-01-01T02:06:28Z", "to": "CODE", "what": "openspec"}
+{"at": "2027-01-01T02:06:28Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-004"}

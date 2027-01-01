@@ -1,9 +1,11 @@
 {
   "tier": "FEATURE",
-  "phase": "PLAN",
+  "phase": "CODE",
   "autonomy": "minimal",
   "gates": {
-    "define": true
+    "define": true,
+    "spec": true,
+    "threat": true
   },
   "history": [
     {
@@ -286,6 +288,17 @@
       "from": "DEFINE",
       "to": "PLAN",
       "action": "requisito FR-07 validado: 9 reglas, 0 fallas; decision de Carina sobre A1",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:06:28Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec con Block 4 validada: 15 reglas; amenazas: 7 reglas",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-004",
