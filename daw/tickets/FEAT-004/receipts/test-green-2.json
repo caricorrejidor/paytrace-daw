@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-30T16:05:32Z",
+  "at": "2027-01-01T02:25:28Z",
   "block": 2,
   "block_run": {
     "argv": [
@@ -24,7 +24,7 @@
       "frontend/src/App.test.tsx::test_rotulo_datos_simulados",
       "frontend/src/App.test.tsx::test_error_al_cargar_la_lista"
     ],
-    "duration_s": 3.771,
+    "duration_s": 3.381,
     "exit_code": 0
   },
   "command": "uv run --locked python scripts/pruebas.py",
@@ -36,7 +36,7 @@
       "python",
       "scripts/pruebas.py"
     ],
-    "duration_s": 23.877,
+    "duration_s": 15.742,
     "exit_code": 0
   },
   "production": {
@@ -44,7 +44,8 @@
     "README.md": "7676010ab5d559afd1a64072979cc3d84020e7bbf24bd43fe8f26079dc424f30",
     "app/bandeja.py": "b297f6ede4d93c0672bb67762f3e7a43ce6d68deba9d25328eb19d12d4c80636",
     "app/main.py": "201f10cf44967ecf66311e301eaa4a668a8ad0fb0620e071a66cd1b5894b264a",
-    "frontend/src/api.ts": "571cad970c023e2397d81d72de34b1964bb680648c18abb21805fb3b21b6dc6b",
+    "docs/mejoras-futuras.md": "cc9626bcf7a52d11d1104e6b2f37510e4871c1cebc5aaf08ab336a8c9c3221a2",
+    "frontend/src/api.ts": "7fd8c071fa4ca10287282b71cae3f0bd30f33e672da727ddec2ee052a15a4676",
     "frontend/src/bandeja.ts": "fd86fdc7b28eac404a6dd5a1877355bcf66e5afea68f65f8199d5460bca07e25",
     "frontend/src/componentes/ListaOperaciones.tsx": "c8b63607977ded9738fcf7d93fba66959db325ed26e5e598b76d78ddcaadc14f",
     "frontend/src/estilos.css": "b8974807442e918207877b422ce5a693cf7934e9ee981dc1d8c3448ff0c01925",

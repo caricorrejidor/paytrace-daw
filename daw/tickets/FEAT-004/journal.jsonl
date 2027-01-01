@@ -209,3 +209,22 @@
 {"at": "2027-01-01T02:09:12Z", "note": "product source has changed while the pipeline is in PLAN, which does not write source: frontend/src/App.test.tsx. The pre-write guard refuses this through the write tools; a shell command goes around it, so this is a report rather than a refusal \u2014 and it cannot tell your own editing from the agent's. If the agent wrote these, they were written with no approved spec: review them before they reach CODE.", "record": "notice"}
 {"action": "spec corregida y revalidada: nombres de tests del Block 4", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2027-01-01T02:09:14Z", "to": "CODE", "what": "openspec"}
 {"at": "2027-01-01T02:09:14Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:09:36Z", "file": "test-red-4.json", "name": "test-red-4.json", "record": "receipt", "sha256": "0a8f3cb9715be054f0f16a8b999d97851515f1b979a4c2aa3b78c4880dc8fc13", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:14:55Z", "idle_from": "last-tool", "idle_since": "2027-01-01T02:14:39Z", "record": "turn"}
+{"at": "2027-01-01T02:15:12Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-01T02:15:15Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-01T02:15:15Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-01T02:15:15Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-01T02:15:53Z", "idle_from": "last-tool", "idle_since": "2027-01-01T02:15:42Z", "record": "turn"}
+{"at": "2027-01-01T02:24:04Z", "idle_from": "last-tool", "idle_since": "2027-01-01T02:23:38Z", "record": "turn"}
+{"at": "2027-01-01T02:24:16Z", "detail": "", "digest": "105c189f1d2e688e9d609a875d373f7bba587f6a5b79b5c37c23682ae62e65f9", "key": "block 4", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:25:09Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "596fce60fadb210fd2a9d1e7dfefb6d2e3576fddb8ddf0c87839c1444adab0e9", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:25:09Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "38599085c6ed7646341030d7f6c6ed237910798eb2e1c4d1e343f91a3896a444", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:25:28Z", "file": "test-green-2.json", "name": "test-green-2.json", "record": "receipt", "sha256": "741239b88bcb03c6f8080034396b9132c9e04fceb4d74641c9a90ce9f9b3bdff", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:25:28Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "58f495409a357d76c9e95337d4159793f7b9dd66eb6a108ffd6c8f627399759e", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:25:46Z", "file": "test-green-3.json", "name": "test-green-3.json", "record": "receipt", "sha256": "a3aa738bea1ce678f271c6d43309697d24286b93efe0191e878961ec1eb252eb", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:25:46Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "109ba59b092dd88a6c169a0224ace0bdae99ae0d215a344d62183380e5472a0b", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:26:09Z", "file": "test-green-4.json", "name": "test-green-4.json", "record": "receipt", "sha256": "54cc7fb94c50e47fd3b598ce5027c6d12f88c2c84a7cd23258a7b80e8ed93e2d", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:26:09Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "c5c61dee449946ec1dfcd8f708d0fd110ffca9f8fe790ace53c52bf01e147bfa", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:26:22Z", "block": "4/4", "phase": "CODE", "record": "block", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:26:22Z", "digest": "105c189f1d2e", "name": "review-block-4.md", "record": "evidence", "ticket": "FEAT-004"}
