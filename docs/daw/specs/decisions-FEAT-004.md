@@ -21,6 +21,7 @@ autorizó las decisiones técnicas, no que haya revisado esta.
 | La comprobación se limita a `/api/operaciones`. Las otras dos respuestas quedan en `docs/mejoras-futuras.md` | Claude, por delegación | 2026-12-31 | 4 |
 | No se comprueban IDs repetidos ni días inexistentes: la API no puede emitirlos | Claude, por delegación | 2026-12-31 | 4 |
 | Después del rojo se sumaron dos casos al test de formato inválido: una fecha dentro de una lista y un año con más de cuatro dígitos. Los pidieron las pruebas con mutaciones | Claude, por delegación | 2026-12-31 | 4 |
+| Se confirman las decisiones sobre H1 a H5 y A1 a A8, incluido rechazar la lista completa cuando una operación tiene un formato inválido. Se suma A9 como mejora prioritaria | Carina, en su revisión de L11 | 2027-01-01 | Todos |
 
 ## Incidentes del proceso
 

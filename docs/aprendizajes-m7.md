@@ -173,3 +173,33 @@ Carina, está en el
 - Las dos reglas de FEAT-002 no tenían un test que las protegiera. Ahora lo tienen.
 
 **Reflexión de Carina:** pendiente.
+
+## L11 — Revisión humana
+
+**Revisión de Carina**, sobre el [PR #7](https://github.com/caricorrejidor/paytrace-daw/pull/7) en el commit
+`1d80421`, informada el 2027-01-01.
+
+| Aspecto | Registro |
+|---|---|
+| Tipo | Revisión humana asistida por IA. **No** es una revisión humana independiente |
+| Veredicto técnico | Favorable para FEAT-004, dentro de su alcance actual |
+| Decisiones confirmadas | H1 a H5 y A1 a A8, incluido rechazar la lista completa si una operación tiene un formato inválido |
+| Mejoras prioritarias | A2, como FIX independiente, y A9, aislamiento de evidencias entre tickets y bloques |
+| Merge | Este veredicto no lo autoriza: requiere una confirmación aparte |
+
+La revisión llega hasta `1d80421`. El commit que agrega este registro es posterior, lo redactó la IA y solo
+cambia documentación.
+
+**Limitaciones de la verificación**
+- No consta la revisión de otra persona. Las demás revisiones son de agentes de IA o asistidas por IA.
+- La pantalla la comprobaron agentes de IA en un navegador, sin pruebas E2E automáticas (A7). La última vez, la
+  del error por una lista inválida, no incluyó el ancho de 320 px ni los clics y el foco.
+- El formato se comprueba solo en `/api/operaciones`, no en `/api/operacion` ni en `/api/diagnostico`.
+- No hay tests de contrato entre la API y la pantalla (A6).
+- DAW no pudo medir la cobertura de `main`, así que no hay comparación con ella. La de esta rama sí se midió.
+- En el bloque 1, el hook no exigió por su cuenta el test en rojo, por el defecto de A9. El orden se comprobó
+  con los horarios del recibo rojo y del archivo.
+- Los recibos de DAW prueban que cada informe está completo, no que sus conclusiones sean correctas.
+- Todos los datos son simulados.
+
+**Reflexión de Carina:** pendiente.
