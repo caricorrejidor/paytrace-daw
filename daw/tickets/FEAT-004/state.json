@@ -9,7 +9,8 @@
     "tests": true,
     "sast": true,
     "verify": true,
-    "commit": true
+    "commit": true,
+    "pr": true
   },
   "history": [
     {
@@ -230,6 +231,15 @@
       "from": "CLOSEOUT",
       "to": "CLOSEOUT",
       "action": "claim: commit",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004"
+    },
+    {
+      "timestamp": "2026-12-30T16:12:59Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: pr",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-004"
