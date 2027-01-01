@@ -1,11 +1,9 @@
 {
   "tier": "FEATURE",
-  "phase": "CODE",
+  "phase": "PLAN",
   "autonomy": "minimal",
   "gates": {
-    "define": true,
-    "spec": true,
-    "threat": true
+    "define": true
   },
   "history": [
     {
@@ -260,6 +258,17 @@
       "ticket": "FEAT-004",
       "autonomy": "minimal",
       "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:03:19Z",
+      "from": "CODE",
+      "to": "PLAN",
+      "action": "corrective loop: la spec no preve validar la respuesta de la lista (A1)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
     }
   ],
   "config": {
@@ -277,5 +286,5 @@
     "pid_started": "1798768825",
     "taken_at": "2027-01-01T02:02:51Z"
   },
-  "block": "3/3"
+  "block": null
 }

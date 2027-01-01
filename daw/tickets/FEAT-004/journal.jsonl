@@ -172,3 +172,7 @@
 {"action": "corrective loop: A1 exige cambiar requisitos, spec y codigo", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2027-01-01T02:03:14Z", "to": "CODE", "what": "openspec"}
 {"at": "2027-01-01T02:03:14Z", "gates": ["sast", "tests"], "phase": "CODE", "record": "spent", "ticket": "FEAT-004"}
 {"at": "2027-01-01T02:03:14Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-004"}
+{"action": "corrective loop: la spec no preve validar la respuesta de la lista (A1)", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2027-01-01T02:03:19Z", "to": "PLAN", "what": "openspec"}
+{"at": "2027-01-01T02:03:19Z", "block": null, "phase": "PLAN", "record": "block", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:03:19Z", "gates": ["spec", "threat"], "phase": "PLAN", "record": "spent", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:03:19Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-004"}
