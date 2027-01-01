@@ -29,3 +29,8 @@
 {"at": "2027-01-01T19:59:31Z", "file": "rca-FIX-003.md", "name": "prd-validated-1fe3e7c025ca", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
 {"action": "RCA revalidado con el test de la documentaci\u00f3n", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T19:59:58Z", "to": "PLAN", "what": "openspec"}
 {"at": "2027-01-01T19:59:58Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:00:00Z", "detail": "", "key": "docs/daw/specs/spec-FIX-003.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FIX-003"}
+{"at": "2027-01-01T20:00:00Z", "file": "spec-FIX-003.md", "name": "spec-validated-a5604ee7e116", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
+{"at": "2027-01-01T20:00:01Z", "file": "threat-FIX-003.md", "name": "threat-validated-3d666409521b", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
+{"action": "spec con ocho tests en rojo previstos; amenazas revalidadas", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T20:00:30Z", "to": "CODE", "what": "openspec"}
+{"at": "2027-01-01T20:00:30Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-003"}

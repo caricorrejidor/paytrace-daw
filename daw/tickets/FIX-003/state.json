@@ -1,9 +1,11 @@
 {
   "tier": "FIX",
-  "phase": "PLAN",
+  "phase": "CODE",
   "autonomy": "minimal",
   "gates": {
-    "define": true
+    "define": true,
+    "spec": true,
+    "threat": true
   },
   "history": [
     {
@@ -74,6 +76,17 @@
       "from": "DEFINE",
       "to": "PLAN",
       "action": "RCA revalidado con el test de la documentación",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-003",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T20:00:30Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec con ocho tests en rojo previstos; amenazas revalidadas",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FIX",
       "ticket": "FIX-003",
