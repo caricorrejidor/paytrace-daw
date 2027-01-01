@@ -11,7 +11,7 @@ código, configuración ni dependencias.
 
 | Rule | Verdict | Notes |
 |---|---|---|
-| F-SAST-01 | ✅ | gitleaks: sin credenciales en los commits de la rama ni en los dos documentos; `.env` está en `.gitignore` |
+| F-SAST-01 | ✅ | sin credenciales; el único aviso de gitleaks es un falso positivo, explicado abajo; `.env` está en `.gitignore` |
 | F-SAST-02 | ✅ | no hay consultas |
 | F-SAST-03 | ✅ | no se agregan comandos |
 | F-SAST-04 | ✅ | no se deserializan datos |
@@ -32,8 +32,11 @@ código, configuración ni dependencias.
 ## Observaciones
 
 - F-SAST-10 se refiere a los archivos de `docs/`. DAW escribe en `daw/tickets/FIX-002/` la ruta local del proyecto
-  y el correo `noreply` de GitHub, igual que en los tickets anteriores que ya están en `main`. No es una
-  credencial ni una exposición nueva.
+  y el correo `noreply` de GitHub. En `main` ya figuran la ruta, en los cinco tickets anteriores, y el correo, en
+  tres. No son credenciales ni una exposición nueva.
+- gitleaks marcó un valor con la regla `generic-api-key` en `daw/tickets/FIX-002/receipts/test-coverage.json`, línea
+  36. Es el SHA-256 de `frontend/src/api.ts`, un archivo público, y coincide con `sha256sum`. FEAT-004 documentó el
+  mismo falso positivo. Lo revisó la IA, no una persona.
 
 ## Suppressions
 None.
