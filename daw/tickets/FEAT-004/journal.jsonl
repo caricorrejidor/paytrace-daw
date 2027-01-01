@@ -242,3 +242,5 @@
 {"at": "2027-01-01T02:39:46Z", "file": "verify-FEAT-004.md", "name": "verify-validated-e6c2e53b93a4", "record": "receipt", "ticket": "FEAT-004", "tier": "FEATURE"}
 {"action": "verificacion completa: 14 de 14 criterios y 4 bloques", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2027-01-01T02:39:54Z", "to": "CLOSEOUT", "what": "openspec"}
 {"at": "2027-01-01T02:39:54Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FEAT-004"}
+{"action": "claim: commit", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLOSEOUT", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2027-01-01T02:40:06Z", "to": "CLOSEOUT"}
+{"at": "2027-01-01T02:40:06Z", "gates": {"commit": true, "define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FEAT-004"}

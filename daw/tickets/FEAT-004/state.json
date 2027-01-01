@@ -8,7 +8,8 @@
     "threat": true,
     "tests": true,
     "sast": true,
-    "verify": true
+    "verify": true,
+    "commit": true
   },
   "history": [
     {
@@ -351,6 +352,15 @@
       "ticket": "FEAT-004",
       "autonomy": "minimal",
       "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:40:06Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: commit",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004"
     }
   ],
   "config": {
