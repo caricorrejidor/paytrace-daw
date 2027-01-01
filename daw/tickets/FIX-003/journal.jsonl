@@ -7,3 +7,14 @@
 {"at": "2027-01-01T19:41:24Z", "file": "rca-FIX-003.md", "name": "prd-validated-990687233fa1", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
 {"action": "RCA validado; sin brecha en el PRD", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T19:41:59Z", "to": "PLAN", "what": "openspec"}
 {"at": "2027-01-01T19:41:59Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FIX-003"}
+{"at": "2027-01-01T19:42:03Z", "event": "start", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2027-01-01T19:42:03Z", "event": "end", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2027-01-01T19:42:07Z", "detail": "", "key": "docs/daw/specs/spec-FIX-003.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FIX-003"}
+{"at": "2027-01-01T19:42:07Z", "file": "spec-FIX-003.md", "name": "spec-validated-37c354669080", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
+{"at": "2027-01-01T19:42:07Z", "file": "threat-FIX-003.md", "name": "threat-validated-2a7d05667da1", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
+{"at": "2027-01-01T19:42:38Z", "idle_from": "last-tool", "idle_since": "2027-01-01T19:42:28Z", "record": "turn"}
+{"at": "2027-01-01T19:42:50Z", "detail": "", "key": "docs/daw/specs/spec-FIX-003.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FIX-003"}
+{"at": "2027-01-01T19:42:50Z", "file": "spec-FIX-003.md", "name": "spec-validated-b6530706a61d", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
+{"at": "2027-01-01T19:42:50Z", "file": "threat-FIX-003.md", "name": "threat-validated-2a7d05667da1", "record": "receipt", "ticket": "FIX-003", "tier": "FIX"}
+{"action": "spec con un bloque y modelo de amenazas validados", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FIX-003", "tier": "FIX", "timestamp": "2027-01-01T19:43:11Z", "to": "CODE", "what": "openspec"}
+{"at": "2027-01-01T19:43:11Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-003"}
