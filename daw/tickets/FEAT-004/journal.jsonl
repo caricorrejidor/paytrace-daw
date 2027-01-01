@@ -196,3 +196,9 @@
 {"at": "2027-01-01T02:06:19Z", "file": "threat-FEAT-004.md", "name": "threat-validated-fc090b81fb80", "record": "receipt", "ticket": "FEAT-004", "tier": "FEATURE"}
 {"action": "spec con Block 4 validada: 15 reglas; amenazas: 7 reglas", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2027-01-01T02:06:28Z", "to": "CODE", "what": "openspec"}
 {"at": "2027-01-01T02:06:28Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:06:45Z", "event": "start", "name": "daw-implementer", "record": "subagent"}
+{"at": "2027-01-01T02:06:45Z", "event": "end", "name": "daw-implementer", "record": "subagent"}
+{"at": "2027-01-01T02:08:56Z", "idle_from": "last-tool", "idle_since": "2027-01-01T02:08:41Z", "record": "turn"}
+{"action": "correccion: DAW lee Z como nombre de un test en la spec (Block 4)", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FEAT-004", "tier": "FEATURE", "timestamp": "2027-01-01T02:09:08Z", "to": "PLAN", "what": "openspec"}
+{"at": "2027-01-01T02:09:08Z", "gates": ["spec", "threat"], "phase": "PLAN", "record": "spent", "ticket": "FEAT-004"}
+{"at": "2027-01-01T02:09:08Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-004"}

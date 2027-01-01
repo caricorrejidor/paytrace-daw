@@ -1,11 +1,9 @@
 {
   "tier": "FEATURE",
-  "phase": "CODE",
+  "phase": "PLAN",
   "autonomy": "minimal",
   "gates": {
-    "define": true,
-    "spec": true,
-    "threat": true
+    "define": true
   },
   "history": [
     {
@@ -299,6 +297,17 @@
       "from": "PLAN",
       "to": "CODE",
       "action": "spec con Block 4 validada: 15 reglas; amenazas: 7 reglas",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:09:08Z",
+      "from": "CODE",
+      "to": "PLAN",
+      "action": "correccion: DAW lee Z como nombre de un test en la spec (Block 4)",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-004",
