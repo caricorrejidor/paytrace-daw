@@ -1,16 +1,11 @@
 {
   "tier": "FEATURE",
-  "phase": "CLOSEOUT",
+  "phase": "CODE",
   "autonomy": "minimal",
   "gates": {
     "define": true,
     "spec": true,
-    "threat": true,
-    "tests": true,
-    "sast": true,
-    "verify": true,
-    "commit": true,
-    "pr": true
+    "threat": true
   },
   "history": [
     {
@@ -243,6 +238,28 @@
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-004"
+    },
+    {
+      "timestamp": "2027-01-01T02:03:12Z",
+      "from": "CLOSEOUT",
+      "to": "VERIFY",
+      "action": "corrective loop: Carina aprobo corregir A1, validacion de la respuesta de la lista (PR 7)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T02:03:14Z",
+      "from": "VERIFY",
+      "to": "CODE",
+      "action": "corrective loop: A1 exige cambiar requisitos, spec y codigo",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-004",
+      "autonomy": "minimal",
+      "what": "openspec"
     }
   ],
   "config": {
