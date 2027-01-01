@@ -7,3 +7,11 @@
 {"at": "2027-01-01T18:14:57Z", "file": "rca-FIX-002.md", "name": "prd-validated-2f6a7b469e58", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
 {"action": "RCA validado; sin brecha en el PRD", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:15:19Z", "to": "PLAN", "what": "openspec"}
 {"at": "2027-01-01T18:15:19Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:15:22Z", "event": "start", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2027-01-01T18:15:22Z", "event": "end", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2027-01-01T18:16:14Z", "idle_from": "last-tool", "idle_since": "2027-01-01T18:15:56Z", "record": "turn"}
+{"at": "2027-01-01T18:16:50Z", "detail": "", "key": "docs/daw/specs/fix-FIX-002.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:16:50Z", "file": "fix-FIX-002.md", "name": "spec-validated-289591284fff", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"at": "2027-01-01T18:16:51Z", "file": "threat-FIX-002.md", "name": "threat-validated-e2c3a8a02d03", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"action": "fix-plan y modelo de amenazas validados", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:17:01Z", "to": "CODE", "what": "openspec"}
+{"at": "2027-01-01T18:17:01Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FIX-002"}

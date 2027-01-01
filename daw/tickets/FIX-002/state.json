@@ -1,9 +1,11 @@
 {
   "tier": "FIX",
-  "phase": "PLAN",
+  "phase": "CODE",
   "autonomy": "minimal",
   "gates": {
-    "define": true
+    "define": true,
+    "spec": true,
+    "threat": true
   },
   "history": [
     {
@@ -30,6 +32,17 @@
       "from": "DEFINE",
       "to": "PLAN",
       "action": "RCA validado; sin brecha en el PRD",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FIX",
+      "ticket": "FIX-002",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-01T18:17:01Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "fix-plan y modelo de amenazas validados",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FIX",
       "ticket": "FIX-002",
