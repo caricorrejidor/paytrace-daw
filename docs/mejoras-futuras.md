@@ -41,6 +41,7 @@ Pendientes que no entraron en su ticket. Ninguno tiene fecha asignada.
 
 | Origen | Mejora | Por qué se postergó | Decidió |
 |---|---|---|---|
+| FEAT-003, H-1 | Que el CI detecte si el script `test` de `frontend/package.json` deja de ejecutar los tests: hoy el check quedaría en verde sin probar nada. El mismo hallazgo abarca el script `build`, los mínimos de `frontend/vite.config.ts` y `--cov=app` de `pyproject.toml`. Ver `docs/daw/reports/verify-FEAT-003.md` | No bloqueaba FEAT-003 y el cambio se ve en el diff. Quedó para un ticket posterior | Claude, por delegación. Carina pidió registrarla acá |
 | FEAT-004, H2 | Mostrar la zona horaria del inicio. Con zonas distintas, el orden es correcto pero parece equivocado | "El ordenamiento es correcto y los datos actuales utilizan el mismo huso horario" | Carina |
 | FEAT-004, H4 | Filtrar las operaciones sin código de motivo, como OP-0004 | "Es una mejora funcional válida, pero excede los requisitos actuales" | Carina |
 | FEAT-004, verificación | Un solo JSON con la respuesta esperada de la API para los tests de las dos partes, hoy copiada en cada una | Es ajeno a la bandeja | Claude, por delegación |
