@@ -52,3 +52,7 @@
 {"asof": "2027-01-01", "at": "2027-01-01T18:37:31Z", "file": "sast-FIX-002.md", "name": "sast-validated-b79b300524fa", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
 {"action": "cobertura medida por DAW; informes actualizados", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:37:43Z", "to": "VERIFY", "what": "openspec"}
 {"at": "2027-01-01T18:37:43Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FIX-002"}
+{"at": "2027-01-01T18:38:36Z", "idle_from": "last-tool", "idle_since": "2027-01-01T18:38:15Z", "record": "turn"}
+{"at": "2027-01-01T18:38:53Z", "file": "verify-FIX-002.md", "name": "verify-validated-70e3060e8b60", "record": "receipt", "ticket": "FIX-002", "tier": "FIX"}
+{"action": "verificaci\u00f3n independiente aprobada; F-VER-08 medida", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FIX-002", "tier": "FIX", "timestamp": "2027-01-01T18:38:54Z", "to": "CLOSEOUT", "what": "openspec"}
+{"at": "2027-01-01T18:38:54Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FIX-002"}
