@@ -410,13 +410,6 @@
   "what": "openspec",
   "ticket": "FEAT-004",
   "title": "Bandeja de investigación de transferencias",
-  "owner": {
-    "who": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
-    "session": "721fe339-f91b-4c91-b3cb-d43fd5c9d83e",
-    "host": "DESKTOP-BTKDDUU",
-    "pid": 240594,
-    "pid_started": "1798768825",
-    "taken_at": "2027-01-01T02:02:51Z"
-  },
+  "owner": null,
   "block": "4/4"
 }
