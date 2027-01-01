@@ -13,11 +13,13 @@
 |---|---|
 | `docs/aprendizajes-m7.md` | Block 1, pasos 1 a 3 |
 | `docs/hitos-del-curso.md` | Block 1, pasos 4 y 5 |
+| `tests/test_documentacion.py` | Block 1, paso 6 |
 
 ## Trust boundaries
 
 - Repositorios de módulos anteriores, uno de ellos privado → repositorio público: pasan solo nombres, fechas, commits y el módulo.
-- Computadora de desarrollo → GitHub: se publican los dos documentos.
+- Computadora de desarrollo → GitHub: se publican los documentos y el test.
+- Pull Request → CI: el test lee del disco los documentos de la rama, con permisos de solo lectura.
 
 ## STRIDE analysis
 
@@ -37,6 +39,14 @@
 - **Denial of Service:** la aplicación no lee este archivo.
 - **Elevation of Privilege:** no es ejecutable ni otorga permisos.
 
+### `tests/test_documentacion.py`
+- **Spoofing:** no identifica a nadie ni usa credenciales.
+- **Tampering:** quien abra un Pull Request puede cambiar el test y el documento a la vez; se ve en el diff (R-06).
+- **Repudiation:** cada corrida queda en GitHub Actions con su commit.
+- **Information Disclosure:** los mensajes de error muestran solo nombres de temas, módulos y enlaces ya públicos.
+- **Denial of Service:** las expresiones regulares recorren textos cortos, sin patrones anidados.
+- **Elevation of Privilege:** solo lee archivos y comprueba si existen. No ejecuta comandos ni abre conexiones.
+
 ## Data classification
 
 | Data | Class | At rest | In transit |
@@ -52,6 +62,7 @@
 | R-03 | Afirmar una entrega sin evidencia | S | M | M | Columna de certeza; M3 y M4 como "Pendiente de confirmación" |
 | R-04 | Dar a conocer que faltan controles de seguridad | I | L | L | Se nombra la lección pendiente, sin detallar debilidades; L13 es el ticket siguiente |
 | R-05 | Publicar datos del repositorio privado | I | L | L | Solo nombre, fecha y commit; búsqueda de correos, rutas y credenciales en el diff |
+| R-06 | Cambiar el test para ocultar un documento incompleto | T | L | L | El diff muestra el test; el ticket agrega casos que prueban que detecta errores |
 
 ## Supply chain
 

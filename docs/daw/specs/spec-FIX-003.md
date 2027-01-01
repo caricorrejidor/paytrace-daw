@@ -6,11 +6,14 @@
 | Tier | FIX |
 | RCA | docs/daw/specs/rca-FIX-003.md |
 | Date | 2027-01-01 |
-| Spec loops | 0 |
+| Spec loops | 1 |
 | Loops since last human decision | 0 |
 
 Es una spec con un bloque, y no un fix-plan, porque F-VER-08 exige la cobertura que DAW mide por bloque. Así se
 resolvió en FIX-002, con autorización de Carina.
+
+**Ciclo 1:** la primera versión usaba tests que ya pasaban. DAW exige ver los del bloque en rojo antes de escribir
+sus archivos, y Carina autorizó agregar `tests/test_documentacion.py`.
 
 ## Problem
 
@@ -29,6 +32,7 @@ repositorio por etapa, sin tags ni registro de la entrega.
 3. `docs/aprendizajes-m7.md` — no tocar ninguna otra línea, para conservar las reflexiones (FR-02).
 4. `docs/hitos-del-curso.md` — crear el índice del M1 al M7, con repositorio, commit, evidencia y certeza (FR-03).
 5. `docs/hitos-del-curso.md` — describir la estrategia de versiones y qué tags todavía no existen (FR-04).
+6. `tests/test_documentacion.py` — crear los tests de la documentación, antes que los pasos 1 a 5 (FR-05).
 
 `CHANGELOG.md` se actualiza en CLOSEOUT, como pide DAW.
 
@@ -36,54 +40,67 @@ NFR-01: ningún paso toca otros archivos. Se comprueba con `git diff --name-only
 
 ## Dependencies between steps
 
-El paso 1 enlaza el documento que crea el paso 4. Los demás son independientes. Hay un solo bloque, sin
-dependencias.
+El paso 6 va primero y debe quedar en rojo. El paso 1 enlaza el documento que crea el paso 4. Los demás son
+independientes. Hay un solo bloque, sin dependencias.
 
 ## Error handling
 
 - Resumen faltante o tema sin enlace a su evidencia — el control informa cuál y el cambio no se commitea.
 - Reflexión distinta de la versión de `a24cddc` — el control informa la sección y el cambio no se commitea.
-- Commit inexistente o enlace roto — el control informa cuál y el cambio no se commitea.
+- Commit inexistente o enlace externo roto — el control informa cuál y el cambio no se commitea.
 - Módulo faltante en el índice, o M3 y M4 sin "Pendiente de confirmación" — el control lo informa y el cambio no se commitea.
 
 ## Tests
 
-Son controles documentales: no los corre pytest ni los mide DAW. Su resultado queda en
-`docs/daw/reports/tests-FIX-003.md`.
+Los tres primeros los cubre `tests/test_documentacion.py`, que corre en el CI. Los demás son controles documentales
+de una sola vez: usan la red o comparan con un commit fijo. Su resultado queda en `docs/daw/reports/tests-FIX-003.md`.
 
-- [ ] **Regression test** — busca el resumen faltante: no lo encuentra y da error ANTES del fix, lo encuentra con sus ocho temas y pasa DESPUÉS (AC-01, AC-02).
+- [ ] **Regression test** — el resumen y el índice faltantes dan error ANTES del fix y pasan DESPUÉS (AC-07).
+- [ ] Un enlace interno roto da error (AC-08).
+- [ ] Un hito con más de un commit posible y sin "Pendiente de confirmación" da error (AC-09).
 - [ ] Una reflexión distinta de la de `a24cddc` da error: se comparan las cinco, carácter por carácter (AC-03).
-- [ ] Un commit inexistente o un enlace roto da error: se consultan GitHub y sus API (AC-05).
-- [ ] Un módulo faltante, o una certeza inválida en M3 o M4, da error (AC-04).
-- [ ] Una versión faltante en la estrategia, o un tag descripto con un estado distinto del real, da error (AC-06).
+- [ ] Un commit inexistente o un enlace externo roto da error: se consulta GitHub (AC-05).
+- [ ] Un resumen que no diga quién lo redactó o que L13 está pendiente da error (AC-01, AC-02).
+- [ ] M3 o M4 con una certeza inválida, o un tag con un estado distinto del real, da error (AC-04, AC-06).
 
 ## Block 1 — Documentación de los hitos del curso
 
 **Files**
+- `tests/test_documentacion.py` (new) — paso 6
 - `docs/aprendizajes-m7.md` (modified) — pasos 1 a 3
 - `docs/hitos-del-curso.md` (new) — pasos 4 y 5
 
 **Logic**
-Agrega la documentación, sin tocar la aplicación. DAW corre estos tests y las dos suites completas, y mide la
-cobertura total. Los tests ya existían: comprueban el comando que mide, no el texto de los documentos. Por eso
-no hay un `daw test red` previo: el antes y el después los muestra el control de regresión documental.
+Los tests leen los dos documentos del disco, sin red. Comprueban lo mínimo: que estén los ocho temas, los módulos
+M1 a M7 y los enlaces internos. Aceptan temas, módulos y texto nuevos. No fijan qué módulos están pendientes ni
+el estado de L13, para no fallar cuando se confirmen o se completen.
+
+Los casos de error alteran una copia en memoria del documento real. Así, cada test falla mientras el documento no
+existe y demuestra después que detecta el problema.
 
 **Error handling**
-- Una suite en rojo — el comando termina con error y DAW no escribe el recibo.
-- Cobertura por debajo del 80 % — el comando termina con error y DAW no escribe el recibo.
-- Informe de cobertura faltante — el comando termina con error y no hay medición.
+- Documento, tema o módulo faltante — el test falla y nombra el faltante.
+- Enlace interno roto — el test falla y nombra el enlace.
+- Hito pendiente sin identificar — el test falla y nombra el módulo.
 
 **Required tests**
-- [ ] `tests/test_pruebas.py::test_suite_fallida_termina_con_error` — una suite fallida da error
-- [ ] `tests/test_pruebas.py::test_cobertura_insuficiente_rechazada` — la cobertura insuficiente se informa como error
-- [ ] `tests/test_pruebas.py::test_reporte_faltante_es_error` — un informe faltante da error
+- [ ] `tests/test_documentacion.py::test_resumen_con_los_ocho_temas` — AC-07
+- [ ] `tests/test_documentacion.py::test_tema_faltante_rechazado` — un tema faltante da error, AC-07
+- [ ] `tests/test_documentacion.py::test_hitos_de_m1_a_m7` — AC-07
+- [ ] `tests/test_documentacion.py::test_hito_faltante_rechazado` — un módulo faltante da error, AC-07
+- [ ] `tests/test_documentacion.py::test_hito_pendiente_sin_identificar_rechazado` — la certeza inválida da error, AC-09
+- [ ] `tests/test_documentacion.py::test_enlaces_internos_validos` — AC-08
+- [ ] `tests/test_documentacion.py::test_enlace_interno_roto_rechazado` — un enlace roto da error, AC-08
+- [ ] `tests/test_documentacion.py::test_ampliaciones_aceptadas` — un tema nuevo y el M8 no dan error, AC-10
 
 **Completion criterion**
-`daw test green 1` termina bien, F-VER-08 informa la cobertura medida y los controles documentales dan 0 fallas.
+`daw test red 1` registra los ocho tests en rojo antes de escribir los documentos, y `daw test green 1`, en verde
+después. F-VER-08 informa la cobertura medida y los controles documentales dan 0 fallas.
 
 ## Regression risk
 
-Bajo. Ningún test, script ni workflow lee estos documentos. Editar `docs/aprendizajes-m7.md` vence el recibo de
+Bajo. La aplicación no cambia. El test nuevo corre en el CI: si alguien quita un tema, un módulo o un archivo
+enlazado, ese Pull Request queda en rojo, que es lo buscado. Editar `docs/aprendizajes-m7.md` vence el recibo de
 tests de FIX-002 (`test-green-1.json`), que guarda su huella. Fue válido para su ticket, ya cerrado e integrado;
 sus registros no se modifican.
 
