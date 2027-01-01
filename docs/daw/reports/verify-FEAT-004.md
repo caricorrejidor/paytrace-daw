@@ -17,8 +17,9 @@ dependencias de los lockfiles. No es una revisión humana.
 | 1 | 2026-12-30 | `6a9185c` | Bloques 1 y 2 |
 | 2 | 2026-12-30 | `54552fe` | Bloque 3, las correcciones de la review |
 | 3 | 2026-12-31 | `b33180b` | Los cuatro bloques y los 14 criterios, incluido el test `f0116a0`, que no tenía revisión independiente |
+| 4 | 2027-01-01 | `355dd1e` | Los cuatro bloques y los 14 criterios. Desde la tercera solo cambiaron documentos y registros de DAW |
 
-Los números son de la tercera ronda.
+Los números son de la cuarta ronda, iguales a los de la tercera.
 
 | Suite | Pasan | Omitidos | Líneas | Ramas | Funciones |
 |---|---|---|---|---|---|
@@ -92,5 +93,32 @@ Todos existen y pasan. Además de los nombrados en los criterios:
 - Los recibos guardan que cada test empezó en rojo, pero no qué aserción se rompió.
 - En la primera ronda, los reportes del cierre de CODE se commitearon ya en VERIFY (`9184323`), porque un hook detuvo el
   primer intento. No cambiaron entre un momento y otro.
+
+## Cuarta ronda
+
+**Motivo:** el commit `355dd1e` registró A9 en `docs/mejoras-futuras.md`, un archivo del Block 4, y los cuatro
+recibos verdes quedaron vencidos. Carina autorizó volver de CLOSEOUT a VERIFY. No cambió código ni tests.
+
+- Los recibos verdes de los bloques 1 a 4 se renovaron con `daw.py test green`. DAW midió 63 de 63 líneas cambiadas.
+- El rojo del Block 4 se reprodujo otra vez. El de los bloques 1 a 3 se leyó en sus recibos.
+- Veinte alteraciones nuevas: 19 detectadas; la otra no cambia el resultado.
+- En esta ronda no se miró la pantalla en un navegador. Los estilos y los componentes no cambian desde la segunda.
+- Las afirmaciones sobre A9 se contrastaron con el código de DAW. Dos precisiones para cuando se abra su ticket:
+
+| ID | Severidad | Observación |
+|---|---|---|
+| V4-1 | Baja | DAW busca `verifier:` y `arch:` en cualquier parte del archivo, no como líneas: el control es más débil que lo descrito |
+| V4-2 | Baja | El criterio de cierre de A9 debe cubrir también el `context-check.md` sin ticket |
+
+Quedan acá y no en `docs/mejoras-futuras.md`, porque editarlo volvería a vencer los recibos.
+
+**Fallas de `daw verify` en `1d80421`:** 44, ninguna de una evidencia vigente.
+
+| Cantidad | Clase |
+|---|---|
+| 34 | Históricas: 17 recibos de vueltas anteriores, cada uno marcado dos veces, por corresponder a otra versión del documento y por haberlo anulado un regreso |
+| 10 | Del propio comando: no reconoce los recibos `test-*.json`, que la regla F-VER-07 sí lee |
+
+Los recibos anteriores se conservan, así que el comando sigue terminando en `FAILED`.
 
 Result: PASSED
