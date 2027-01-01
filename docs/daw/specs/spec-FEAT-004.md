@@ -7,8 +7,8 @@
 | Ticket | FEAT-004 |
 | Tier | FEATURE |
 | Date | 2026-12-31 |
-| Spec loops | 4 |
-| Loops since last human decision | 0 |
+| Spec loops | 5 |
+| Loops since last human decision | 1 |
 
 ## Summary
 Un módulo puro resume cada operación (fecha, último evento y códigos) y `GET /api/operaciones` devuelve
@@ -16,8 +16,10 @@ ese resumen. La pantalla filtra y ordena la lista recibida con funciones puras, 
 `docs/adr/adr-003-filtrar-y-ordenar-en-la-pantalla.md`. El diagnóstico no se modifica. Son cuatro bloques:
 la API, la pantalla, las correcciones de la review de IA y la validación de la lista recibida.
 
-El contador de vueltas vuelve a 0 porque esta aplica una decisión de Carina: aceptó A1 entre las
-observaciones A1 a A8 del Pull Request #7. La vuelta anterior aplicó sus veredictos sobre H1, H3 y H5.
+El contador de vueltas volvió a 0 al aplicar una decisión de Carina: aceptó A1 entre las
+observaciones A1 a A8 del Pull Request #7. Otra vuelta
+aplicó sus veredictos sobre H1, H3 y H5. La última solo corrige cómo se escriben los nombres de los tests de
+Block 4, para que DAW los lea.
 
 ## Coverage: change → blocks
 | Requirement | Covered by |
@@ -294,8 +296,8 @@ Implements FR-07. Hoy `pedir<T>` devuelve el JSON como `T` sin mirarlo. Si falta
 **Required tests**
 
 En `frontend/src/App.test.tsx`:
-- [ ] test_lista_con_formato_invalido_muestra_error — validates AC-13, sad path: recorre un caso inválido por cada regla de "Input validation", además de una lista con una sola operación inválida entre válidas y un cuerpo que no es JSON; en cada caso comprueba el mensaje completo y que no haya tabla ni filtros, y al final abre una operación desde el buscador
-- [ ] test_valores_desconocidos_no_son_un_error — validates AC-14: un estado, un evento y un código desconocidos, con un campo adicional, se muestran en la fila y en los filtros; se aceptan fechas con `Z`, con `+00:00` y con seis decimales; la misma operación sin `codigos_motivo` sí da el error, lo que prueba que se juzga el formato y no el valor
+- [ ] `test_lista_con_formato_invalido_muestra_error` — validates AC-13, sad path: recorre un caso inválido por cada regla de "Input validation", además de una lista con una sola operación inválida entre válidas y un cuerpo que no es JSON; en cada caso comprueba el mensaje completo y que no haya tabla ni filtros, y al final abre una operación desde el buscador
+- [ ] `test_valores_desconocidos_no_son_un_error` — validates AC-14: un estado, un evento y un código desconocidos, con un campo adicional, se muestran en la fila y en los filtros; se aceptan fechas con `Z`, con `+00:00` y con seis decimales; la misma operación sin `codigos_motivo` sí da el error, lo que prueba que se juzga el formato y no el valor
 
 **Completion criterion**
 Los dos tests fallan antes del cambio y pasan después. Pasan las dos suites con cobertura de 80 % o más, y

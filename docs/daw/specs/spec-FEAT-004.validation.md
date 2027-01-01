@@ -19,7 +19,7 @@
   ✅ F-SPEC-OS-02: the spec writes only the how: no requirement or scenario, and no line of the change's proposal or specs
   👁  F-SPEC-12 (contradicts the PRD) and F-SPEC-13 (terminology diverging from
       the PRD) are MANUAL: judge them and say so explicitly in your report.
-  ✅ F-SPEC-LOOP: 0 loop(s) since a human decided, under the ceiling of 3; 4 in total for this document
+  ✅ F-SPEC-LOOP: 1 loop(s) since a human decided, under the ceiling of 3; 5 in total for this document
 ────────────────────────────────────────────────────────────────
 Total: 15 passed, 0 failed, 1 warnings
 Result: PASSED
