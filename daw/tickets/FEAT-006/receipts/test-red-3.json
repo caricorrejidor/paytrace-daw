@@ -1,0 +1,49 @@
+{
+  "at": "2027-01-02T06:24:39Z",
+  "block": 3,
+  "command": "uv run --locked python scripts/pruebas.py",
+  "duration_s": 4.735,
+  "exit_code": 1,
+  "failing": [
+    "tests/test_documentacion.py::test_paso_de_docker_faltante_en_el_readme",
+    "tests/test_documentacion.py::test_tag_publicado_sin_release_rechazado",
+    "tests/test_documentacion.py::test_m7_incompleto_rechazado",
+    "tests/test_documentacion.py::test_riesgo_pendiente_faltante_rechazado",
+    "tests/test_documentacion.py::test_version_distinta_rechazada"
+  ],
+  "result": "red",
+  "runs": [
+    {
+      "duration_s": 1.306,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_paso_de_docker_faltante_en_el_readme"
+    },
+    {
+      "duration_s": 0.868,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_tag_publicado_sin_release_rechazado"
+    },
+    {
+      "duration_s": 0.86,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_m7_incompleto_rechazado"
+    },
+    {
+      "duration_s": 0.84,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_riesgo_pendiente_faltante_rechazado"
+    },
+    {
+      "duration_s": 0.861,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_version_distinta_rechazada"
+    }
+  ],
+  "selection": [
+    "tests/test_documentacion.py::test_paso_de_docker_faltante_en_el_readme",
+    "tests/test_documentacion.py::test_tag_publicado_sin_release_rechazado",
+    "tests/test_documentacion.py::test_m7_incompleto_rechazado",
+    "tests/test_documentacion.py::test_riesgo_pendiente_faltante_rechazado",
+    "tests/test_documentacion.py::test_version_distinta_rechazada"
+  ]
+}

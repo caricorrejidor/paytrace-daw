@@ -1,0 +1,60 @@
+{
+  "at": "2027-01-02T06:32:53Z",
+  "block": 3,
+  "block_run": {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/pruebas.py",
+      "tests/test_documentacion.py::test_paso_de_docker_faltante_en_el_readme",
+      "tests/test_documentacion.py::test_tag_publicado_sin_release_rechazado",
+      "tests/test_documentacion.py::test_m7_incompleto_rechazado",
+      "tests/test_documentacion.py::test_riesgo_pendiente_faltante_rechazado",
+      "tests/test_documentacion.py::test_version_distinta_rechazada"
+    ],
+    "duration_s": 1.019,
+    "exit_code": 0
+  },
+  "command": "uv run --locked python scripts/pruebas.py",
+  "full_run": {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/pruebas.py"
+    ],
+    "duration_s": 26.356,
+    "exit_code": 0
+  },
+  "production": {
+    ".dockerignore": "2ef1ce5c3535150f905abbf755c41f28cd7c603bf3c5a568d359ec53304be7ce",
+    ".github/dependabot.yml": "a5e078d7527c7a9975f6ff8ccd5d074e8e0882a4cba1bbfae75fc2775ae44b6f",
+    ".github/workflows/ci.yml": "0f53e4a89ecf3b5400b56ece0f72f7c19f9ad5b0c7543883f2d7ed53b8d5f9d0",
+    ".github/workflows/publicar.yml": "0313ac0aa32298fa10b5f2c42f24625df1eab021eabe01fbdab3653c5c02e3d7",
+    "AGENTS.md": "ef630dc771554a1311ea10b41e0a28db9fd068d592fbd9062c4d0dd30c43fbab",
+    "Dockerfile": "2abfb8b0fd4d70c5e7343d34785524abdca4e8f0dbd39733f294409eb7dc34be",
+    "LICENSE": "be4fd3bc2b8eaeb7cf948ed81cfe197b10bb24b51ee440a7f02728819745fe37",
+    "README.md": "e87b365b5d544f5c01fc5d6d3e0b864f0f024186e63abca72b083f97ac4727f3",
+    "THIRD_PARTY_NOTICES.md": "a6d877ea6eb895ac1ed97f5f528127ff2d4fd72a699767d4dd159c9f9faa4336",
+    "compose.yaml": "4cfd9ba4f789b74b4ce9d4c05bb0bcda536365e590c56473f512860623171c87",
+    "docs/aprendizajes-m7.md": "79758e7c8cae834a84b3628799cd5e370a5446fa77a1cf48f6665449807bea50",
+    "docs/hitos-del-curso.md": "d6de41a53bbfb4d32ee52d4de6bacc44e9ae377a0c335552ae2f86213587030b",
+    "docs/mejoras-futuras.md": "0bcbb95e4a8a24a0dbff20417fa967f4a33171084698caf40146e97d20dae758",
+    "frontend/package-lock.json": "c2ce4aac0c3d5e1faa4b160e41cb880069766069c1bfd7e565eb1a1c7db959c6",
+    "frontend/package.json": "7e396f4d8be395d057b5912797c55068c97d12a9811f3e5fdeb6f2048e9bee22",
+    "pyproject.toml": "2e105ae00c5a5851c06414e6d87766ca3040dbe9da814e39bc41e63d681e877c",
+    "scripts/probar_contenedor.py": "8d4acac13ca98f777b18646f57708661a7774f5bd3253c29ccda5a47e88f0c67",
+    "uv.lock": "9ee662281099a6562c5dc06a397a7ca8394ba3ae34aa4446693676431245bef6"
+  },
+  "result": "green",
+  "selection": [
+    "tests/test_documentacion.py::test_paso_de_docker_faltante_en_el_readme",
+    "tests/test_documentacion.py::test_tag_publicado_sin_release_rechazado",
+    "tests/test_documentacion.py::test_m7_incompleto_rechazado",
+    "tests/test_documentacion.py::test_riesgo_pendiente_faltante_rechazado",
+    "tests/test_documentacion.py::test_version_distinta_rechazada"
+  ]
+}

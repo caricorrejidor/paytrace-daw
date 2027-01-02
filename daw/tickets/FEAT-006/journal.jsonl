@@ -65,3 +65,15 @@
 {"at": "2027-01-02T06:23:39Z", "idle_from": "last-tool", "idle_since": "2027-01-02T06:23:38Z", "record": "turn"}
 {"at": "2027-01-02T06:23:47Z", "block": "2/3", "phase": "CODE", "record": "block", "ticket": "FEAT-006"}
 {"at": "2027-01-02T06:23:47Z", "digest": "90cf11dda72b", "name": "review-block-2.md", "record": "evidence", "ticket": "FEAT-006"}
+{"at": "2027-01-02T06:24:39Z", "file": "test-red-3.json", "name": "test-red-3.json", "record": "receipt", "sha256": "370f6b846e3171c9831521eac317654a091322683270b39fbfdee2cf4e762847", "ticket": "FEAT-006"}
+{"at": "2027-01-02T06:29:36Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-02T06:29:36Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-02T06:29:36Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-02T06:29:36Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-02T06:30:40Z", "idle_from": "last-tool", "idle_since": "2027-01-02T06:30:40Z", "record": "turn"}
+{"at": "2027-01-02T06:31:53Z", "idle_from": "last-tool", "idle_since": "2027-01-02T06:31:38Z", "record": "turn"}
+{"at": "2027-01-02T06:32:53Z", "file": "test-green-3.json", "name": "test-green-3.json", "record": "receipt", "sha256": "34bbb656484de9c7e9255069ce339ed8c2ba112cb53221a03d756f3ff8192209", "ticket": "FEAT-006"}
+{"at": "2027-01-02T06:32:53Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "1099f020bbc900f2cbb8f55ea982be7bdfa54bac3c2ed30f36a5f915cbda75b9", "ticket": "FEAT-006"}
+{"at": "2027-01-02T06:32:55Z", "idle_from": "last-tool", "idle_since": "2027-01-02T06:32:55Z", "record": "turn"}
+{"at": "2027-01-02T06:33:03Z", "block": "3/3", "phase": "CODE", "record": "block", "ticket": "FEAT-006"}
+{"at": "2027-01-02T06:33:03Z", "digest": "51926bda3c49", "name": "review-block-3.md", "record": "evidence", "ticket": "FEAT-006"}
