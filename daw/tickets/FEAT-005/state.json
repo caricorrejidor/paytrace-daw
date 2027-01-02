@@ -1,9 +1,11 @@
 {
   "tier": "FEATURE",
-  "phase": "PLAN",
+  "phase": "CODE",
   "autonomy": "minimal",
   "gates": {
-    "define": true
+    "define": true,
+    "spec": true,
+    "threat": true
   },
   "history": [
     {
@@ -30,6 +32,17 @@
       "from": "DEFINE",
       "to": "PLAN",
       "action": "requisitos validados: 9 reglas, 0 fallas; un solo ticket aprobado por Carina",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-005",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-02T03:36:56Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec validada: 15 reglas; amenazas: 7 reglas; decision de Carina sobre las huellas",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-005",
