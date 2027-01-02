@@ -1,8 +1,10 @@
 {
   "tier": "FEATURE",
-  "phase": "DEFINE",
+  "phase": "PLAN",
   "autonomy": "minimal",
-  "gates": {},
+  "gates": {
+    "define": true
+  },
   "history": [
     {
       "timestamp": "2027-01-02T05:02:21Z",
@@ -17,6 +19,17 @@
       "from": "CLASSIFY",
       "to": "DEFINE",
       "action": "FEATURE: suma distribucion con Docker; plan, clasificacion y minimal aprobados por Carina",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-006",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-02T05:03:30Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "requisitos validados: 9 reglas, 0 fallas; un solo ticket aprobado por Carina",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-006",
