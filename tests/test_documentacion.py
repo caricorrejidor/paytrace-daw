@@ -1,4 +1,4 @@
-"""Comprueba el resumen del M7 y el índice de hitos del curso, sin usar la red.
+"""Comprueba los aprendizajes del M7, los hitos y los controles del README, sin usar la red.
 
 Exige lo mínimo: se pueden agregar temas, módulos y enlaces sin cambiar estos tests.
 """
@@ -12,6 +12,8 @@ import pytest
 RAIZ = Path(__file__).resolve().parent.parent
 APRENDIZAJES = RAIZ / "docs" / "aprendizajes-m7.md"
 HITOS = RAIZ / "docs" / "hitos-del-curso.md"
+README = RAIZ / "README.md"
+WORKFLOWS = [RAIZ / ".github" / "workflows" / nombre for nombre in ("ci.yml", "seguridad.yml")]
 
 RESUMEN = "## Resumen integrador del M7"
 TEMAS = [
@@ -29,6 +31,25 @@ PENDIENTE = "Pendiente de confirmación"
 # Un enlace de Markdown, con título opcional. No cubre enlaces por referencia, en HTML ni con
 # espacios en el destino, y toma como reales los ejemplos en bloques indentados o con ~~~.
 ENLACE = re.compile(r"""\]\(<?([^)\s>]+)>?(?:\s+["'][^"']*["'])?\)""")
+L13 = "## L13 — Seguridad del repositorio"
+CITAS_DE_L13 = ["Predicción de Carina", "Reflexión de Carina"]
+PARTES_DE_L13 = [
+    *CITAS_DE_L13,
+    "Configuración",
+    "Evidencia",
+    "Limitaciones",
+    "Borrador de mini-review técnico",
+]
+DATOS_DEL_BLOQUEO = [
+    "| Secret Scanning | Desactivado | Activo |",
+    "| Push Protection | Desactivada | Activa |",
+    "GH013",
+    "Push cannot contain secrets",
+    "La rama no se creó",
+]
+TAG = "curso-m7-base"
+RELEASE = f"https://github.com/caricorrejidor/paytrace-daw/releases/tag/{TAG}"
+CONTROLES = "## Controles de cada Pull Request"
 # Un módulo ficticio, para no chocar con los que se agreguen de verdad.
 FICTICIO = "M99"
 
@@ -53,11 +74,10 @@ def titulo_del_tema(texto: str, tema: str) -> str:
 
 def buscar_problemas_del_resumen(texto: str) -> list[str]:
     """Cada tema debe tener su título dentro del resumen y al menos un enlace a su evidencia."""
-    _, encontrado, resto = texto.partition(f"{RESUMEN}\n")
-    if not encontrado:
+    resumen = leer_seccion(texto, RESUMEN)
+    if not resumen:
         return ["Falta el resumen integrador"]
 
-    resumen = re.split(r"^## ", resto, maxsplit=1, flags=re.MULTILINE)[0]
     temas = {}
     for seccion in re.split(r"^### ", resumen, flags=re.MULTILINE)[1:]:
         titulo, _, contenido = seccion.partition("\n")
@@ -67,6 +87,61 @@ def buscar_problemas_del_resumen(texto: str) -> list[str]:
         for tema in TEMAS
         if tema in temas and not ENLACE.search(temas[tema])
     ]
+
+
+def leer_seccion(texto: str, titulo: str) -> str:
+    """El contenido hasta el próximo título del mismo nivel, o vacío si la sección no existe."""
+    _, _, resto = texto.partition(f"{titulo}\n")
+    return re.split(r"^## ", resto, maxsplit=1, flags=re.MULTILINE)[0]
+
+
+def leer_parte(seccion: str, parte: str) -> str:
+    """El contenido de una parte, desde su título en negrita hasta el siguiente."""
+    encontrada = re.search(
+        rf"^\*\*{parte}.*\n((?:(?!\*\*).*\n)*)", seccion, flags=re.MULTILINE
+    )
+    return encontrada[1].strip() if encontrada else ""
+
+
+def buscar_problemas_de_l13(texto: str) -> list[str]:
+    """Cada parte debe tener contenido. Las de Carina, además, una cita que no esté pendiente."""
+    seccion = leer_seccion(texto, L13)
+    partes = {parte: leer_parte(seccion, parte) for parte in PARTES_DE_L13}
+    return [
+        f"Falta en L13: {parte}"
+        for parte, contenido in partes.items()
+        if not contenido or (parte in CITAS_DE_L13 and not re.match(r"> (?!Pendiente)", contenido))
+    ]
+
+
+def buscar_problemas_del_bloqueo(texto: str) -> list[str]:
+    seccion = leer_seccion(texto, L13)
+    problemas = [f"Falta en L13: {dato}" for dato in DATOS_DEL_BLOQUEO if dato not in seccion]
+    if re.search(r"ghp_[A-Za-z0-9]{36}", texto):
+        problemas.append("Hay un token visible")
+    return problemas
+
+
+def buscar_problemas_del_tag(texto: str) -> list[str]:
+    filas = [celdas for celdas in map(leer_celdas, texto.splitlines()) if f"`{TAG}`" in celdas]
+    estado = filas[0][-1] if filas else ""
+    problemas = [] if estado.startswith("Publicado") else [f"{TAG} no figura publicado"]
+    if RELEASE not in ENLACE.findall(estado):
+        problemas.append(f"{TAG} no enlaza su release")
+    return problemas
+
+
+def leer_checks() -> list[str]:
+    """Los nombres de los checks en los workflows, también los que están en una matriz."""
+    texto = "\n".join(leer(workflow) for workflow in WORKFLOWS)
+    nombres = re.findall(r"^(?:    name|          - nombre): (.+)$", texto, flags=re.MULTILINE)
+    return [nombre for nombre in nombres if "${{" not in nombre]
+
+
+def buscar_checks_faltantes(readme: str) -> list[str]:
+    filas = [leer_celdas(linea) for linea in leer_seccion(readme, CONTROLES).splitlines()]
+    nombrados = [celdas[0] for celdas in filas if celdas]
+    return [f"Falta el check {check!r}" for check in leer_checks() if check not in nombrados]
 
 
 def es_encabezado_de_hitos(celdas: list[str]) -> bool:
@@ -280,3 +355,65 @@ def test_ampliaciones_aceptadas() -> None:
     for commit, certeza in [("`aaaaaaa`", "Confirmado"), ("Sin empezar", "")]:
         con_modulo = agregar_modulo_ficticio(hitos, commit, certeza)
         assert buscar_problemas_de_los_hitos(f"{otra_tabla}\n{con_modulo}\n\n{otra_tabla}") == []
+
+
+@pytest.mark.parametrize("parte", PARTES_DE_L13)
+def test_seccion_l13_incompleta_rechazada(parte: str) -> None:
+    aprendizajes = leer(APRENDIZAJES)
+    assert buscar_problemas_de_l13(aprendizajes) == []
+
+    seccion = leer_seccion(aprendizajes, L13)
+    for original in (f"**{parte}", leer_parte(seccion, parte)):
+        incompleta = reemplazar(aprendizajes, seccion, reemplazar(seccion, original, "**Otra"))
+        assert buscar_problemas_de_l13(incompleta) == [f"Falta en L13: {parte}"]
+
+
+@pytest.mark.parametrize(
+    ("original", "nuevo", "problema"),
+    [
+        ("Publicado", "Reservado. Todavía no existe", "no figura publicado"),
+        (RELEASE, RELEASE.replace(TAG, "v0.1.0"), "no enlaza su release"),
+    ],
+)
+def test_tag_publicado_sin_release_rechazado(original: str, nuevo: str, problema: str) -> None:
+    hitos = leer(HITOS)
+    assert buscar_problemas_del_tag(hitos) == []
+
+    fila = next(linea for linea in hitos.splitlines() if linea.startswith(f"| `{TAG}` |"))
+    alterado = reemplazar(hitos, fila, reemplazar(fila, original, nuevo))
+    assert buscar_problemas_del_tag(alterado) == [f"{TAG} {problema}"]
+
+
+def test_evidencia_de_bloqueo_faltante_rechazada() -> None:
+    aprendizajes = leer(APRENDIZAJES)
+    assert buscar_problemas_del_bloqueo(aprendizajes) == []
+
+    for dato in DATOS_DEL_BLOQUEO:
+        sin_dato = aprendizajes.replace(dato, "")
+        assert buscar_problemas_del_bloqueo(sin_dato) == [f"Falta en L13: {dato}"]
+    # El token de ejemplo se arma al correr, para no escribirlo en el repositorio.
+    con_token = f"{aprendizajes}\n{'ghp_' + 'a1B2' * 9}\n"
+    assert buscar_problemas_del_bloqueo(con_token) == ["Hay un token visible"]
+
+
+def test_check_obligatorio_faltante_en_el_readme() -> None:
+    readme = leer(README)
+    checks = leer_checks()
+    assert len(checks) == 8
+    assert buscar_checks_faltantes(readme) == []
+
+    for check in checks:
+        sin_check = reemplazar(readme, f"| {check} |", "| Otro |")
+        assert buscar_checks_faltantes(sin_check) == [f"Falta el check {check!r}"]
+
+
+@pytest.mark.parametrize("parte", CITAS_DE_L13)
+@pytest.mark.parametrize("cita", ["> Pendiente de Carina.", "Un texto sin citar."])
+def test_cita_de_carina_invalida_rechazada(parte: str, cita: str) -> None:
+    aprendizajes = leer(APRENDIZAJES)
+    seccion = leer_seccion(aprendizajes, L13)
+    sin_cita = reemplazar(seccion, leer_parte(seccion, parte), cita)
+
+    assert buscar_problemas_de_l13(reemplazar(aprendizajes, seccion, sin_cita)) == [
+        f"Falta en L13: {parte}"
+    ]

@@ -47,6 +47,7 @@ Todos los datos son simulados.
 | How style is checked | `uv run --locked ruff check .` y `npm --prefix frontend run lint` |
 | How frontend types are checked | `npm --prefix frontend run typecheck` |
 | How the frontend is built | `npm --prefix frontend run build` |
+| How repository security is checked | En GitHub: Gitleaks y CodeQL (`.github/workflows/seguridad.yml`, `.gitleaks.toml`), Dependabot (`.github/dependabot.yml`), Secret Scanning y Push Protection |
 | What a skipped test owes | Motivo documentado |
 
 Configurar y verificar la medición de cobertura antes

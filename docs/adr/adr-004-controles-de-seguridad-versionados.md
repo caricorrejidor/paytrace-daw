@@ -36,7 +36,7 @@ Se eligió la segunda opción. También se decidió:
 - Una huella nueva que se parezca a una credencial, también la de una versión nueva de `api.ts`, hace fallar el
   control y pide una decisión.
 - CodeQL puede avisar sobre scripts de DAW que este proyecto no modifica. Cada aviso se evalúa por separado.
-- CodeQL no analiza shell: los hooks de `.claude/` y `.daw/` quedaron sin cubrir. Gitleaks no revisa los mensajes
+- CodeQL no analiza shell: los hooks de `.claude/` quedaron sin cubrir. Gitleaks no revisa los mensajes
   de commit. GitHub apaga la corrida semanal tras 60 días sin actividad.
 - El análisis de los propios workflows quedó fuera, porque la consigna
   pide Python y JavaScript/TypeScript.

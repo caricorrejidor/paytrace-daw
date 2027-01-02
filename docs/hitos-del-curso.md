@@ -1,7 +1,7 @@
 # Hitos del curso
 
 Dónde está el código de cada módulo del AI-First Builders Lab 2026 de MUG y cómo se versiona PayTrace. Lo
-redactó la IA a partir de los repositorios, el 2027-01-01. No se reconstruyó ninguna versión histórica.
+redactó la IA a partir de los repositorios, el 2027-01-02. No se reconstruyó ninguna versión histórica.
 
 ## Módulos
 
@@ -19,7 +19,7 @@ La columna **Certeza** separa lo que consta en los repositorios de lo que falta 
 | M4 | `paytrace-sdd` | [`687cf9e`](https://github.com/caricorrejidor/paytrace-sdd/commit/687cf9e55a1de7919edbbb68a5f535cdc189dc25) o [`68a84b2`](https://github.com/caricorrejidor/paytrace-sdd/commit/68a84b24aa61e6445a5cc0b24667af8e6a11a9a3) | 2026-11-23 o 2026-12-27 | El primer commit del repositorio dice "inicializar repo M4" | **Pendiente de confirmación** |
 | M5 | `daw-mini`, privado | `3923bc6288ab76b008f83c55bd6f3f55fe578030` | 2026-12-24 | El README dice que es el repo de práctica del Módulo 5 | Módulo confirmado. El commit está en la rama del ejercicio, con su Pull Request abierto: no se integró en `main` |
 | M6 | `paytrace-daw` | [`abed280`](https://github.com/caricorrejidor/paytrace-daw/commit/abed280d86c9944e51c8d577f5b8bb36e7762291) | 2026-12-30 | [Release `v0.1.0`](https://github.com/caricorrejidor/paytrace-daw/releases/tag/v0.1.0), "Entrega M6" | Confirmado |
-| M7 | `paytrace-daw` | [`a24cddc`](https://github.com/caricorrejidor/paytrace-daw/commit/a24cddc2f6ce58052b39db7c40170026fb3e213c) | 2027-01-01 | [PR #8](https://github.com/caricorrejidor/paytrace-daw/pull/8), con las cinco reflexiones | Confirmado como cierre original. El M7 está **incompleto**: falta L13 |
+| M7 | `paytrace-daw` | [`a24cddc`](https://github.com/caricorrejidor/paytrace-daw/commit/a24cddc2f6ce58052b39db7c40170026fb3e213c) | 2027-01-01 | [PR #8](https://github.com/caricorrejidor/paytrace-daw/pull/8), con las cinco reflexiones | Confirmado como cierre original. El M7 está **incompleto** hasta integrar FEAT-005, el ticket de L13 |
 
 El repositorio del M5 es privado, así que su commit no tiene enlace.
 
@@ -44,10 +44,10 @@ Hay dos series de tags, para no mezclar el avance del curso con el del producto:
 
 Un tag publicado no se mueve ni se reutiliza.
 
-| Tag | Serie | Qué marca | Estado al 2027-01-01 |
+| Tag | Serie | Qué marca | Estado al 2027-01-02 |
 |---|---|---|---|
 | `v0.1.0` | Producto | Entrega del M6, en `abed280` | Publicado. Se conserva sin cambios |
-| `curso-m7-base` | Curso | Cierre original del M7, en `a24cddc`, antes de L13 y de Docker | Reservado. Todavía no existe |
+| `curso-m7-base` | Curso | Cierre original del M7, en `a24cddc`, antes de L13 y de Docker | Publicado, con su [release](https://github.com/caricorrejidor/paytrace-daw/releases/tag/curso-m7-base) |
 | `curso-m7` | Curso | M7 completo, con L13 y el resumen integrador | Reservado. Todavía no existe |
 | `v0.2.0` | Producto | Versión distribuible con Docker | Reservado. Todavía no existe |
 

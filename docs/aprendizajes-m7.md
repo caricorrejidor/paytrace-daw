@@ -254,13 +254,116 @@ cambia documentación.
 > confiables. La IA puede asistir en el análisis, pero la responsabilidad de evaluar los riesgos y autorizar la
 > integración sigue siendo humana. Reconozco que mi revisión tampoco reemplaza una revisión humana independiente.
 
+## L13 — Seguridad del repositorio
+
+**Predicción de Carina, anterior a la implementación**, del 2026-12-30:
+
+> Los riesgos que detecto son la publicación accidental de secretos, vulnerabilidades en dependencias y
+> problemas de seguridad en código generado por IA. Ya comprobamos en M6 que Gitleaks no encontró secretos,
+> pero eso no garantiza que el código sea seguro ni protege automáticamente las futuras modificaciones. Espero
+> incorporar controles preventivos y análisis automatizados en cada PR.
+
+**Configuración de GitHub**, consultada con la API el 2027-01-02, antes (03:13 UTC) y después (04:04 UTC) del cambio:
+
+| Control | Antes | Después |
+|---|---|---|
+| Secret Scanning | Desactivado | Activo |
+| Push Protection | Desactivada | Activa |
+| Alertas de Dependabot | Desactivadas | Activas |
+| Correcciones de seguridad de Dependabot | Desactivadas | Activas |
+| Acciones fijadas por SHA | No exigidas | Exigidas |
+
+Al escribir esta sección, la regla de `main` exige los cinco checks de L5. Falta sumar los tres de seguridad y
+el bloqueo por alertas altas o críticas de CodeQL. Se agregan cuando los checks estén en verde en el Pull Request
+de FEAT-005, y el resultado se registra en un comentario de ese Pull Request.
+
+Los controles versionados están en [`seguridad.yml`](../.github/workflows/seguridad.yml),
+[`dependabot.yml`](../.github/dependabot.yml) y [`.gitleaks.toml`](../.gitleaks.toml). El motivo de cada decisión
+está en el [ADR-004](adr/adr-004-controles-de-seguridad-versionados.md).
+
+**Evidencia de los controles**
+
+1. Push Protection, el 2027-01-02T04:05:55Z. Se intentó subir un token clásico de GitHub ficticio, aleatorio y sin
+   cuenta asociada, desde un clon temporal a la rama `prueba/push-protection`. GitHub lo rechazó. Fragmento de
+   la respuesta:
+
+   ```text
+   remote: error: GH013: Repository rule violations found for refs/heads/prueba/push-protection.
+   remote:     - Push cannot contain secrets
+   remote:       —— GitHub Personal Access Token ——————————————————————
+   ```
+
+   La rama no se creó. No se usó la opción de saltear el bloqueo y el clon se borró.
+2. Gitleaks, en el equipo y con los mismos pasos del workflow, el 2027-01-02 a las 04:20 UTC. Revisó 210 commits:
+   todas las ramas del equipo, hasta `8a9523f`. Con la excepción de tres huellas conocidas hubo 0 hallazgos. Sin
+   ella, 14 avisos, y todos son esas huellas.
+3. Autoprueba de Gitleaks, en el equipo: los nueve casos dieron lo esperado. Dos ponen un token ficticio dentro
+   de un recibo de DAW, y los detectó.
+4. CodeQL 2.27.7, en el equipo: 0 alertas en el código de PayTrace y 12 altas en scripts de `.daw/`. Las 12 avisan de
+   posibles datos sensibles escritos en la salida o en archivos. Un agente de seguridad independiente las clasificó
+   como falsas: el dato que llega a la salida es el nombre de la variable que guarda la credencial, no su valor. Al
+   escribir esta sección no se descartó ninguna ni se modificó DAW. La decisión es de Carina y se registra en el
+   Pull Request.
+5. Dependencias, con `pip-audit` y `npm audit`: 0 vulnerabilidades conocidas.
+
+Al escribir esta sección, las corridas de Gitleaks y de CodeQL en GitHub todavía no se observaron. Su resultado
+queda en el comentario del Pull Request de FEAT-005. Dependabot se observa recién después del merge.
+
+**Predicción y resultado**
+
+| Predicción | Resultado |
+|---|---|
+| Publicación accidental de secretos | Comprobado en GitHub: rechazó un push con un token ficticio |
+| Vulnerabilidades en dependencias | Las alertas están activas. Hoy no hay vulnerabilidades conocidas, así que no se observó ninguna alerta |
+| Problemas de seguridad en código generado por IA | CodeQL se probó en el equipo: 0 alertas en PayTrace y 12 en DAW, clasificadas como falsas |
+| Que Gitleaks no encuentre secretos no alcanza | Confirmado: la búsqueda podía quedar en verde sin leer el historial |
+| Controles preventivos y análisis en cada Pull Request | Push Protection está activa. Al escribir esta sección, el workflow se probó en el equipo; su resultado en GitHub queda en el comentario del Pull Request de FEAT-005 |
+
+**Limitaciones de los controles**
+- **CodeQL:** no analiza shell, así que los hooks de `.claude/` quedan sin cubrir.
+- **Gitleaks:** no revisa los mensajes de commit. Si el check Secretos falla, el registro no dice en qué archivo: hay
+  que repetir la búsqueda en el equipo.
+- **Avisos de más:** una versión nueva de `frontend/src/api.ts` hace fallar el check hasta sumar su huella. Un
+  conflicto de merge en un recibo con una huella conocida también puede hacerlo fallar. Seguiría fallando hasta
+  ajustar la excepción, porque el merge queda en el historial.
+- **Versiones a mano:** Dependabot no actualiza las de uv, Node ni Gitleaks en los workflows.
+- **CodeQL en dos partes:** una versión mayor llegaría en dos Pull Requests. Ninguno pasaría los checks por separado:
+  hay que unirlos a mano.
+- **Ocultamiento en DAW:** reconoce solo dos credenciales de su configuración. Un secreto escrito en un título o en una
+  revisión dependería de Push Protection y de Gitleaks.
+- **Push Protection:** alguien con permiso de escritura puede saltearla si indica un motivo.
+- **Corrida semanal:** GitHub la apaga tras 60 días sin actividad en el repositorio.
+
+**Borrador de mini-review técnico**, redactado por la IA
+- Cada control mira un momento distinto: Push Protection, antes de que el secreto llegue a GitHub; Gitleaks y
+  CodeQL, en el Pull Request; Dependabot, cuando aparece una versión o una vulnerabilidad nueva.
+- Un control en verde puede no haber controlado nada. Una revisión encontró que la búsqueda de Gitleaks terminaba
+  bien aunque Git fallara al leer el historial. Se corrigió antes de integrar.
+- Por eso el check Secretos se prueba a sí mismo: antes de buscar, comprueba que detecta secretos ficticios.
+- La excepción de Gitleaks abarca tres huellas exactas en dos tipos de recibo, no los archivos completos.
+- Un aviso no es una vulnerabilidad confirmada, y tampoco se descarta sin analizarlo.
+
+**Reflexión de Carina:**
+
+> Aprendí que incorporar controles de seguridad no garantiza por sí solo que el repositorio esté protegido.
+> También es necesario verificar que estos controles realmente funcionen y cubran aquello que deben analizar.
+>
+> Un ejemplo fue descubrir que Gitleaks podía dar un resultado exitoso sin revisar todo el historial del
+> repositorio.
+>
+> También entendí que la seguridad necesita diferentes capas: prevención antes del push, análisis estático,
+> detección de secretos y control de dependencias.
+>
+> La IA puede detectar y analizar vulnerabilidades, pero la decisión de aceptar riesgos, descartar alertas o
+> autorizar una integración debe seguir siendo humana.
+
 ## Resumen integrador del M7
 
 Este resumen lo redactó la IA a partir de los registros del proyecto. No es una reflexión de Carina: las
-suyas están en cada lección. Abarca L3, L5, L7, L9 y L11.
+suyas están en cada lección. Abarca L3, L5, L7, L9, L11 y L13.
 
-**L13, seguridad del repositorio, está pendiente.** Tendrá su propio ticket, y el M7 no está completo hasta
-integrarlo. El código de cada módulo está en [hitos del curso](hitos-del-curso.md).
+**El M7 no está completo hasta integrar FEAT-005**, el ticket de L13. El código de cada módulo está en
+[hitos del curso](hitos-del-curso.md).
 
 ### 1. Pull Requests y trazabilidad
 
@@ -282,6 +385,8 @@ integrarlo. El código de cada módulo está en [hitos del curso](hitos-del-curs
 - El CI avisa; la regla de `main` impide integrar. El
   [ruleset](https://github.com/caricorrejidor/paytrace-daw/rules/30885055) exige Pull Request y los cinco checks,
   sin excepciones.
+- Al escribir este resumen, la regla todavía no exige los tres checks de seguridad. El cambio queda registrado en el
+  comentario del Pull Request de FEAT-005, como explica la [sección L13](#l13--seguridad-del-repositorio).
 - La protección evita errores, no un cambio deliberado: quien administra el repositorio puede editar la regla.
 
 ### 4. Code review asistido por IA
@@ -301,14 +406,19 @@ integrarlo. El código de cada módulo está en [hitos del curso](hitos-del-curs
 
 ### 6. Seguridad del código generado
 
-- Los seis tickets, de FEAT-001 a FEAT-004, FIX-001 y FIX-002, tienen su modelo de amenazas y su análisis de
-  seguridad en [`docs/daw/security/`](daw/security/). Ninguno terminó con vulnerabilidades abiertas.
+- Los siete tickets integrados, de FEAT-001 a FEAT-004 y de FIX-001 a FIX-003, tienen su modelo de amenazas y su
+  análisis de seguridad en [`docs/daw/security/`](daw/security/). Ninguno terminó con vulnerabilidades abiertas.
 - Esos análisis combinan herramientas y lectura de la IA. DAW comprueba que el informe esté completo, no que
   acierte.
 - Un aviso también se verifica: los de Gitleaks en FEAT-004 eran huellas de archivos, no credenciales, como
   explica su [informe](daw/security/sast-FEAT-004.md).
-- Estos controles se corrieron en cada ticket, no en GitHub. Automatizarlos es parte de L13, como anticipó la
+- En esos siete tickets los controles se corrieron en el equipo. FEAT-005 los lleva a GitHub, como anticipó la
   [propuesta de FEAT-003](../openspec/changes/feat-003-ci-github-actions/proposal.md).
+- GitHub rechazó un push con un token ficticio, como muestra la [sección L13](#l13--seguridad-del-repositorio). Al
+  escribir este resumen, las corridas de Gitleaks y CodeQL en GitHub todavía no se observaron: su resultado queda
+  en el comentario del Pull Request de FEAT-005.
+- CodeQL encontró 12 alertas altas en scripts de DAW, en una corrida local. Un análisis independiente las clasificó
+  como falsas, y descartarlas es decisión de Carina.
 
 ### 7. Harness Engineering y confiabilidad de las evidencias
 
