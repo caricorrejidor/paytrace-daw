@@ -32,7 +32,7 @@ Todos los datos son simulados.
 | Frontend test runner | Vitest + Testing Library |
 | Frontend linter | Oxlint |
 | Frontend package manager | npm |
-| Deployment | Docker Compose (por implementar) |
+| Deployment | Docker Compose, con `docker compose up --build`. Publicación manual en GHCR, todavía sin usar (`.github/workflows/publicar.yml`) |
 
 ## Testing
 
@@ -47,6 +47,7 @@ Todos los datos son simulados.
 | How style is checked | `uv run --locked ruff check .` y `npm --prefix frontend run lint` |
 | How frontend types are checked | `npm --prefix frontend run typecheck` |
 | How the frontend is built | `npm --prefix frontend run build` |
+| How the container is checked | `python3 scripts/probar_contenedor.py`, con Docker iniciado y el puerto 8000 libre |
 | How repository security is checked | En GitHub: Gitleaks y CodeQL (`.github/workflows/seguridad.yml`, `.gitleaks.toml`), Dependabot (`.github/dependabot.yml`), Secret Scanning y Push Protection |
 | What a skipped test owes | Motivo documentado |
 

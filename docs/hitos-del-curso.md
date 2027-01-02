@@ -19,7 +19,7 @@ La columna **Certeza** separa lo que consta en los repositorios de lo que falta 
 | M4 | `paytrace-sdd` | [`687cf9e`](https://github.com/caricorrejidor/paytrace-sdd/commit/687cf9e55a1de7919edbbb68a5f535cdc189dc25) o [`68a84b2`](https://github.com/caricorrejidor/paytrace-sdd/commit/68a84b24aa61e6445a5cc0b24667af8e6a11a9a3) | 2026-11-23 o 2026-12-27 | El primer commit del repositorio dice "inicializar repo M4" | **Pendiente de confirmación** |
 | M5 | `daw-mini`, privado | `3923bc6288ab76b008f83c55bd6f3f55fe578030` | 2026-12-24 | El README dice que es el repo de práctica del Módulo 5 | Módulo confirmado. El commit está en la rama del ejercicio, con su Pull Request abierto: no se integró en `main` |
 | M6 | `paytrace-daw` | [`abed280`](https://github.com/caricorrejidor/paytrace-daw/commit/abed280d86c9944e51c8d577f5b8bb36e7762291) | 2026-12-30 | [Release `v0.1.0`](https://github.com/caricorrejidor/paytrace-daw/releases/tag/v0.1.0), "Entrega M6" | Confirmado |
-| M7 | `paytrace-daw` | [`a24cddc`](https://github.com/caricorrejidor/paytrace-daw/commit/a24cddc2f6ce58052b39db7c40170026fb3e213c) | 2027-01-01 | [PR #8](https://github.com/caricorrejidor/paytrace-daw/pull/8), con las cinco reflexiones | Confirmado como cierre original. El M7 está **incompleto** hasta integrar FEAT-005, el ticket de L13 |
+| M7 | `paytrace-daw` | [`8f751a3`](https://github.com/caricorrejidor/paytrace-daw/commit/8f751a3eb5c27457b449d8996f24a589ac0b748b) | 2027-01-02 | [Release `curso-m7`](https://github.com/caricorrejidor/paytrace-daw/releases/tag/curso-m7), "Módulo 7 completo", con L13 ([PR #10](https://github.com/caricorrejidor/paytrace-daw/pull/10)). El cierre original, sin L13, es [`a24cddc`](https://github.com/caricorrejidor/paytrace-daw/commit/a24cddc2f6ce58052b39db7c40170026fb3e213c) ([PR #8](https://github.com/caricorrejidor/paytrace-daw/pull/8)) | Confirmado |
 
 El repositorio del M5 es privado, así que su commit no tiene enlace.
 
@@ -31,7 +31,7 @@ El repositorio del M5 es privado, así que su commit no tiene enlace.
 | Requisitos, diseño, seguridad y verificación | [`docs/daw/`](daw/) y [`openspec/`](../openspec/) |
 | Registros de cada ticket | [`daw/tickets/`](../daw/tickets/) |
 | Pull Requests del M6 | [#1](https://github.com/caricorrejidor/paytrace-daw/pull/1), [#2](https://github.com/caricorrejidor/paytrace-daw/pull/2), [#3](https://github.com/caricorrejidor/paytrace-daw/pull/3), [#4](https://github.com/caricorrejidor/paytrace-daw/pull/4) y [#5](https://github.com/caricorrejidor/paytrace-daw/pull/5) |
-| Pull Requests del M7, hasta su cierre original | [#6](https://github.com/caricorrejidor/paytrace-daw/pull/6), [#7](https://github.com/caricorrejidor/paytrace-daw/pull/7) y [#8](https://github.com/caricorrejidor/paytrace-daw/pull/8) |
+| Pull Requests del M7 | [#6](https://github.com/caricorrejidor/paytrace-daw/pull/6), [#7](https://github.com/caricorrejidor/paytrace-daw/pull/7) y [#8](https://github.com/caricorrejidor/paytrace-daw/pull/8), hasta su cierre original. [#9](https://github.com/caricorrejidor/paytrace-daw/pull/9) y [#10](https://github.com/caricorrejidor/paytrace-daw/pull/10), hasta completarlo |
 | Hallazgos y pendientes | [Mejoras futuras](mejoras-futuras.md) y [comentario del PR #8](https://github.com/caricorrejidor/paytrace-daw/pull/8#issuecomment-8288679525) |
 | Cómo ejecutar PayTrace | El [`README.md`](../README.md) de cada versión |
 
@@ -48,19 +48,19 @@ Un tag publicado no se mueve ni se reutiliza.
 |---|---|---|---|
 | `v0.1.0` | Producto | Entrega del M6, en `abed280` | Publicado. Se conserva sin cambios |
 | `curso-m7-base` | Curso | Cierre original del M7, en `a24cddc`, antes de L13 y de Docker | Publicado, con su [release](https://github.com/caricorrejidor/paytrace-daw/releases/tag/curso-m7-base) |
-| `curso-m7` | Curso | M7 completo, con L13 y el resumen integrador | Reservado. Todavía no existe |
+| `curso-m7` | Curso | M7 completo, en `8f751a3`, con L13 y el resumen integrador | Publicado, con su [release](https://github.com/caricorrejidor/paytrace-daw/releases/tag/curso-m7) |
 | `v0.2.0` | Producto | Versión distribuible con Docker | Reservado. Todavía no existe |
 
 Carina definió estos cuatro tags. Cada uno se crea solo cuando lo autoriza.
 
 ## Cómo recuperar un hito
 
-Con el commit de la tabla de módulos. Por ejemplo, el cierre original del M7:
+Con el commit de la tabla de módulos. Por ejemplo, el M7 completo:
 
 ```bash
 git clone https://github.com/caricorrejidor/paytrace-daw.git
 cd paytrace-daw
-git checkout a24cddc2f6ce58052b39db7c40170026fb3e213c
+git checkout 8f751a3eb5c27457b449d8996f24a589ac0b748b
 ```
 
 Después, seguí el `README.md` de esa versión. Para volver a la actual: `git checkout main`.

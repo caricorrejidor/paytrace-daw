@@ -6,7 +6,20 @@ ves su trace en orden cronológico y pedís un diagnóstico que cita los eventos
 **Todos los datos son simulados.** No hay personas ni operaciones reales, y la aplicación no se
 conecta a bancos ni a proveedores.
 
+## Descargar
+
+```bash
+git clone https://github.com/caricorrejidor/paytrace-daw.git
+cd paytrace-daw
+```
+
+Esa carpeta es la raíz del proyecto. Hay dos formas de iniciar PayTrace: [con Node.js y uv](#iniciar) o
+[con Docker](#iniciar-con-docker).
+
 ## Requisitos previos
+
+Para iniciar con Docker alcanza con Docker e internet la primera vez. Para iniciar con Node.js y uv, o para
+correr los tests, necesitás:
 
 - [uv](https://docs.astral.sh/uv/). Si no tenés Python 3.12, uv lo descarga.
 - [Node.js](https://nodejs.org/) 22 (desde 22.22.2), 24 (desde 24.15) o 26 en adelante. Incluye npm.
@@ -24,6 +37,28 @@ El comando instala las dependencias, compila la pantalla e inicia el servidor. C
 muestre `Uvicorn running on http://127.0.0.1:8000`, abrí <http://127.0.0.1:8000>.
 
 Para detener la aplicación, presioná `Ctrl+C` en esa terminal.
+
+## Iniciar con Docker
+
+1. Instalá [Docker](https://docs.docker.com/get-started/get-docker/) e inicialo. Si usás una terminal de WSL,
+   activá también la integración de Docker Desktop con tu distribución.
+2. Desde la raíz del proyecto, construí la imagen e iniciá PayTrace:
+
+   ```bash
+   docker compose up --build
+   ```
+
+   La primera vez tarda unos minutos.
+3. Cuando la terminal muestre `Uvicorn running on`, abrí <http://127.0.0.1:8000>. La terminal muestra otra
+   dirección, `0.0.0.0`, que es la interna del contenedor. Solo se puede abrir desde tu equipo.
+4. Para ver el estado, corré `docker compose ps` en otra terminal. Cuando PayTrace responde, dice `healthy`.
+5. Para detenerlo, presioná `Ctrl+C`. Después, borrá el contenedor:
+
+   ```bash
+   docker compose down
+   ```
+
+La imagen se prueba en `linux/amd64`. En un equipo ARM, como una Mac con chip de Apple, no se probó.
 
 ## Bandeja de investigación
 
@@ -95,13 +130,17 @@ Los otros tres son de seguridad y corren en GitHub, también una vez por semana.
 ## Problemas frecuentes
 
 - **`address already in use`:** otro programa usa el puerto 8000. Puede ser otra copia de PayTrace;
-  detenela y volvé a iniciar.
+  detenela y volvé a iniciar. Con Docker, el mensaje puede ser `port is already allocated`.
+- **`Cannot connect to the Docker daemon`:** Docker no está iniciado. Abrí Docker Desktop y esperá a que
+  termine de iniciar. En Linux sin Docker Desktop, corré `sudo systemctl start docker`.
+- **Docker muestra una versión anterior de PayTrace:** iniciá con `docker compose up --build`, que vuelve a
+  construir la imagen.
 - **`Unsupported engine` o errores al compilar:** revisá la versión con `node --version` y
   comparala con los requisitos previos.
 - **Errores de red al iniciar:** la primera vez hace falta internet. Después se usan las copias
   guardadas de las dependencias, mientras no las borres.
-- **La página da 404:** la pantalla no está compilada. Iniciá con el comando de este README y no con
-  `uvicorn` directamente.
+- **La página da 404:** la pantalla no está compilada. Iniciá con `npm --prefix frontend start` y no con `uvicorn`
+  directamente.
 
 ## Estructura
 
@@ -109,11 +148,16 @@ Los otros tres son de seguridad y corren en GitHub, también una vez por semana.
 app/        API, diagnóstico, dominio y datos simulados (Python)
 frontend/   Pantalla (React, TypeScript y Vite)
 tests/      Tests de Python
-scripts/    Comando que corre todos los tests
-.github/    Controles de cada Pull Request
+scripts/    Comando que corre todos los tests y prueba del contenedor
+.github/    Controles de cada Pull Request y publicación manual de la imagen
 docs/       Decisiones, especificaciones y reportes
 openspec/   Requisitos de cada cambio
 ```
+
+## Licencia
+
+El código propio de PayTrace tiene [licencia MIT](LICENSE). Los componentes de terceros conservan las suyas, que
+están en [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## Tipografías
 

@@ -56,6 +56,7 @@ Pendientes que no entraron en su ticket. Ninguno tiene fecha asignada.
 | FEAT-005, spec | Corregir en DAW el falso positivo de F-SPEC-08: marcó un cuadro documental de la spec como si fuera una base de datos | Se reescribió la frase y la spec pasó, sin modificar los controles de DAW | Carina |
 | FEAT-005, Gitleaks | Gestionar las huellas legítimas de los recibos de DAW sin debilitar Gitleaks. Hoy cada versión nueva de `frontend/src/api.ts` pide sumar su huella en `.gitleaks.toml` | La excepción se limitó a las tres huellas conocidas, en sus rutas | Carina |
 | FEAT-005, Dependabot | Agrupar las versiones mayores de CodeQL. Hoy `init` y `analyze` llegarían en dos Pull Requests, que hay que unir a mano | Las versiones menores y de corrección ya van agrupadas. Cambiarlo exigía modificar la spec aprobada | Claude, por delegación |
+| FEAT-005, seguridad | Ocultar en DAW cualquier credencial. Hoy solo oculta `DAW_GITHUB_TOKEN` y `DAW_AZURE_TOKEN`: otro secreto escrito en un título, un motivo o una revisión quedaría en sus registros. Ver `docs/daw/security/sast-FEAT-005.md` | Riesgo medio, sin corregir. No se encontró ningún caso y el proceso no permite modificar `.daw/`. Mientras tanto, Push Protection y Gitleaks pueden detectar los formatos que conocen | Carina |
 
 A7 y A8 vienen de la [tercera revisión técnica](https://github.com/caricorrejidor/paytrace-daw/pull/7#pullrequestreview-6580075193) del Pull Request #7.
 

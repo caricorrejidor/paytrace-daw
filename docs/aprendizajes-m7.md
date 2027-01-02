@@ -273,9 +273,8 @@ cambia documentación.
 | Correcciones de seguridad de Dependabot | Desactivadas | Activas |
 | Acciones fijadas por SHA | No exigidas | Exigidas |
 
-Al escribir esta sección, la regla de `main` exige los cinco checks de L5. Falta sumar los tres de seguridad y
-el bloqueo por alertas altas o críticas de CodeQL. Se agregan cuando los checks estén en verde en el Pull Request
-de FEAT-005, y el resultado se registra en un comentario de ese Pull Request.
+La regla de `main` sumó los tres checks de seguridad a los cinco de L5 y bloquea las alertas altas o críticas de
+CodeQL. El cambio está en un [comentario del PR #10](https://github.com/caricorrejidor/paytrace-daw/pull/10#issuecomment-8298955045).
 
 Los controles versionados están en [`seguridad.yml`](../.github/workflows/seguridad.yml),
 [`dependabot.yml`](../.github/dependabot.yml) y [`.gitleaks.toml`](../.gitleaks.toml). El motivo de cada decisión
@@ -301,13 +300,15 @@ está en el [ADR-004](adr/adr-004-controles-de-seguridad-versionados.md).
    de un recibo de DAW, y los detectó.
 4. CodeQL 2.27.7, en el equipo: 0 alertas en el código de PayTrace y 12 altas en scripts de `.daw/`. Las 12 avisan de
    posibles datos sensibles escritos en la salida o en archivos. Un agente de seguridad independiente las clasificó
-   como falsas: el dato que llega a la salida es el nombre de la variable que guarda la credencial, no su valor. Al
-   escribir esta sección no se descartó ninguna ni se modificó DAW. La decisión es de Carina y se registra en el
-   Pull Request.
+   como falsas: el dato que llega a la salida es el nombre de la variable que guarda la credencial, no su valor.
+   GitHub mostró las mismas 12 al analizar `main`. Carina autorizó descartar solo esas, y la justificación de cada
+   una está en el [cierre del PR #10](https://github.com/caricorrejidor/paytrace-daw/pull/10#issuecomment-8299104117). DAW no se modificó.
 5. Dependencias, con `pip-audit` y `npm audit`: 0 vulnerabilidades conocidas.
 
-Al escribir esta sección, las corridas de Gitleaks y de CodeQL en GitHub todavía no se observaron. Su resultado
-queda en el comentario del Pull Request de FEAT-005. Dependabot se observa recién después del merge.
+En el [PR #10](https://github.com/caricorrejidor/paytrace-daw/pull/10), los ocho checks terminaron en verde: Gitleaks revisó 217 commits sin hallazgos y CodeQL
+dio 0 alertas en las líneas que cambiaban. Después del merge, Dependabot revisó las dependencias y ninguna
+necesitaba actualizarse. Todavía no se lo vio proponer un cambio, y tampoco se provocó una falla para ver el bloqueo
+por alertas.
 
 **Predicción y resultado**
 
@@ -315,9 +316,9 @@ queda en el comentario del Pull Request de FEAT-005. Dependabot se observa reci�
 |---|---|
 | Publicación accidental de secretos | Comprobado en GitHub: rechazó un push con un token ficticio |
 | Vulnerabilidades en dependencias | Las alertas están activas. Hoy no hay vulnerabilidades conocidas, así que no se observó ninguna alerta |
-| Problemas de seguridad en código generado por IA | CodeQL se probó en el equipo: 0 alertas en PayTrace y 12 en DAW, clasificadas como falsas |
+| Problemas de seguridad en código generado por IA | Comprobado en el equipo y en GitHub: 0 alertas en PayTrace y 12 en DAW, clasificadas como falsas y descartadas con autorización de Carina |
 | Que Gitleaks no encuentre secretos no alcanza | Confirmado: la búsqueda podía quedar en verde sin leer el historial |
-| Controles preventivos y análisis en cada Pull Request | Push Protection está activa. Al escribir esta sección, el workflow se probó en el equipo; su resultado en GitHub queda en el comentario del Pull Request de FEAT-005 |
+| Controles preventivos y análisis en cada Pull Request | Comprobado en GitHub: Push Protection está activa y los tres checks de seguridad corrieron en el PR #10 |
 
 **Limitaciones de los controles**
 - **CodeQL:** no analiza shell, así que los hooks de `.claude/` quedan sin cubrir.
@@ -362,8 +363,8 @@ queda en el comentario del Pull Request de FEAT-005. Dependabot se observa reci�
 Este resumen lo redactó la IA a partir de los registros del proyecto. No es una reflexión de Carina: las
 suyas están en cada lección. Abarca L3, L5, L7, L9, L11 y L13.
 
-**El M7 no está completo hasta integrar FEAT-005**, el ticket de L13. El código de cada módulo está en
-[hitos del curso](hitos-del-curso.md).
+**El M7 está completo** desde que se integró FEAT-005, el ticket de L13, en el [PR #10](https://github.com/caricorrejidor/paytrace-daw/pull/10). El código de cada
+módulo está en [hitos del curso](hitos-del-curso.md).
 
 ### 1. Pull Requests y trazabilidad
 
@@ -383,10 +384,10 @@ suyas están en cada lección. Abarca L3, L5, L7, L9, L11 y L13.
 ### 3. Protección de ramas
 
 - El CI avisa; la regla de `main` impide integrar. El
-  [ruleset](https://github.com/caricorrejidor/paytrace-daw/rules/30885055) exige Pull Request y los cinco checks,
-  sin excepciones.
-- Al escribir este resumen, la regla todavía no exige los tres checks de seguridad. El cambio queda registrado en el
-  comentario del Pull Request de FEAT-005, como explica la [sección L13](#l13--seguridad-del-repositorio).
+  [ruleset](https://github.com/caricorrejidor/paytrace-daw/rules/30885055) exige Pull Request y checks, sin excepciones.
+  Al cerrar el M7 eran ocho: cinco del CI y tres de seguridad.
+- También bloquea las alertas altas o críticas de CodeQL, como explica la
+  [sección L13](#l13--seguridad-del-repositorio).
 - La protección evita errores, no un cambio deliberado: quien administra el repositorio puede editar la regla.
 
 ### 4. Code review asistido por IA
@@ -406,7 +407,7 @@ suyas están en cada lección. Abarca L3, L5, L7, L9, L11 y L13.
 
 ### 6. Seguridad del código generado
 
-- Los siete tickets integrados, de FEAT-001 a FEAT-004 y de FIX-001 a FIX-003, tienen su modelo de amenazas y su
+- Los siete tickets anteriores a FEAT-005, de FEAT-001 a FEAT-004 y de FIX-001 a FIX-003, tienen su modelo de amenazas y su
   análisis de seguridad en [`docs/daw/security/`](daw/security/). Ninguno terminó con vulnerabilidades abiertas.
 - Esos análisis combinan herramientas y lectura de la IA. DAW comprueba que el informe esté completo, no que
   acierte.
@@ -414,11 +415,10 @@ suyas están en cada lección. Abarca L3, L5, L7, L9, L11 y L13.
   explica su [informe](daw/security/sast-FEAT-004.md).
 - En esos siete tickets los controles se corrieron en el equipo. FEAT-005 los lleva a GitHub, como anticipó la
   [propuesta de FEAT-003](../openspec/changes/feat-003-ci-github-actions/proposal.md).
-- GitHub rechazó un push con un token ficticio, como muestra la [sección L13](#l13--seguridad-del-repositorio). Al
-  escribir este resumen, las corridas de Gitleaks y CodeQL en GitHub todavía no se observaron: su resultado queda
-  en el comentario del Pull Request de FEAT-005.
-- CodeQL encontró 12 alertas altas en scripts de DAW, en una corrida local. Un análisis independiente las clasificó
-  como falsas, y descartarlas es decisión de Carina.
+- GitHub rechazó un push con un token ficticio, como muestra la [sección L13](#l13--seguridad-del-repositorio). En
+  el PR #10, Gitleaks y CodeQL corrieron en GitHub y terminaron en verde.
+- CodeQL encontró 12 alertas altas en scripts de DAW. Un análisis independiente las clasificó como falsas, y Carina
+  autorizó descartarlas, como consta en el [cierre del PR #10](https://github.com/caricorrejidor/paytrace-daw/pull/10#issuecomment-8299104117).
 
 ### 7. Harness Engineering y confiabilidad de las evidencias
 

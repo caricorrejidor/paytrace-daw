@@ -1,9 +1,11 @@
-"""Comprueba los aprendizajes del M7, los hitos y los controles del README, sin usar la red.
+"""Comprueba los documentos del M7, los hitos, el README y la versión, sin usar la red.
 
 Exige lo mínimo: se pueden agregar temas, módulos y enlaces sin cambiar estos tests.
 """
 
+import json
 import re
+import tomllib
 from pathlib import Path
 from urllib.parse import unquote
 
@@ -47,8 +49,18 @@ DATOS_DEL_BLOQUEO = [
     "Push cannot contain secrets",
     "La rama no se creó",
 ]
-TAG = "curso-m7-base"
-RELEASE = f"https://github.com/caricorrejidor/paytrace-daw/releases/tag/{TAG}"
+TAGS_PUBLICADOS = ["curso-m7-base", "curso-m7"]
+RELEASES = "https://github.com/caricorrejidor/paytrace-daw/releases/tag/"
+CIERRE_DEL_M7 = "8f751a3"
+MEJORAS = RAIZ / "docs" / "mejoras-futuras.md"
+RIESGO_DE_DAW = ["DAW_GITHUB_TOKEN", "DAW_AZURE_TOKEN", "Riesgo medio", "sin corregir"]
+DOCKER = "## Iniciar con Docker"
+PASOS_DE_DOCKER = {
+    "instalar": "https://docs.docker.com/get-started/get-docker/",
+    "iniciar": "docker compose up --build",
+    "abrir": "http://127.0.0.1:8000",
+    "detener": "docker compose down",
+}
 CONTROLES = "## Controles de cada Pull Request"
 # Un módulo ficticio, para no chocar con los que se agreguen de verdad.
 FICTICIO = "M99"
@@ -122,12 +134,70 @@ def buscar_problemas_del_bloqueo(texto: str) -> list[str]:
     return problemas
 
 
-def buscar_problemas_del_tag(texto: str) -> list[str]:
-    filas = [celdas for celdas in map(leer_celdas, texto.splitlines()) if f"`{TAG}`" in celdas]
-    estado = filas[0][-1] if filas else ""
-    problemas = [] if estado.startswith("Publicado") else [f"{TAG} no figura publicado"]
-    if RELEASE not in ENLACE.findall(estado):
-        problemas.append(f"{TAG} no enlaza su release")
+def buscar_problemas_de_los_tags(texto: str) -> list[str]:
+    estados = {celdas[0]: celdas[-1] for celdas in map(leer_celdas, texto.splitlines()) if celdas}
+    problemas = []
+    for tag in TAGS_PUBLICADOS:
+        estado = estados.get(f"`{tag}`", "")
+        if not estado.startswith("Publicado"):
+            problemas.append(f"{tag} no figura publicado")
+        if f"{RELEASES}{tag}" not in ENLACE.findall(estado):
+            problemas.append(f"{tag} no enlaza su release")
+    return problemas
+
+
+def buscar_problemas_del_m7(texto: str) -> list[str]:
+    """El M7 debe figurar confirmado, sin aclaraciones, y con su cierre como único commit."""
+    filas = [hito for hito in leer_hitos(texto) if hito["Módulo"] == "M7"]
+    fila = filas[0] if filas else {}
+    commits = {sha[:7] for sha in re.findall(r"\b[0-9a-f]{7,40}\b", fila.get("Commit", ""))}
+    problemas = [] if commits == {CIERRE_DEL_M7} else [f"El M7 no cierra en {CIERRE_DEL_M7}"]
+    if fila.get("Certeza") != "Confirmado":
+        problemas.append("El M7 no figura confirmado")
+    return problemas
+
+
+def buscar_problemas_del_riesgo(texto: str) -> list[str]:
+    """Todo el riesgo debe estar en una misma fila de las mejoras pendientes.
+
+    Este control se quita cuando DAW oculte cualquier credencial.
+    """
+    filas = [linea for linea in texto.splitlines() if leer_celdas(linea)]
+    completas = [fila for fila in filas if all(dato in fila for dato in RIESGO_DE_DAW)]
+    return [] if completas else ["Falta el riesgo de ocultamiento de DAW"]
+
+
+def buscar_pasos_de_docker_faltantes(texto: str) -> list[str]:
+    seccion = leer_seccion(texto, DOCKER)
+    return [f"Falta {paso}" for paso, dato in PASOS_DE_DOCKER.items() if dato not in seccion]
+
+
+def leer_versiones() -> dict[str, str]:
+    """La versión de PayTrace en cada archivo que la declara."""
+    lock_del_servidor = tomllib.loads(leer(RAIZ / "uv.lock"))
+    lock_de_la_pantalla = json.loads(leer(RAIZ / "frontend" / "package-lock.json"))
+    return {
+        "pyproject.toml": tomllib.loads(leer(RAIZ / "pyproject.toml"))["project"]["version"],
+        "uv.lock": next(
+            paquete["version"]
+            for paquete in lock_del_servidor["package"]
+            if paquete["name"] == "paytrace"
+        ),
+        "package.json": json.loads(leer(RAIZ / "frontend" / "package.json"))["version"],
+        "package-lock.json": lock_de_la_pantalla["version"],
+        "package-lock.json, raíz": lock_de_la_pantalla["packages"][""]["version"],
+    }
+
+
+def buscar_versiones_distintas(versiones: dict[str, str], hitos: str) -> list[str]:
+    """Todas deben ser la de pyproject.toml, y el índice de hitos debe nombrarla.
+
+    El índice puede reservar versiones posteriores.
+    """
+    esperada = versiones["pyproject.toml"]
+    problemas = [f"{lugar}: {valor}" for lugar, valor in versiones.items() if valor != esperada]
+    if f"\n| `v{esperada}` | Producto |" not in hitos:
+        problemas.append(f"Los hitos no nombran v{esperada}")
     return problemas
 
 
@@ -368,20 +438,69 @@ def test_seccion_l13_incompleta_rechazada(parte: str) -> None:
         assert buscar_problemas_de_l13(incompleta) == [f"Falta en L13: {parte}"]
 
 
-@pytest.mark.parametrize(
-    ("original", "nuevo", "problema"),
-    [
-        ("Publicado", "Reservado. Todavía no existe", "no figura publicado"),
-        (RELEASE, RELEASE.replace(TAG, "v0.1.0"), "no enlaza su release"),
-    ],
-)
-def test_tag_publicado_sin_release_rechazado(original: str, nuevo: str, problema: str) -> None:
+@pytest.mark.parametrize("tag", TAGS_PUBLICADOS)
+def test_tag_publicado_sin_release_rechazado(tag: str) -> None:
     hitos = leer(HITOS)
-    assert buscar_problemas_del_tag(hitos) == []
+    assert buscar_problemas_de_los_tags(hitos) == []
 
-    fila = next(linea for linea in hitos.splitlines() if linea.startswith(f"| `{TAG}` |"))
-    alterado = reemplazar(hitos, fila, reemplazar(fila, original, nuevo))
-    assert buscar_problemas_del_tag(alterado) == [f"{TAG} {problema}"]
+    fila = next(linea for linea in hitos.splitlines() if linea.startswith(f"| `{tag}` |"))
+    for original, nuevo, problema in [
+        ("Publicado", "Reservado. Todavía no existe", "no figura publicado"),
+        (f"{RELEASES}{tag})", f"{RELEASES}v0.1.0)", "no enlaza su release"),
+    ]:
+        alterado = reemplazar(hitos, fila, reemplazar(fila, original, nuevo))
+        assert buscar_problemas_de_los_tags(alterado) == [f"{tag} {problema}"]
+
+
+def test_m7_incompleto_rechazado() -> None:
+    hitos = leer(HITOS)
+    assert buscar_problemas_del_m7(hitos) == []
+
+    fila = next(linea for linea in hitos.splitlines() if linea.startswith("| M7 |"))
+    for original, nuevo, problema in [
+        ("| Confirmado |", "| Confirmado. Falta L13 |", "El M7 no figura confirmado"),
+        ("[`8f751a3`]", "`a24cddc` o [`8f751a3`]", "El M7 no cierra en 8f751a3"),
+    ]:
+        alterado = reemplazar(hitos, fila, reemplazar(fila, original, nuevo))
+        assert buscar_problemas_del_m7(alterado) == [problema]
+
+
+def test_riesgo_pendiente_faltante_rechazado() -> None:
+    mejoras = leer(MEJORAS)
+    assert buscar_problemas_del_riesgo(mejoras) == []
+
+    for dato in RIESGO_DE_DAW:
+        sin_dato = mejoras.replace(dato, "")
+        assert buscar_problemas_del_riesgo(sin_dato) == ["Falta el riesgo de ocultamiento de DAW"]
+
+
+def test_paso_de_docker_faltante_en_el_readme() -> None:
+    readme = leer(README)
+    assert buscar_pasos_de_docker_faltantes(readme) == []
+
+    seccion = leer_seccion(readme, DOCKER)
+    for paso, dato in PASOS_DE_DOCKER.items():
+        sin_paso = reemplazar(readme, seccion, seccion.replace(dato, ""))
+        assert buscar_pasos_de_docker_faltantes(sin_paso) == [f"Falta {paso}"]
+
+
+def test_version_distinta_rechazada() -> None:
+    hitos = leer(HITOS)
+    versiones = leer_versiones()
+    assert buscar_versiones_distintas(versiones, hitos) == []
+
+    for lugar in versiones.keys() - {"pyproject.toml"}:
+        otra = versiones | {lugar: "0.0.1"}
+        assert buscar_versiones_distintas(otra, hitos) == [f"{lugar}: 0.0.1"]
+
+    # Si solo cambia pyproject.toml, los demás quedan distintos.
+    adelantada = versiones | {"pyproject.toml": "99.0.0"}
+    assert len(buscar_versiones_distintas(adelantada, hitos)) == len(versiones)
+
+    sin_fila = dict.fromkeys(versiones, "99.0.0")
+    assert buscar_versiones_distintas(sin_fila, hitos) == ["Los hitos no nombran v99.0.0"]
+    reservada = f"{hitos}\n| `v99.0.0` | Producto | Otra | Reservado. Todavía no existe |\n"
+    assert buscar_versiones_distintas(versiones, reservada) == []
 
 
 def test_evidencia_de_bloqueo_faltante_rechazada() -> None:

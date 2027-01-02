@@ -20,6 +20,8 @@ autorizó las decisiones técnicas, no que haya revisado esta.
 | La prueba exige también el grupo 10001 y que ningún proceso pueda obtener privilegios nuevos | Claude, por delegación | 2027-01-02 | 2 |
 | La prueba limpia también al empezar, por si una corrida anterior se cortó | Claude, por delegación | 2027-01-02 | 2 |
 | `publicar.yml` solo se comprobó con `curl` y `docker` simulados. Publicar de verdad requiere el merge y la autorización de Carina | Claude, por delegación | 2027-01-02 | 2 |
+| El README explica cómo descargar el proyecto: faltaba también para el inicio con Node.js | Claude, por delegación | 2027-01-02 | 3 |
+| La fila de cierre de FEAT-005 no se suma a los registros de `docs/aprendizajes-m7.md`: la spec no la pide y consta en el PR #10 | Claude, por delegación | 2027-01-02 | 3 |
 
 ## Incidentes del proceso
 
@@ -38,3 +40,6 @@ autorizó las decisiones técnicas, no que haya revisado esta.
   fallaron antes de corregir el script. El límite de construcción bajó de 420 a 300 segundos.
 - **Limpieza incompleta en el bloque 2.** Al interrumpir la prueba quedó un contenedor sin borrar. Se agregó un test que
   falló primero, y ahora la limpieza corre aunque no se pueda mostrar el registro.
+- **Revisión rechazada en el bloque 3.** La de calidad encontró que el test de versiones fallaría al reservar una
+  versión futura en los hitos. Se corrigió después del rojo: ahora compara los archivos entre sí y exige que los hitos
+  nombren esa versión. Las observaciones de redacción de las dos revisiones también se atendieron.
