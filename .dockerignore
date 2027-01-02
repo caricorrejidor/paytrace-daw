@@ -1,0 +1,19 @@
+# Excluye todo y admite solo lo que usa el Dockerfile.
+*
+!LICENSE
+!THIRD_PARTY_NOTICES.md
+!pyproject.toml
+!uv.lock
+!app/*.py
+!app/datos/*.json
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/src
+
+# Al final, porque decide la última regla que coincide.
+**/*.test.*
+**/.env*
+**/__pycache__

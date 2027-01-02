@@ -1,0 +1,14 @@
+services:
+  paytrace:
+    build: .
+    image: paytrace:local
+    # Solo este equipo puede abrir la aplicación.
+    ports:
+      - "127.0.0.1:8000:8000"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # Estas dos líneas cierran /dev/shm y /dev/mqueue, que admiten escritura aunque el resto sea de
+    # solo lectura.
+    ipc: none
+    tmpfs: ["/dev/mqueue:ro"]
