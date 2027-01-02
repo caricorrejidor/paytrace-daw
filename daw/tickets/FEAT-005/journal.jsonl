@@ -1,0 +1,5 @@
+{"at": "2027-01-02T03:13:22Z", "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401", "file": "config-FEAT-005.json", "name": "config-FEAT-005.json", "record": "receipt", "ticket": "FEAT-005"}
+{"action": "clasificar: seguridad del repositorio (M7, L13)", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "IDLE", "ticket": "FEAT-005", "timestamp": "2027-01-02T03:12:58Z", "to": "CLASSIFY"}
+{"action": "FEATURE: suma controles de seguridad nuevos; clasificacion y minimal aprobados por Carina", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLASSIFY", "ticket": "FEAT-005", "tier": "FEATURE", "timestamp": "2027-01-02T03:13:22Z", "to": "DEFINE", "what": "openspec"}
+{"at": "2027-01-02T03:13:23Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:13:23Z", "digest": "dab2d6bbce01", "name": "context-check-FEAT-005.md", "record": "evidence", "ticket": "FEAT-005"}

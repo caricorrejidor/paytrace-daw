@@ -1,0 +1,34 @@
+{
+  "tier": "FEATURE",
+  "phase": "DEFINE",
+  "autonomy": "minimal",
+  "gates": {},
+  "history": [
+    {
+      "timestamp": "2027-01-02T03:12:58Z",
+      "from": "IDLE",
+      "to": "CLASSIFY",
+      "action": "clasificar: seguridad del repositorio (M7, L13)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "ticket": "FEAT-005"
+    },
+    {
+      "timestamp": "2027-01-02T03:13:22Z",
+      "from": "CLASSIFY",
+      "to": "DEFINE",
+      "action": "FEATURE: suma controles de seguridad nuevos; clasificacion y minimal aprobados por Carina",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-005",
+      "autonomy": "minimal",
+      "what": "openspec"
+    }
+  ],
+  "config": {
+    "workspace_sha": null,
+    "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401"
+  },
+  "what": "openspec",
+  "ticket": "FEAT-005",
+  "title": "Seguridad del repositorio: secretos, CodeQL y dependencias (M7, L13)"
+}
