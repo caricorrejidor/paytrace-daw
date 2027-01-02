@@ -101,3 +101,5 @@
 {"at": "2027-01-02T04:32:08Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:32:07Z", "record": "turn"}
 {"action": "verificaci\u00f3n independiente aprobada, 10 criterios y 3 bloques", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FEAT-005", "tier": "FEATURE", "timestamp": "2027-01-02T04:32:20Z", "to": "CLOSEOUT", "what": "openspec"}
 {"at": "2027-01-02T04:32:20Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FEAT-005"}
+{"action": "claim: commit", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLOSEOUT", "ticket": "FEAT-005", "tier": "FEATURE", "timestamp": "2027-01-02T04:32:37Z", "to": "CLOSEOUT"}
+{"at": "2027-01-02T04:32:38Z", "gates": {"commit": true, "define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FEAT-005"}
