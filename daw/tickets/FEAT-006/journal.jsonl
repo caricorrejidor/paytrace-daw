@@ -9,3 +9,17 @@
 {"at": "2027-01-02T05:03:29Z", "file": "proposal.md", "name": "prd-validated-bd17e0c8fd1c", "openspec": "openspec/changes/feat-006-distribucion-docker", "record": "receipt", "ticket": "FEAT-006", "tier": "FEATURE"}
 {"action": "requisitos validados: 9 reglas, 0 fallas; un solo ticket aprobado por Carina", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FEAT-006", "tier": "FEATURE", "timestamp": "2027-01-02T05:03:30Z", "to": "PLAN", "what": "openspec"}
 {"at": "2027-01-02T05:03:30Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-006"}
+{"at": "2027-01-02T05:07:48Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-006.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-006"}
+{"at": "2027-01-02T05:07:49Z", "file": "spec-FEAT-006.md", "name": "spec-validated-c650c7867455", "openspec": "openspec/changes/feat-006-distribucion-docker", "record": "receipt", "ticket": "FEAT-006", "tier": "FEATURE"}
+{"at": "2027-01-02T05:07:49Z", "file": "threat-FEAT-006.md", "name": "threat-validated-3bfee3e7f25f", "record": "receipt", "ticket": "FEAT-006", "tier": "FEATURE"}
+{"at": "2027-01-02T05:07:54Z", "event": "start", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2027-01-02T05:07:59Z", "event": "end", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2027-01-02T05:07:59Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-02T05:07:59Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-02T05:09:42Z", "idle_from": "last-tool", "idle_since": "2027-01-02T05:09:10Z", "record": "turn"}
+{"at": "2027-01-02T05:11:15Z", "idle_from": "last-tool", "idle_since": "2027-01-02T05:10:30Z", "record": "turn"}
+{"at": "2027-01-02T05:12:09Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-006.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-006"}
+{"at": "2027-01-02T05:12:09Z", "file": "spec-FEAT-006.md", "name": "spec-validated-940085281069", "openspec": "openspec/changes/feat-006-distribucion-docker", "record": "receipt", "ticket": "FEAT-006", "tier": "FEATURE"}
+{"at": "2027-01-02T05:12:10Z", "file": "threat-FEAT-006.md", "name": "threat-validated-f2c728e7ed1a", "record": "receipt", "ticket": "FEAT-006", "tier": "FEATURE"}
+{"action": "spec validada con los hallazgos de impacto y arquitectura; amenazas con mitigacion", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FEAT-006", "tier": "FEATURE", "timestamp": "2027-01-02T05:12:28Z", "to": "CODE", "what": "openspec"}
+{"at": "2027-01-02T05:12:28Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-006"}
