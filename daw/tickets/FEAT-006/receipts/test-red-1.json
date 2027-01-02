@@ -1,0 +1,70 @@
+{
+  "at": "2027-01-02T05:15:55Z",
+  "block": 1,
+  "command": "uv run --locked python scripts/pruebas.py",
+  "duration_s": 18.195,
+  "exit_code": 1,
+  "failing": [
+    "tests/test_imagen.py::test_base_sin_version_inmutable_rechazada",
+    "tests/test_imagen.py::test_archivo_no_permitido_rechazado",
+    "tests/test_imagen.py::test_restriccion_faltante_rechazada",
+    "tests/test_imagen.py::test_estado_sano_con_la_aplicacion",
+    "tests/test_imagen.py::test_estado_con_error_sin_respuesta",
+    "tests/test_licencias.py::test_licencia_propia_faltante_o_alterada",
+    "tests/test_licencias.py::test_componente_de_la_imagen_faltante_en_atribuciones",
+    "tests/test_imagen.py::test_version_distinta_de_ci_rechazada"
+  ],
+  "result": "red",
+  "runs": [
+    {
+      "duration_s": 3.648,
+      "exit_code": 1,
+      "test": "tests/test_imagen.py::test_base_sin_version_inmutable_rechazada"
+    },
+    {
+      "duration_s": 3.404,
+      "exit_code": 1,
+      "test": "tests/test_imagen.py::test_archivo_no_permitido_rechazado"
+    },
+    {
+      "duration_s": 2.013,
+      "exit_code": 1,
+      "test": "tests/test_imagen.py::test_restriccion_faltante_rechazada"
+    },
+    {
+      "duration_s": 2.174,
+      "exit_code": 1,
+      "test": "tests/test_imagen.py::test_estado_sano_con_la_aplicacion"
+    },
+    {
+      "duration_s": 2.488,
+      "exit_code": 1,
+      "test": "tests/test_imagen.py::test_estado_con_error_sin_respuesta"
+    },
+    {
+      "duration_s": 0.93,
+      "exit_code": 1,
+      "test": "tests/test_licencias.py::test_licencia_propia_faltante_o_alterada"
+    },
+    {
+      "duration_s": 1.051,
+      "exit_code": 1,
+      "test": "tests/test_licencias.py::test_componente_de_la_imagen_faltante_en_atribuciones"
+    },
+    {
+      "duration_s": 2.487,
+      "exit_code": 1,
+      "test": "tests/test_imagen.py::test_version_distinta_de_ci_rechazada"
+    }
+  ],
+  "selection": [
+    "tests/test_imagen.py::test_base_sin_version_inmutable_rechazada",
+    "tests/test_imagen.py::test_archivo_no_permitido_rechazado",
+    "tests/test_imagen.py::test_restriccion_faltante_rechazada",
+    "tests/test_imagen.py::test_estado_sano_con_la_aplicacion",
+    "tests/test_imagen.py::test_estado_con_error_sin_respuesta",
+    "tests/test_licencias.py::test_licencia_propia_faltante_o_alterada",
+    "tests/test_licencias.py::test_componente_de_la_imagen_faltante_en_atribuciones",
+    "tests/test_imagen.py::test_version_distinta_de_ci_rechazada"
+  ]
+}

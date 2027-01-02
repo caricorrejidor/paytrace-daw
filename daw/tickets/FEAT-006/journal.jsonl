@@ -23,3 +23,25 @@
 {"at": "2027-01-02T05:12:10Z", "file": "threat-FEAT-006.md", "name": "threat-validated-f2c728e7ed1a", "record": "receipt", "ticket": "FEAT-006", "tier": "FEATURE"}
 {"action": "spec validada con los hallazgos de impacto y arquitectura; amenazas con mitigacion", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FEAT-006", "tier": "FEATURE", "timestamp": "2027-01-02T05:12:28Z", "to": "CODE", "what": "openspec"}
 {"at": "2027-01-02T05:12:28Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-006"}
+{"at": "2027-01-02T05:12:52Z", "event": "start", "name": "daw-implementer", "record": "subagent"}
+{"at": "2027-01-02T05:12:52Z", "event": "end", "name": "daw-implementer", "record": "subagent"}
+{"at": "2027-01-02T05:15:03Z", "idle_from": "last-tool", "idle_since": "2027-01-02T05:14:46Z", "record": "turn"}
+{"at": "2027-01-02T05:15:55Z", "file": "test-red-1.json", "name": "test-red-1.json", "record": "receipt", "sha256": "4178618d1576e617815158e89307bb9797eb2c606499235a2f6400defd6c1eef", "ticket": "FEAT-006"}
+{"at": "2027-01-02T05:17:56Z", "idle_from": "last-tool", "idle_since": "2027-01-02T05:17:39Z", "record": "turn"}
+{"at": "2027-01-02T05:30:39Z", "idle_from": "stop", "idle_since": "2027-01-02T05:18:14Z", "record": "turn"}
+{"at": "2027-01-02T05:37:27Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-02T05:37:27Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-02T05:37:28Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-02T05:37:28Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-02T05:40:08Z", "idle_from": "last-tool", "idle_since": "2027-01-02T05:40:00Z", "record": "turn"}
+{"at": "2027-01-02T05:40:33Z", "idle_from": "last-tool", "idle_since": "2027-01-02T05:40:16Z", "record": "turn"}
+{"at": "2027-01-02T05:40:48Z", "detail": "verifier: FAIL \u2014 FEAT-006, ronda 1: 1 hallazgo medio y 2 bajos en las atribuciones", "digest": "7e2e500d6d202fb435bf938a54d166fc1de1a4b6e63057c5231fcdcefa557324", "key": "block 1", "outcome": "failed", "record": "attempt", "scope": "review", "ticket": "FEAT-006"}
+{"at": "2027-01-02T05:43:07Z", "idle_from": "last-tool", "idle_since": "2027-01-02T05:43:07Z", "record": "turn"}
+{"at": "2027-01-02T05:43:16Z", "detail": "", "digest": "b3a90aa004fb8594defb70015bcb347397cefff7c4d419ecfde71f739faa6dfc", "key": "block 1", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FEAT-006"}
+{"at": "2027-01-02T05:43:48Z", "idle_from": "stop", "idle_since": "2027-01-02T05:43:21Z", "record": "turn"}
+{"at": "2027-01-02T05:44:05Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "5ac9702483e39bc68079c315b538cbdb9ba427eec266116a97186492d05ba10e", "ticket": "FEAT-006"}
+{"at": "2027-01-02T05:44:11Z", "file": "test-coverage-base.json", "name": "test-coverage-base.json", "record": "receipt", "sha256": "da9739ecc5de7333f36c8bb91225274cbf2a6d4bd2b386d2f6dee00d2b008a2a", "ticket": "FEAT-006"}
+{"at": "2027-01-02T05:44:11Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "9ed0263c446bd209e7d65347d883a547c079f1b301047f799a7598c254d62933", "ticket": "FEAT-006"}
+{"at": "2027-01-02T05:44:12Z", "idle_from": "stop", "idle_since": "2027-01-02T05:43:54Z", "record": "turn"}
+{"at": "2027-01-02T05:44:20Z", "block": "1/3", "phase": "CODE", "record": "block", "ticket": "FEAT-006"}
+{"at": "2027-01-02T05:44:20Z", "digest": "b3a90aa004fb", "name": "review-block-1.md", "record": "evidence", "ticket": "FEAT-006"}

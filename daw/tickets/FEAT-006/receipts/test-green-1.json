@@ -1,0 +1,66 @@
+{
+  "at": "2027-01-02T05:44:05Z",
+  "block": 1,
+  "block_run": {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/pruebas.py",
+      "tests/test_imagen.py::test_base_sin_version_inmutable_rechazada",
+      "tests/test_imagen.py::test_archivo_no_permitido_rechazado",
+      "tests/test_imagen.py::test_restriccion_faltante_rechazada",
+      "tests/test_imagen.py::test_estado_sano_con_la_aplicacion",
+      "tests/test_imagen.py::test_estado_con_error_sin_respuesta",
+      "tests/test_licencias.py::test_licencia_propia_faltante_o_alterada",
+      "tests/test_licencias.py::test_componente_de_la_imagen_faltante_en_atribuciones",
+      "tests/test_imagen.py::test_version_distinta_de_ci_rechazada"
+    ],
+    "duration_s": 8.065,
+    "exit_code": 0
+  },
+  "command": "uv run --locked python scripts/pruebas.py",
+  "full_run": {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/pruebas.py"
+    ],
+    "duration_s": 49.684,
+    "exit_code": 0
+  },
+  "production": {
+    ".dockerignore": "2ef1ce5c3535150f905abbf755c41f28cd7c603bf3c5a568d359ec53304be7ce",
+    ".github/dependabot.yml": "6ef80dcb54148d9ded4624c676d649a23e5b4ec467413f5ce9f91334e9ab94fd",
+    ".github/workflows/ci.yml": "5f6309ef1d9843fe37645943a4cf4abe01105d0d84ca35e6927fcf27680f8eb5",
+    ".github/workflows/publicar.yml": null,
+    "AGENTS.md": "9a658715618ffa1300889978158e8e23dd0a09a684eaac56e181270035612213",
+    "Dockerfile": "2abfb8b0fd4d70c5e7343d34785524abdca4e8f0dbd39733f294409eb7dc34be",
+    "LICENSE": "be4fd3bc2b8eaeb7cf948ed81cfe197b10bb24b51ee440a7f02728819745fe37",
+    "README.md": "7ea5116c5aa00895825a90f74c955fff31409e6cc4d0eccbf88134d343baa09e",
+    "THIRD_PARTY_NOTICES.md": "a6d877ea6eb895ac1ed97f5f528127ff2d4fd72a699767d4dd159c9f9faa4336",
+    "compose.yaml": "4cfd9ba4f789b74b4ce9d4c05bb0bcda536365e590c56473f512860623171c87",
+    "docs/aprendizajes-m7.md": "b828abc37f47cf179e4ad23366e7a3f88ac6ce0dcf45020f76257ca3e690cb6b",
+    "docs/hitos-del-curso.md": "15457fcd26313de9b9a1241c6cf634710355d0ac5aa6a939750f812e3c091942",
+    "docs/mejoras-futuras.md": "9a59e26a0af1113cfa64c1d27502c770ac99c48a9dbfc7dd8c5da6f6ea2941ad",
+    "frontend/package-lock.json": "bc29d7da8b7fc53a759dd89b499c9a6304921783d1f33a622d671c2ea6b08c64",
+    "frontend/package.json": "0daef094b7f7399a5aa9e3fe1368293c3179778570388ef9c3791e19afa0dce0",
+    "pyproject.toml": "f2dcedb5dd8858d42314f51ce97ac313ad67855a5f1c170cb291dd4d6fd1c37b",
+    "scripts/probar_contenedor.py": null,
+    "uv.lock": "adb47aa40e900a109eb33c4640aa026419e7993b085c72d3409b5b3b8b84f53a"
+  },
+  "result": "green",
+  "selection": [
+    "tests/test_imagen.py::test_base_sin_version_inmutable_rechazada",
+    "tests/test_imagen.py::test_archivo_no_permitido_rechazado",
+    "tests/test_imagen.py::test_restriccion_faltante_rechazada",
+    "tests/test_imagen.py::test_estado_sano_con_la_aplicacion",
+    "tests/test_imagen.py::test_estado_con_error_sin_respuesta",
+    "tests/test_licencias.py::test_licencia_propia_faltante_o_alterada",
+    "tests/test_licencias.py::test_componente_de_la_imagen_faltante_en_atribuciones",
+    "tests/test_imagen.py::test_version_distinta_de_ci_rechazada"
+  ]
+}

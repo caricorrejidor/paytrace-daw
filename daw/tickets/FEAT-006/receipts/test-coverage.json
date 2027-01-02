@@ -1,0 +1,57 @@
+{
+  "at": "2027-01-02T05:44:06Z",
+  "base": {
+    "not_measured": "`uv` exited 127: the command could not start (Using CPython 3.12.16\nCreating virtual environment at: .venv\nwarning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.\n         If the cache and target direc)",
+    "sha": "8f751a3eb5c27457b449d8996f24a589ac0b748b"
+  },
+  "change": {
+    "against": "origin/main",
+    "base": "8f751a3eb5c27457b449d8996f24a589ac0b748b",
+    "coverable": 0,
+    "covered": 0,
+    "pct": null,
+    "uncovered": {}
+  },
+  "counts": {
+    "branch": [
+      239,
+      239
+    ],
+    "function": [
+      98,
+      98
+    ],
+    "line": [
+      493,
+      493
+    ]
+  },
+  "files": {
+    "app/almacenamiento.py": "4f3959ec428256ae2712f5b160bd0cdc5ede72486218a36c97c896ea7d50e335",
+    "app/bandeja.py": "b297f6ede4d93c0672bb67762f3e7a43ce6d68deba9d25328eb19d12d4c80636",
+    "app/diagnostico.py": "e284ffc8a704abf30a1b49fdf66e3132ee971b203dfa533452e7067824f6e9f9",
+    "app/dominio.py": "a5eee96dbfcc7e1614892aa86c02e4944ed7fbc8c5f0409bbeb2f7d4deb93b97",
+    "app/main.py": "201f10cf44967ecf66311e301eaa4a668a8ad0fb0620e071a66cd1b5894b264a",
+    "frontend/src/App.tsx": "c5e9ed332bb8483f8e2f7bc56981fa8206e4c6e1cc56eab79f02bc458787da00",
+    "frontend/src/api.ts": "7fd8c071fa4ca10287282b71cae3f0bd30f33e672da727ddec2ee052a15a4676",
+    "frontend/src/bandeja.ts": "fd86fdc7b28eac404a6dd5a1877355bcf66e5afea68f65f8199d5460bca07e25",
+    "frontend/src/componentes/Buscador.tsx": "06d9714178156cb650e541746b43dfea646653251bffc341d754f65dc8aef679",
+    "frontend/src/componentes/Diagnostico.tsx": "fdacf71f4dd94bb0cebf18b5f0aed0e80c3ae427ebb008ca002b557d8b9eaa14",
+    "frontend/src/componentes/ListaOperaciones.tsx": "c8b63607977ded9738fcf7d93fba66959db325ed26e5e598b76d78ddcaadc14f",
+    "frontend/src/componentes/Trace.tsx": "903620e36b49af95cec89180deeb6beb2e47358fa1f14672c5d52231c16cbfa5",
+    "scripts/pruebas.py": "f030910a901dc8dae7b92d7ac91dbcdc86ebfd06763dd0695e22370e72b3193c"
+  },
+  "floor": 80,
+  "format": "lcov",
+  "report": {
+    "path": "coverage/lcov.info",
+    "sha256": "b9583adb2dfa5213709d5aa10bdf6af5266bf0e5772508eb75bc4b91dd49a830"
+  },
+  "result": "measured",
+  "totals": {
+    "branch": 100.0,
+    "function": 100.0,
+    "line": 100.0
+  },
+  "unreported": []
+}
