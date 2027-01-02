@@ -399,7 +399,7 @@ def test_evidencia_de_bloqueo_faltante_rechazada() -> None:
 def test_check_obligatorio_faltante_en_el_readme() -> None:
     readme = leer(README)
     checks = leer_checks()
-    assert len(checks) == 8
+    assert len(checks) == 9
     assert buscar_checks_faltantes(readme) == []
 
     for check in checks:

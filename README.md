@@ -65,10 +65,10 @@ Para correr una sola parte, agregá `--parte servidor` o `--parte pantalla`.
 
 ## Controles de cada Pull Request
 
-GitHub Actions está configurado para ejecutar ocho controles en cada Pull Request y en cada
+GitHub Actions está configurado para ejecutar nueve controles en cada Pull Request y en cada
 actualización de `main`.
 
-Cinco están en `.github/workflows/ci.yml`. Podés correr los mismos en tu equipo, desde la raíz del
+Seis están en `.github/workflows/ci.yml`. Podés correr los mismos en tu equipo, desde la raíz del
 proyecto y con las dependencias de la pantalla instaladas:
 
 | Control | Comando |
@@ -78,6 +78,10 @@ proyecto y con las dependencias de la pantalla instaladas:
 | Estilo | `uv run --locked ruff check .` y `npm --prefix frontend run lint` |
 | Tipos | `npm --prefix frontend run typecheck` |
 | Compilación | `npm --prefix frontend run build` |
+| Contenedor | `python3 scripts/probar_contenedor.py` |
+
+El control "Contenedor" necesita Docker iniciado y el puerto 8000 libre. Construye la imagen, la inicia y
+comprueba cómo funciona, sus permisos y su contenido. Después borra el contenedor y conserva la imagen.
 
 Los otros tres son de seguridad y corren en GitHub, también una vez por semana. Están en
 `.github/workflows/seguridad.yml`:

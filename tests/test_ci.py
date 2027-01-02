@@ -55,6 +55,7 @@ CHECKS = {
     ),
     "tipos": ("Tipos", NODE, [INSTALAR_PANTALLA, "npm run typecheck"]),
     "compilacion": ("Compilación", NODE, [INSTALAR_PANTALLA, "npm run build"]),
+    "contenedor": ("Contenedor", "", ["python3 scripts/probar_contenedor.py"]),
 }
 
 

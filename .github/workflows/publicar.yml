@@ -1,0 +1,91 @@
+# Publica en GHCR la imagen de un tag. Solo corre a mano: en "Run workflow" se elige el tag.
+name: Publicar
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Una sola publicación a la vez, para que dos no encuentren libre la misma versión.
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+# Con `bash` explícito, GitHub también corta el paso si falla un comando intermedio de una tubería.
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  imagen:
+    name: Publicar la imagen
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Comprobar el tag
+        run: |
+          version="$(python3 -c 'import tomllib; print(tomllib.load(open("pyproject.toml", "rb"))["project"]["version"])')"
+          numero='(0|[1-9][0-9]*)'
+          if [[ "$GITHUB_REF_TYPE" != tag || ! "$GITHUB_REF_NAME" =~ ^v$numero\.$numero\.$numero$ ]]; then
+            echo "::error::Elegí un tag con formato vX.Y.Z."
+            exit 1
+          fi
+          if [[ "$GITHUB_REF_NAME" != "v$version" ]]; then
+            echo "::error::El tag no coincide con la versión del proyecto."
+            exit 1
+          fi
+      # Deja lista paytrace:local, la misma imagen que se publica al final.
+      - name: Construir y probar el contenedor
+        run: python3 scripts/probar_contenedor.py
+      - name: Iniciar sesión en GHCR
+        env:
+          TOKEN: ${{ github.token }}
+        run: printf '%s' "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+      # El paquete se crea a mano, como privado: si no existe, este paso no lo supone libre. Las credenciales
+      # entran a curl por la entrada estándar, para no quedar en la línea de comandos.
+      - name: Comprobar que la versión está libre
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          nombre="${GITHUB_REPOSITORY_OWNER,,}/paytrace"
+          indices="application/vnd.oci.image.index.v1+json, application/vnd.docker.distribution.manifest.list.v2+json"
+          imagenes="application/vnd.oci.image.manifest.v1+json, application/vnd.docker.distribution.manifest.v2+json"
+          consultar() {
+            printf 'header = "Authorization: Bearer %s"\n' "$pase" |
+              curl --silent --show-error --max-time 30 --output /dev/null --write-out '%{http_code}' \
+                --header "Accept: $indices, $imagenes" --config - "https://ghcr.io/v2/$nombre/$1" ||
+              echo " sin respuesta"
+          }
+          if ! pase="$(printf 'user = "%s:%s"\n' "$GITHUB_ACTOR" "$TOKEN" |
+            curl --silent --show-error --fail --max-time 30 --config - \
+              "https://ghcr.io/token?service=ghcr.io&scope=repository:$nombre:pull" |
+            python3 -c 'import json, sys; print(json.load(sys.stdin)["token"])')"; then
+            echo "::error::No se pudo obtener el permiso para consultar GHCR."
+            exit 1
+          fi
+          paquete="$(consultar tags/list)"
+          if [[ "$paquete" != 200 ]]; then
+            echo "::error::El paquete no existe o no se pudo consultar (respuesta: $paquete)."
+            exit 1
+          fi
+          version="$(consultar "manifests/${GITHUB_REF_NAME#v}")"
+          if [[ "$version" == 200 ]]; then
+            echo "::error::Esa versión ya existe. No se reemplaza."
+            exit 1
+          fi
+          if [[ "$version" != 404 ]]; then
+            echo "::error::No se pudo comprobar si la versión existe (respuesta: $version)."
+            exit 1
+          fi
+      - name: Publicar la imagen probada
+        run: |
+          imagen="ghcr.io/${GITHUB_REPOSITORY_OWNER,,}/paytrace:${GITHUB_REF_NAME#v}"
+          docker tag paytrace:local "$imagen"
+          docker push "$imagen"

@@ -44,3 +44,24 @@ updates:
       menores-y-correcciones:
         patterns: ["*"]
         update-types: [minor, patch]
+
+  # Las imágenes base del Dockerfile. El proyecto admite solo Python 3.12, y la versión mayor de Node
+  # se cambia a mano, junto con la del CI.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "⬆️ chore(deps)"
+    groups:
+      menores-y-correcciones:
+        patterns: ["*"]
+        update-types: [minor, patch]
+    ignore:
+      - dependency-name: python
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]

@@ -120,7 +120,17 @@ regexes = [
   '''^\s*"frontend/src/api\.ts": "cdc3223bca7c179155843e938f59c1de85774cadf3b0ced317d59d3c1845c8ca",?\s*$''',
 ]
 """  # noqa: E501
-ECOSISTEMAS = {"uv": "/", "npm": "/frontend", "github-actions": "/"}
+ECOSISTEMAS = {"uv": "/", "npm": "/frontend", "github-actions": "/", "docker": "/"}
+# El proyecto admite solo Python 3.12, y Node cambia de versión mayor junto con el CI.
+VERSIONES_IGNORADAS = {
+    "docker": """\
+    ignore:
+      - dependency-name: python
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: node
+        update-types: ["version-update:semver-major"]
+"""
+}
 DEPENDABOT_ESPERADO = "version: 2\nupdates:\n" + "".join(
     f"""\
   - package-ecosystem: {ecosistema}
@@ -136,7 +146,7 @@ DEPENDABOT_ESPERADO = "version: 2\nupdates:\n" + "".join(
       menores-y-correcciones:
         patterns: ["*"]
         update-types: [minor, patch]
-"""
+{VERSIONES_IGNORADAS.get(ecosistema, "")}"""
     for ecosistema, carpeta in ECOSISTEMAS.items()
 )
 ESPERADOS = {
@@ -295,8 +305,13 @@ def test_codigo_excluido_de_codeql_rechazado(original: str, reemplazo: str) -> N
 def test_ecosistema_de_dependabot_faltante(ecosistema: str, carpeta: str) -> None:
     entrada = f"  - package-ecosystem: {ecosistema}\n    directory: {carpeta}\n"
 
-    comprobar_rechazo(entrada, entrada.replace(ecosistema, "docker"), DEPENDABOT)
+    comprobar_rechazo(entrada, entrada.replace(ecosistema, "bundler"), DEPENDABOT)
     comprobar_rechazo(entrada, entrada.replace(f": {carpeta}\n", ": /app\n"), DEPENDABOT)
+    for ignoradas in filter(None, [VERSIONES_IGNORADAS.get(ecosistema)]):
+        comprobar_rechazo(ignoradas, "", DEPENDABOT)
+        for linea in ignoradas.splitlines(keepends=True):
+            comprobar_rechazo(linea, "", DEPENDABOT)
+        comprobar_rechazo('"version-update:semver-minor", ', "", DEPENDABOT)
 
 
 @pytest.mark.parametrize(
