@@ -1,0 +1,34 @@
+{
+  "tier": "FEATURE",
+  "phase": "DEFINE",
+  "autonomy": "minimal",
+  "gates": {},
+  "history": [
+    {
+      "timestamp": "2027-01-02T05:02:21Z",
+      "from": "IDLE",
+      "to": "CLASSIFY",
+      "action": "clasificar: distribucion con Docker, licencia MIT y v0.2.0",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "ticket": "FEAT-006"
+    },
+    {
+      "timestamp": "2027-01-02T05:02:36Z",
+      "from": "CLASSIFY",
+      "to": "DEFINE",
+      "action": "FEATURE: suma distribucion con Docker; plan, clasificacion y minimal aprobados por Carina",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-006",
+      "autonomy": "minimal",
+      "what": "openspec"
+    }
+  ],
+  "config": {
+    "workspace_sha": null,
+    "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401"
+  },
+  "what": "openspec",
+  "ticket": "FEAT-006",
+  "title": "Distribuir PayTrace con Docker y licencia MIT (v0.2.0)"
+}

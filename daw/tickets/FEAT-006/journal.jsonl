@@ -1,0 +1,5 @@
+{"at": "2027-01-02T05:02:36Z", "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401", "file": "config-FEAT-006.json", "name": "config-FEAT-006.json", "record": "receipt", "ticket": "FEAT-006"}
+{"action": "clasificar: distribucion con Docker, licencia MIT y v0.2.0", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "IDLE", "ticket": "FEAT-006", "timestamp": "2027-01-02T05:02:21Z", "to": "CLASSIFY"}
+{"action": "FEATURE: suma distribucion con Docker; plan, clasificacion y minimal aprobados por Carina", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLASSIFY", "ticket": "FEAT-006", "tier": "FEATURE", "timestamp": "2027-01-02T05:02:36Z", "to": "DEFINE", "what": "openspec"}
+{"at": "2027-01-02T05:02:37Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-006"}
+{"at": "2027-01-02T05:02:37Z", "digest": "dab2d6bbce01", "name": "context-check-FEAT-006.md", "record": "evidence", "ticket": "FEAT-006"}
