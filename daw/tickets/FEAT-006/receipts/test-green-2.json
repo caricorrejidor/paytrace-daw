@@ -1,0 +1,78 @@
+{
+  "at": "2027-01-02T06:23:38Z",
+  "block": 2,
+  "block_run": {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/pruebas.py",
+      "tests/test_probar_contenedor.py::test_contenedor_correcto_aprobado",
+      "tests/test_probar_contenedor.py::test_respuesta_invalida_rechazada",
+      "tests/test_probar_contenedor.py::test_privilegio_no_autorizado_rechazado",
+      "tests/test_probar_contenedor.py::test_archivo_de_mas_rechazado",
+      "tests/test_probar_contenedor.py::test_licencia_faltante_en_la_imagen",
+      "tests/test_probar_contenedor.py::test_docker_con_error_limpia_y_falla",
+      "tests/test_ci.py::test_checks_con_nombre_fijo",
+      "tests/test_publicar.py::test_etiqueta_valida_aceptada",
+      "tests/test_publicar.py::test_etiqueta_invalida_rechazada",
+      "tests/test_publicar.py::test_version_ya_publicada_rechazada",
+      "tests/test_publicar.py::test_consulta_fallida_rechazada",
+      "tests/test_publicar.py::test_publicacion_alterada_rechazada",
+      "tests/test_seguridad.py::test_ecosistema_de_dependabot_faltante",
+      "tests/test_documentacion.py::test_check_obligatorio_faltante_en_el_readme"
+    ],
+    "duration_s": 7.152,
+    "exit_code": 0
+  },
+  "command": "uv run --locked python scripts/pruebas.py",
+  "full_run": {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/pruebas.py"
+    ],
+    "duration_s": 27.531,
+    "exit_code": 0
+  },
+  "production": {
+    ".dockerignore": "2ef1ce5c3535150f905abbf755c41f28cd7c603bf3c5a568d359ec53304be7ce",
+    ".github/dependabot.yml": "a5e078d7527c7a9975f6ff8ccd5d074e8e0882a4cba1bbfae75fc2775ae44b6f",
+    ".github/workflows/ci.yml": "0f53e4a89ecf3b5400b56ece0f72f7c19f9ad5b0c7543883f2d7ed53b8d5f9d0",
+    ".github/workflows/publicar.yml": "0313ac0aa32298fa10b5f2c42f24625df1eab021eabe01fbdab3653c5c02e3d7",
+    "AGENTS.md": "9a658715618ffa1300889978158e8e23dd0a09a684eaac56e181270035612213",
+    "Dockerfile": "2abfb8b0fd4d70c5e7343d34785524abdca4e8f0dbd39733f294409eb7dc34be",
+    "LICENSE": "be4fd3bc2b8eaeb7cf948ed81cfe197b10bb24b51ee440a7f02728819745fe37",
+    "README.md": "f0545cf0e80f9c81a0decdd47eb54766b05a738c1a23f49b9c4733badaa3a758",
+    "THIRD_PARTY_NOTICES.md": "a6d877ea6eb895ac1ed97f5f528127ff2d4fd72a699767d4dd159c9f9faa4336",
+    "compose.yaml": "4cfd9ba4f789b74b4ce9d4c05bb0bcda536365e590c56473f512860623171c87",
+    "docs/aprendizajes-m7.md": "b828abc37f47cf179e4ad23366e7a3f88ac6ce0dcf45020f76257ca3e690cb6b",
+    "docs/hitos-del-curso.md": "15457fcd26313de9b9a1241c6cf634710355d0ac5aa6a939750f812e3c091942",
+    "docs/mejoras-futuras.md": "9a59e26a0af1113cfa64c1d27502c770ac99c48a9dbfc7dd8c5da6f6ea2941ad",
+    "frontend/package-lock.json": "bc29d7da8b7fc53a759dd89b499c9a6304921783d1f33a622d671c2ea6b08c64",
+    "frontend/package.json": "0daef094b7f7399a5aa9e3fe1368293c3179778570388ef9c3791e19afa0dce0",
+    "pyproject.toml": "f2dcedb5dd8858d42314f51ce97ac313ad67855a5f1c170cb291dd4d6fd1c37b",
+    "scripts/probar_contenedor.py": "8d4acac13ca98f777b18646f57708661a7774f5bd3253c29ccda5a47e88f0c67",
+    "uv.lock": "adb47aa40e900a109eb33c4640aa026419e7993b085c72d3409b5b3b8b84f53a"
+  },
+  "result": "green",
+  "selection": [
+    "tests/test_probar_contenedor.py::test_contenedor_correcto_aprobado",
+    "tests/test_probar_contenedor.py::test_respuesta_invalida_rechazada",
+    "tests/test_probar_contenedor.py::test_privilegio_no_autorizado_rechazado",
+    "tests/test_probar_contenedor.py::test_archivo_de_mas_rechazado",
+    "tests/test_probar_contenedor.py::test_licencia_faltante_en_la_imagen",
+    "tests/test_probar_contenedor.py::test_docker_con_error_limpia_y_falla",
+    "tests/test_ci.py::test_checks_con_nombre_fijo",
+    "tests/test_publicar.py::test_etiqueta_valida_aceptada",
+    "tests/test_publicar.py::test_etiqueta_invalida_rechazada",
+    "tests/test_publicar.py::test_version_ya_publicada_rechazada",
+    "tests/test_publicar.py::test_consulta_fallida_rechazada",
+    "tests/test_publicar.py::test_publicacion_alterada_rechazada",
+    "tests/test_seguridad.py::test_ecosistema_de_dependabot_faltante",
+    "tests/test_documentacion.py::test_check_obligatorio_faltante_en_el_readme"
+  ]
+}

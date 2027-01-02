@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T05:44:06Z",
+  "at": "2027-01-02T06:23:38Z",
   "base": {
     "not_measured": "`uv` exited 127: the command could not start (Using CPython 3.12.16\nCreating virtual environment at: .venv\nwarning: Failed to hardlink files; falling back to full copy. This may lead to degraded performance.\n         If the cache and target direc)",
     "sha": "8f751a3eb5c27457b449d8996f24a589ac0b748b"
@@ -7,23 +7,23 @@
   "change": {
     "against": "origin/main",
     "base": "8f751a3eb5c27457b449d8996f24a589ac0b748b",
-    "coverable": 0,
-    "covered": 0,
-    "pct": null,
+    "coverable": 283,
+    "covered": 283,
+    "pct": 100.0,
     "uncovered": {}
   },
   "counts": {
     "branch": [
-      239,
-      239
+      321,
+      321
     ],
     "function": [
-      98,
-      98
+      124,
+      124
     ],
     "line": [
-      493,
-      493
+      776,
+      776
     ]
   },
   "files": {
@@ -39,13 +39,14 @@
     "frontend/src/componentes/Diagnostico.tsx": "fdacf71f4dd94bb0cebf18b5f0aed0e80c3ae427ebb008ca002b557d8b9eaa14",
     "frontend/src/componentes/ListaOperaciones.tsx": "c8b63607977ded9738fcf7d93fba66959db325ed26e5e598b76d78ddcaadc14f",
     "frontend/src/componentes/Trace.tsx": "903620e36b49af95cec89180deeb6beb2e47358fa1f14672c5d52231c16cbfa5",
+    "scripts/probar_contenedor.py": "8d4acac13ca98f777b18646f57708661a7774f5bd3253c29ccda5a47e88f0c67",
     "scripts/pruebas.py": "f030910a901dc8dae7b92d7ac91dbcdc86ebfd06763dd0695e22370e72b3193c"
   },
   "floor": 80,
   "format": "lcov",
   "report": {
     "path": "coverage/lcov.info",
-    "sha256": "b9583adb2dfa5213709d5aa10bdf6af5266bf0e5772508eb75bc4b91dd49a830"
+    "sha256": "5e8f4316842b2dc184e86f61f05ebce5ff91de13101bc528d1d79c0531fde895"
   },
   "result": "measured",
   "totals": {
