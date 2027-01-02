@@ -3,3 +3,8 @@
 {"action": "FEATURE: suma controles de seguridad nuevos; clasificacion y minimal aprobados por Carina", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLASSIFY", "ticket": "FEAT-005", "tier": "FEATURE", "timestamp": "2027-01-02T03:13:22Z", "to": "DEFINE", "what": "openspec"}
 {"at": "2027-01-02T03:13:23Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-005"}
 {"at": "2027-01-02T03:13:23Z", "digest": "dab2d6bbce01", "name": "context-check-FEAT-005.md", "record": "evidence", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:16:28Z", "detail": "", "key": "openspec/changes/feat-005-seguridad-repositorio", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:16:28Z", "file": "proposal.md", "name": "prd-validated-9de717631b72", "openspec": "openspec/changes/feat-005-seguridad-repositorio", "record": "receipt", "ticket": "FEAT-005", "tier": "FEATURE"}
+{"at": "2027-01-02T03:16:41Z", "idle_from": "last-tool", "idle_since": "2027-01-02T03:16:41Z", "record": "turn"}
+{"action": "requisitos validados: 9 reglas, 0 fallas; un solo ticket aprobado por Carina", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FEAT-005", "tier": "FEATURE", "timestamp": "2027-01-02T03:17:05Z", "to": "PLAN", "what": "openspec"}
+{"at": "2027-01-02T03:17:05Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-005"}
