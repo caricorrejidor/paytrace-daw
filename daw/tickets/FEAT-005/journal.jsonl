@@ -28,3 +28,26 @@
 {"at": "2027-01-02T03:36:46Z", "file": "threat-FEAT-005.md", "name": "threat-validated-c1921c8c3223", "record": "receipt", "ticket": "FEAT-005", "tier": "FEATURE"}
 {"action": "spec validada: 15 reglas; amenazas: 7 reglas; decision de Carina sobre las huellas", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FEAT-005", "tier": "FEATURE", "timestamp": "2027-01-02T03:36:56Z", "to": "CODE", "what": "openspec"}
 {"at": "2027-01-02T03:36:56Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:37:26Z", "event": "start", "name": "daw-implementer", "record": "subagent"}
+{"at": "2027-01-02T03:37:26Z", "event": "end", "name": "daw-implementer", "record": "subagent"}
+{"at": "2027-01-02T03:39:57Z", "file": "test-red-1.json", "name": "test-red-1.json", "record": "receipt", "sha256": "472edc32cbf6cd1f15e7523074e4722ecc8c9307de411a9d09660bcd8b688c7a", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:44:57Z", "idle_from": "last-tool", "idle_since": "2027-01-02T03:44:21Z", "record": "turn"}
+{"at": "2027-01-02T03:46:29Z", "idle_from": "last-tool", "idle_since": "2027-01-02T03:46:11Z", "record": "turn"}
+{"at": "2027-01-02T03:46:38Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-02T03:46:43Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-02T03:46:43Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-02T03:46:46Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-02T03:50:40Z", "idle_from": "last-tool", "idle_since": "2027-01-02T03:50:23Z", "record": "turn"}
+{"at": "2027-01-02T03:55:12Z", "idle_from": "last-tool", "idle_since": "2027-01-02T03:54:44Z", "record": "turn"}
+{"at": "2027-01-02T03:55:22Z", "detail": "arch: FAIL \u2014 FEAT-005, ronda 1: 1 hallazgo alto (la b\u00fasqueda termina en verde si git falla al recorrer el historial) y 5 bajos", "digest": "ba3e032b3b3a9199010caf61c6fe3d2faf8fc5d8467b0980fdfb577c2b220ee8", "key": "block 1", "outcome": "failed", "record": "attempt", "scope": "review", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:58:20Z", "idle_from": "last-tool", "idle_since": "2027-01-02T03:58:09Z", "record": "turn"}
+{"at": "2027-01-02T04:00:30Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:00:19Z", "record": "turn"}
+{"at": "2027-01-02T04:01:07Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:00:54Z", "record": "turn"}
+{"at": "2027-01-02T04:02:41Z", "detail": "", "digest": "d4bbf9c00013b50d9df565094d6934a7ee2765e633046623a3b2d4d623d09e16", "key": "block 1", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:02:45Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:02:40Z", "record": "turn"}
+{"at": "2027-01-02T04:03:27Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "6e0ead30a54e0e8b1a601052e0fac0c97f0f2ad7c34b2fdb1f7d56ccd301dd38", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:03:33Z", "file": "test-coverage-base.json", "name": "test-coverage-base.json", "record": "receipt", "sha256": "794a84a80810c360e06558012aa21fdddf2cc5291b170b2676fb9a9ca62c508f", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:03:33Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "6318f9e45efdca7363f02186e72adbc322577d6106c03e088c92fec756dc0cb2", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:03:34Z", "idle_from": "stop", "idle_since": "2027-01-02T04:03:06Z", "record": "turn"}
+{"at": "2027-01-02T04:03:56Z", "block": "1/3", "phase": "CODE", "record": "block", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:03:56Z", "digest": "d4bbf9c00013", "name": "review-block-1.md", "record": "evidence", "ticket": "FEAT-005"}
