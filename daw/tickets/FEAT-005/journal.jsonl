@@ -63,3 +63,24 @@
 {"at": "2027-01-02T04:07:55Z", "idle_from": "stop", "idle_since": "2027-01-02T04:07:23Z", "record": "turn"}
 {"at": "2027-01-02T04:08:03Z", "block": "2/3", "phase": "CODE", "record": "block", "ticket": "FEAT-005"}
 {"at": "2027-01-02T04:08:03Z", "digest": "73933d7ad3f1", "name": "review-block-2.md", "record": "evidence", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:13:10Z", "idle_from": "stop", "idle_since": "2027-01-02T04:08:12Z", "record": "turn"}
+{"at": "2027-01-02T04:14:00Z", "event": "start", "name": "daw-sec-auditor", "record": "subagent"}
+{"at": "2027-01-02T04:14:01Z", "event": "end", "name": "daw-sec-auditor", "record": "subagent"}
+{"at": "2027-01-02T04:14:06Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:14:06Z", "record": "turn"}
+{"at": "2027-01-02T04:15:27Z", "file": "test-red-3.json", "name": "test-red-3.json", "record": "receipt", "sha256": "df310a94651270173db27523e0145847dbc3b7c368e735ea4124c51e1ee7eef7", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:15:47Z", "file": "test-red-3.json", "name": "test-red-3.json", "record": "receipt", "sha256": "a3fb43876b976b06fdfb59fc40babf84feb85e67090a42f27824ece8c16e4899", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:16:28Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:15:53Z", "record": "turn"}
+{"at": "2027-01-02T04:17:12Z", "idle_from": "stop", "idle_since": "2027-01-02T04:17:00Z", "record": "turn"}
+{"at": "2027-01-02T04:19:23Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:19:11Z", "record": "turn"}
+{"at": "2027-01-02T04:20:02Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:19:42Z", "record": "turn"}
+{"at": "2027-01-02T04:20:20Z", "detail": "verifier: FAIL \u2014 FEAT-005, ronda 1: 1 hallazgo medio (cifras de Gitleaks de dos corridas distintas) y 2 bajos", "digest": "6f181cc3e461cc3c5e497930904fc46d2473d8fe16b320bb9c200a439e2d1982", "key": "block 3", "outcome": "failed", "record": "attempt", "scope": "review", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:21:35Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:21:23Z", "record": "turn"}
+{"at": "2027-01-02T04:22:45Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:22:42Z", "record": "turn"}
+{"at": "2027-01-02T04:22:57Z", "idle_from": "stop", "idle_since": "2027-01-02T04:22:49Z", "record": "turn"}
+{"at": "2027-01-02T04:23:07Z", "detail": "", "digest": "d925a8498d2354ff69aee422f323313c48cb3eb31dd5b3a0c7712fcd55ad3827", "key": "block 3", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FEAT-005"}
+{"asof": "2027-01-02", "at": "2027-01-02T04:23:34Z", "file": "sast-FEAT-005.md", "name": "sast-validated-b1e7301eeea4", "record": "receipt", "ticket": "FEAT-005", "tier": "FEATURE"}
+{"at": "2027-01-02T04:24:21Z", "file": "test-green-3.json", "name": "test-green-3.json", "record": "receipt", "sha256": "32d263a91ef363d1ca1fc308d01e174752cdf1654aea6979d5d634ee0906dadc", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:24:21Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "403ce6f09fa7db3d41acc69317a9a2d1a85ec9881945095701ba462f74a6c64d", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:24:22Z", "idle_from": "stop", "idle_since": "2027-01-02T04:23:42Z", "record": "turn"}
+{"at": "2027-01-02T04:24:32Z", "block": "3/3", "phase": "CODE", "record": "block", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:24:32Z", "digest": "d925a8498d23", "name": "review-block-3.md", "record": "evidence", "ticket": "FEAT-005"}
