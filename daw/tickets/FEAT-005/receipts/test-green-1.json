@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02T04:03:27Z",
+  "at": "2027-01-02T04:26:47Z",
   "block": 1,
   "block_run": {
     "argv": [
@@ -16,7 +16,7 @@
       "tests/test_seguridad.py::test_excepcion_de_gitleaks_amplia_rechazada",
       "tests/test_seguridad.py::test_codigo_excluido_de_codeql_rechazado"
     ],
-    "duration_s": 2.22,
+    "duration_s": 2.615,
     "exit_code": 0
   },
   "command": "uv run --locked python scripts/pruebas.py",
@@ -28,18 +28,18 @@
       "python",
       "scripts/pruebas.py"
     ],
-    "duration_s": 126.58,
+    "duration_s": 29.853,
     "exit_code": 0
   },
   "production": {
-    ".github/dependabot.yml": null,
+    ".github/dependabot.yml": "6ef80dcb54148d9ded4624c676d649a23e5b4ec467413f5ce9f91334e9ab94fd",
     ".github/workflows/seguridad.yml": "3917c1f35a999f527d9da22e23ef932ce73239c153b9d8ffe1ab050905379212",
     ".gitleaks.toml": "d89da4a5b1db477972cd86269a958ae72456498d221a0f6b5a144a57d79835b8",
-    "AGENTS.md": "cf35b66d50c60c7c97fe2383307cb4fe1b0dfa971bcc5ac99be151d874e2fceb",
-    "README.md": "7676010ab5d559afd1a64072979cc3d84020e7bbf24bd43fe8f26079dc424f30",
-    "docs/aprendizajes-m7.md": "2ee1f62441320d8afdc7d68db314c19a660ed35b4908f0538dd8704ef42d8b08",
-    "docs/hitos-del-curso.md": "327e799a8a2315dd5c1c5aff0707e2ef08fd396b455955c4142ba0dd38332ba0",
-    "docs/mejoras-futuras.md": "15460b118569d7bccc81a9d1abf74d3508004ed78c6bb26fb19ff2a5f9d1a74f"
+    "AGENTS.md": "9a658715618ffa1300889978158e8e23dd0a09a684eaac56e181270035612213",
+    "README.md": "7ea5116c5aa00895825a90f74c955fff31409e6cc4d0eccbf88134d343baa09e",
+    "docs/aprendizajes-m7.md": "b828abc37f47cf179e4ad23366e7a3f88ac6ce0dcf45020f76257ca3e690cb6b",
+    "docs/hitos-del-curso.md": "15457fcd26313de9b9a1241c6cf634710355d0ac5aa6a939750f812e3c091942",
+    "docs/mejoras-futuras.md": "9a59e26a0af1113cfa64c1d27502c770ac99c48a9dbfc7dd8c5da6f6ea2941ad"
   },
   "result": "green",
   "selection": [

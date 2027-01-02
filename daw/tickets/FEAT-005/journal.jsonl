@@ -88,3 +88,16 @@
 {"at": "2027-01-02T04:25:50Z", "file": "tests-FEAT-005.md", "name": "tests-validated-20be5423062a", "record": "receipt", "ticket": "FEAT-005", "tier": "FEATURE"}
 {"action": "tres bloques revisados, 419 tests y SAST en verde", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FEAT-005", "tier": "FEATURE", "timestamp": "2027-01-02T04:25:58Z", "to": "VERIFY", "what": "openspec"}
 {"at": "2027-01-02T04:25:58Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:26:15Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-02T04:26:16Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-02T04:26:47Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "a91fe3fe1bb2cbf7aa9e1d204a87a08032ef7378aea1ddee3b13efb6b3570933", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:26:47Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "af2b428e9a9236e2eef873a7b2d4adf4bf833e1832ec5d6777c2dbe05b550e32", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:27:36Z", "file": "test-green-2.json", "name": "test-green-2.json", "record": "receipt", "sha256": "a372826f0261bef490f1e7b4053686e447b8254232cdf65b0e5439a7b4828719", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:27:36Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "aa5890c36630fc0b48ee74bff0d5064eed0154e3dcc7c92b196b82f5ac6c95bb", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:27:37Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:26:57Z", "record": "turn"}
+{"at": "2027-01-02T04:31:40Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:31:05Z", "record": "turn"}
+{"at": "2027-01-02T04:31:45Z", "idle_from": "stop", "idle_since": "2027-01-02T04:31:44Z", "record": "turn"}
+{"at": "2027-01-02T04:32:06Z", "file": "verify-FEAT-005.md", "name": "verify-validated-a4621bc31d6c", "record": "receipt", "ticket": "FEAT-005", "tier": "FEATURE"}
+{"at": "2027-01-02T04:32:08Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:32:07Z", "record": "turn"}
+{"action": "verificaci\u00f3n independiente aprobada, 10 criterios y 3 bloques", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FEAT-005", "tier": "FEATURE", "timestamp": "2027-01-02T04:32:20Z", "to": "CLOSEOUT", "what": "openspec"}
+{"at": "2027-01-02T04:32:20Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FEAT-005"}
