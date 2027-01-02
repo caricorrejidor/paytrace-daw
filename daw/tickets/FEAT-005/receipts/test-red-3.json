@@ -1,0 +1,42 @@
+{
+  "at": "2027-01-02T04:15:47Z",
+  "block": 3,
+  "command": "uv run --locked python scripts/pruebas.py",
+  "duration_s": 10.023,
+  "exit_code": 1,
+  "failing": [
+    "tests/test_documentacion.py::test_seccion_l13_incompleta_rechazada",
+    "tests/test_documentacion.py::test_tag_publicado_sin_release_rechazado",
+    "tests/test_documentacion.py::test_evidencia_de_bloqueo_faltante_rechazada",
+    "tests/test_documentacion.py::test_check_obligatorio_faltante_en_el_readme"
+  ],
+  "result": "red",
+  "runs": [
+    {
+      "duration_s": 2.474,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_seccion_l13_incompleta_rechazada"
+    },
+    {
+      "duration_s": 2.814,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_tag_publicado_sin_release_rechazado"
+    },
+    {
+      "duration_s": 1.332,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_evidencia_de_bloqueo_faltante_rechazada"
+    },
+    {
+      "duration_s": 3.403,
+      "exit_code": 1,
+      "test": "tests/test_documentacion.py::test_check_obligatorio_faltante_en_el_readme"
+    }
+  ],
+  "selection": [
+    "tests/test_documentacion.py::test_seccion_l13_incompleta_rechazada",
+    "tests/test_documentacion.py::test_tag_publicado_sin_release_rechazado",
+    "tests/test_documentacion.py::test_evidencia_de_bloqueo_faltante_rechazada",
+    "tests/test_documentacion.py::test_check_obligatorio_faltante_en_el_readme"
+  ]
+}

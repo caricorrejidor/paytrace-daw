@@ -1,0 +1,28 @@
+{
+  "at": "2027-01-02T04:04:17Z",
+  "block": 2,
+  "command": "uv run --locked python scripts/pruebas.py",
+  "duration_s": 3.797,
+  "exit_code": 1,
+  "failing": [
+    "tests/test_seguridad.py::test_ecosistema_de_dependabot_faltante",
+    "tests/test_seguridad.py::test_revision_de_dependabot_no_semanal_rechazada"
+  ],
+  "result": "red",
+  "runs": [
+    {
+      "duration_s": 2.01,
+      "exit_code": 1,
+      "test": "tests/test_seguridad.py::test_ecosistema_de_dependabot_faltante"
+    },
+    {
+      "duration_s": 1.787,
+      "exit_code": 1,
+      "test": "tests/test_seguridad.py::test_revision_de_dependabot_no_semanal_rechazada"
+    }
+  ],
+  "selection": [
+    "tests/test_seguridad.py::test_ecosistema_de_dependabot_faltante",
+    "tests/test_seguridad.py::test_revision_de_dependabot_no_semanal_rechazada"
+  ]
+}

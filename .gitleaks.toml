@@ -1,0 +1,19 @@
+title = "PayTrace"
+
+[extend]
+useDefault = true
+
+# Única excepción: las tres huellas de frontend/src/api.ts que existen en el historial, solo en los
+# recibos de tests de DAW. Una versión nueva de ese archivo pide sumar su huella (ADR-004).
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+condition = "AND"
+regexTarget = "line"
+paths = ['''^daw/tickets/(?:FEAT|FIX)-[0-9]{3}/receipts/test-(?:coverage|green-[0-9]+)\.json$''']
+regexes = [
+  '''^\s*"frontend/src/api\.ts": "7fd8c071fa4ca10287282b71cae3f0bd30f33e672da727ddec2ee052a15a4676",?\s*$''',
+  '''^\s*"frontend/src/api\.ts": "571cad970c023e2397d81d72de34b1964bb680648c18abb21805fb3b21b6dc6b",?\s*$''',
+  '''^\s*"frontend/src/api\.ts": "cdc3223bca7c179155843e938f59c1de85774cadf3b0ced317d59d3c1845c8ca",?\s*$''',
+]

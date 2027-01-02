@@ -1,0 +1,44 @@
+{
+  "at": "2027-01-02T04:27:36Z",
+  "block": 2,
+  "block_run": {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/pruebas.py",
+      "tests/test_seguridad.py::test_ecosistema_de_dependabot_faltante",
+      "tests/test_seguridad.py::test_revision_de_dependabot_no_semanal_rechazada"
+    ],
+    "duration_s": 1.448,
+    "exit_code": 0
+  },
+  "command": "uv run --locked python scripts/pruebas.py",
+  "full_run": {
+    "argv": [
+      "uv",
+      "run",
+      "--locked",
+      "python",
+      "scripts/pruebas.py"
+    ],
+    "duration_s": 47.115,
+    "exit_code": 0
+  },
+  "production": {
+    ".github/dependabot.yml": "6ef80dcb54148d9ded4624c676d649a23e5b4ec467413f5ce9f91334e9ab94fd",
+    ".github/workflows/seguridad.yml": "3917c1f35a999f527d9da22e23ef932ce73239c153b9d8ffe1ab050905379212",
+    ".gitleaks.toml": "d89da4a5b1db477972cd86269a958ae72456498d221a0f6b5a144a57d79835b8",
+    "AGENTS.md": "9a658715618ffa1300889978158e8e23dd0a09a684eaac56e181270035612213",
+    "README.md": "7ea5116c5aa00895825a90f74c955fff31409e6cc4d0eccbf88134d343baa09e",
+    "docs/aprendizajes-m7.md": "b828abc37f47cf179e4ad23366e7a3f88ac6ce0dcf45020f76257ca3e690cb6b",
+    "docs/hitos-del-curso.md": "15457fcd26313de9b9a1241c6cf634710355d0ac5aa6a939750f812e3c091942",
+    "docs/mejoras-futuras.md": "9a59e26a0af1113cfa64c1d27502c770ac99c48a9dbfc7dd8c5da6f6ea2941ad"
+  },
+  "result": "green",
+  "selection": [
+    "tests/test_seguridad.py::test_ecosistema_de_dependabot_faltante",
+    "tests/test_seguridad.py::test_revision_de_dependabot_no_semanal_rechazada"
+  ]
+}

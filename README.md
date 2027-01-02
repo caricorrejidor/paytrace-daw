@@ -65,9 +65,11 @@ Para correr una sola parte, agregá `--parte servidor` o `--parte pantalla`.
 
 ## Controles de cada Pull Request
 
-GitHub Actions está configurado para ejecutar cinco controles en cada Pull Request y en cada
-actualización de `main`. Podés correr los mismos en tu equipo, desde la raíz del proyecto y con las
-dependencias de la pantalla instaladas:
+GitHub Actions está configurado para ejecutar ocho controles en cada Pull Request y en cada
+actualización de `main`.
+
+Cinco están en `.github/workflows/ci.yml`. Podés correr los mismos en tu equipo, desde la raíz del
+proyecto y con las dependencias de la pantalla instaladas:
 
 | Control | Comando |
 |---|---|
@@ -77,7 +79,14 @@ dependencias de la pantalla instaladas:
 | Tipos | `npm --prefix frontend run typecheck` |
 | Compilación | `npm --prefix frontend run build` |
 
-La configuración está en `.github/workflows/ci.yml`.
+Los otros tres son de seguridad y corren en GitHub, también una vez por semana. Están en
+`.github/workflows/seguridad.yml`:
+
+| Control | Qué hace |
+|---|---|
+| Secretos | Busca credenciales en todo el historial con Gitleaks |
+| CodeQL (Python) | Busca vulnerabilidades en el código de Python |
+| CodeQL (JavaScript/TypeScript) | Busca vulnerabilidades en el código de la pantalla |
 
 ## Problemas frecuentes
 

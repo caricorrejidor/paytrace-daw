@@ -1,0 +1,105 @@
+{"at": "2027-01-02T03:13:22Z", "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401", "file": "config-FEAT-005.json", "name": "config-FEAT-005.json", "record": "receipt", "ticket": "FEAT-005"}
+{"action": "clasificar: seguridad del repositorio (M7, L13)", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "IDLE", "ticket": "FEAT-005", "timestamp": "2027-01-02T03:12:58Z", "to": "CLASSIFY"}
+{"action": "FEATURE: suma controles de seguridad nuevos; clasificacion y minimal aprobados por Carina", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLASSIFY", "ticket": "FEAT-005", "tier": "FEATURE", "timestamp": "2027-01-02T03:13:22Z", "to": "DEFINE", "what": "openspec"}
+{"at": "2027-01-02T03:13:23Z", "gates": {}, "phase": "DEFINE", "record": "gates", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:13:23Z", "digest": "dab2d6bbce01", "name": "context-check-FEAT-005.md", "record": "evidence", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:16:28Z", "detail": "", "key": "openspec/changes/feat-005-seguridad-repositorio", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:16:28Z", "file": "proposal.md", "name": "prd-validated-9de717631b72", "openspec": "openspec/changes/feat-005-seguridad-repositorio", "record": "receipt", "ticket": "FEAT-005", "tier": "FEATURE"}
+{"at": "2027-01-02T03:16:41Z", "idle_from": "last-tool", "idle_since": "2027-01-02T03:16:41Z", "record": "turn"}
+{"action": "requisitos validados: 9 reglas, 0 fallas; un solo ticket aprobado por Carina", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "DEFINE", "ticket": "FEAT-005", "tier": "FEATURE", "timestamp": "2027-01-02T03:17:05Z", "to": "PLAN", "what": "openspec"}
+{"at": "2027-01-02T03:17:05Z", "gates": {"define": true}, "phase": "PLAN", "record": "gates", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:21:47Z", "idle_from": "last-tool", "idle_since": "2027-01-02T03:21:47Z", "record": "turn"}
+{"at": "2027-01-02T03:23:17Z", "detail": "\u274c F-SPEC-16: documented error that appears in no test: Block 1 (Secretos y an\u00e1lisis del c\u00f3digo) (7 error(s), 6 test(s) naming one), Block 2 (Actualizaci\u00f3n de dependencias) (2 error(s), 1 test(s) naming one)", "key": "docs/daw/specs/spec-FEAT-005.md", "outcome": "failed", "record": "attempt", "scope": "gate", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:23:17Z", "file": "threat-FEAT-005.md", "name": "threat-validated-76f7ff799f7e", "record": "receipt", "ticket": "FEAT-005", "tier": "FEATURE"}
+{"at": "2027-01-02T03:23:32Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-005.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:23:32Z", "file": "spec-FEAT-005.md", "name": "spec-validated-62fa70d36b44", "openspec": "openspec/changes/feat-005-seguridad-repositorio", "record": "receipt", "ticket": "FEAT-005", "tier": "FEATURE"}
+{"at": "2027-01-02T03:23:33Z", "event": "start", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2027-01-02T03:23:33Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-02T03:23:35Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-02T03:23:35Z", "event": "end", "name": "daw-impact-scanner", "record": "subagent"}
+{"at": "2027-01-02T03:25:17Z", "idle_from": "last-tool", "idle_since": "2027-01-02T03:24:49Z", "record": "turn"}
+{"at": "2027-01-02T03:29:48Z", "idle_from": "last-tool", "idle_since": "2027-01-02T03:29:14Z", "record": "turn"}
+{"at": "2027-01-02T03:30:43Z", "detail": "\u274c F-SPEC-08: data model with no constraints: Block 3 (Configuraci\u00f3n de GitHub y documentaci\u00f3n) (touches a schema with no Data model section)", "key": "docs/daw/specs/spec-FEAT-005.md", "outcome": "failed", "record": "attempt", "scope": "gate", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:30:43Z", "file": "threat-FEAT-005.md", "name": "threat-validated-c1921c8c3223", "record": "receipt", "ticket": "FEAT-005", "tier": "FEATURE"}
+{"at": "2027-01-02T03:30:45Z", "idle_from": "last-tool", "idle_since": "2027-01-02T03:30:44Z", "record": "turn"}
+{"at": "2027-01-02T03:36:37Z", "idle_from": "stop", "idle_since": "2027-01-02T03:31:05Z", "record": "turn"}
+{"at": "2027-01-02T03:36:46Z", "detail": "", "key": "docs/daw/specs/spec-FEAT-005.md", "outcome": "complete", "record": "attempt", "scope": "gate", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:36:46Z", "file": "spec-FEAT-005.md", "name": "spec-validated-03357d58a626", "openspec": "openspec/changes/feat-005-seguridad-repositorio", "record": "receipt", "ticket": "FEAT-005", "tier": "FEATURE"}
+{"at": "2027-01-02T03:36:46Z", "file": "threat-FEAT-005.md", "name": "threat-validated-c1921c8c3223", "record": "receipt", "ticket": "FEAT-005", "tier": "FEATURE"}
+{"action": "spec validada: 15 reglas; amenazas: 7 reglas; decision de Carina sobre las huellas", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "PLAN", "ticket": "FEAT-005", "tier": "FEATURE", "timestamp": "2027-01-02T03:36:56Z", "to": "CODE", "what": "openspec"}
+{"at": "2027-01-02T03:36:56Z", "gates": {"define": true, "spec": true, "threat": true}, "phase": "CODE", "record": "gates", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:37:26Z", "event": "start", "name": "daw-implementer", "record": "subagent"}
+{"at": "2027-01-02T03:37:26Z", "event": "end", "name": "daw-implementer", "record": "subagent"}
+{"at": "2027-01-02T03:39:57Z", "file": "test-red-1.json", "name": "test-red-1.json", "record": "receipt", "sha256": "472edc32cbf6cd1f15e7523074e4722ecc8c9307de411a9d09660bcd8b688c7a", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:44:57Z", "idle_from": "last-tool", "idle_since": "2027-01-02T03:44:21Z", "record": "turn"}
+{"at": "2027-01-02T03:46:29Z", "idle_from": "last-tool", "idle_since": "2027-01-02T03:46:11Z", "record": "turn"}
+{"at": "2027-01-02T03:46:38Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-02T03:46:43Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-02T03:46:43Z", "event": "start", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-02T03:46:46Z", "event": "end", "name": "daw-arch-auditor", "record": "subagent"}
+{"at": "2027-01-02T03:50:40Z", "idle_from": "last-tool", "idle_since": "2027-01-02T03:50:23Z", "record": "turn"}
+{"at": "2027-01-02T03:55:12Z", "idle_from": "last-tool", "idle_since": "2027-01-02T03:54:44Z", "record": "turn"}
+{"at": "2027-01-02T03:55:22Z", "detail": "arch: FAIL \u2014 FEAT-005, ronda 1: 1 hallazgo alto (la b\u00fasqueda termina en verde si git falla al recorrer el historial) y 5 bajos", "digest": "ba3e032b3b3a9199010caf61c6fe3d2faf8fc5d8467b0980fdfb577c2b220ee8", "key": "block 1", "outcome": "failed", "record": "attempt", "scope": "review", "ticket": "FEAT-005"}
+{"at": "2027-01-02T03:58:20Z", "idle_from": "last-tool", "idle_since": "2027-01-02T03:58:09Z", "record": "turn"}
+{"at": "2027-01-02T04:00:30Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:00:19Z", "record": "turn"}
+{"at": "2027-01-02T04:01:07Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:00:54Z", "record": "turn"}
+{"at": "2027-01-02T04:02:41Z", "detail": "", "digest": "d4bbf9c00013b50d9df565094d6934a7ee2765e633046623a3b2d4d623d09e16", "key": "block 1", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:02:45Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:02:40Z", "record": "turn"}
+{"at": "2027-01-02T04:03:27Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "6e0ead30a54e0e8b1a601052e0fac0c97f0f2ad7c34b2fdb1f7d56ccd301dd38", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:03:33Z", "file": "test-coverage-base.json", "name": "test-coverage-base.json", "record": "receipt", "sha256": "794a84a80810c360e06558012aa21fdddf2cc5291b170b2676fb9a9ca62c508f", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:03:33Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "6318f9e45efdca7363f02186e72adbc322577d6106c03e088c92fec756dc0cb2", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:03:34Z", "idle_from": "stop", "idle_since": "2027-01-02T04:03:06Z", "record": "turn"}
+{"at": "2027-01-02T04:03:56Z", "block": "1/3", "phase": "CODE", "record": "block", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:03:56Z", "digest": "d4bbf9c00013", "name": "review-block-1.md", "record": "evidence", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:04:17Z", "file": "test-red-2.json", "name": "test-red-2.json", "record": "receipt", "sha256": "dcd6faf2e91a58b7e02b8410820161059f95e2646b06871d6194e52927af137d", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:04:54Z", "event": "start", "name": "web-fetch", "record": "subagent"}
+{"at": "2027-01-02T04:05:20Z", "event": "end", "name": "web-fetch", "record": "subagent"}
+{"at": "2027-01-02T04:05:21Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:04:54Z", "record": "turn"}
+{"at": "2027-01-02T04:06:09Z", "idle_from": "stop", "idle_since": "2027-01-02T04:06:09Z", "record": "turn"}
+{"at": "2027-01-02T04:07:07Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:06:44Z", "record": "turn"}
+{"at": "2027-01-02T04:07:15Z", "detail": "", "digest": "73933d7ad3f1a4c451e0bbc60f139cdf22e302af27937bb98a96cda6f025b6de", "key": "block 2", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:07:54Z", "file": "test-green-2.json", "name": "test-green-2.json", "record": "receipt", "sha256": "7de8c37dd3fdf7634f805b6e6dbbf055d4ea8448cf891ac90c5e66a328b5b6c7", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:07:54Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "e4265492fcb6a3eeb44c2fd7d373544824e7b5064e4247f6c90910bed402dd4e", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:07:55Z", "idle_from": "stop", "idle_since": "2027-01-02T04:07:23Z", "record": "turn"}
+{"at": "2027-01-02T04:08:03Z", "block": "2/3", "phase": "CODE", "record": "block", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:08:03Z", "digest": "73933d7ad3f1", "name": "review-block-2.md", "record": "evidence", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:13:10Z", "idle_from": "stop", "idle_since": "2027-01-02T04:08:12Z", "record": "turn"}
+{"at": "2027-01-02T04:14:00Z", "event": "start", "name": "daw-sec-auditor", "record": "subagent"}
+{"at": "2027-01-02T04:14:01Z", "event": "end", "name": "daw-sec-auditor", "record": "subagent"}
+{"at": "2027-01-02T04:14:06Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:14:06Z", "record": "turn"}
+{"at": "2027-01-02T04:15:27Z", "file": "test-red-3.json", "name": "test-red-3.json", "record": "receipt", "sha256": "df310a94651270173db27523e0145847dbc3b7c368e735ea4124c51e1ee7eef7", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:15:47Z", "file": "test-red-3.json", "name": "test-red-3.json", "record": "receipt", "sha256": "a3fb43876b976b06fdfb59fc40babf84feb85e67090a42f27824ece8c16e4899", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:16:28Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:15:53Z", "record": "turn"}
+{"at": "2027-01-02T04:17:12Z", "idle_from": "stop", "idle_since": "2027-01-02T04:17:00Z", "record": "turn"}
+{"at": "2027-01-02T04:19:23Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:19:11Z", "record": "turn"}
+{"at": "2027-01-02T04:20:02Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:19:42Z", "record": "turn"}
+{"at": "2027-01-02T04:20:20Z", "detail": "verifier: FAIL \u2014 FEAT-005, ronda 1: 1 hallazgo medio (cifras de Gitleaks de dos corridas distintas) y 2 bajos", "digest": "6f181cc3e461cc3c5e497930904fc46d2473d8fe16b320bb9c200a439e2d1982", "key": "block 3", "outcome": "failed", "record": "attempt", "scope": "review", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:21:35Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:21:23Z", "record": "turn"}
+{"at": "2027-01-02T04:22:45Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:22:42Z", "record": "turn"}
+{"at": "2027-01-02T04:22:57Z", "idle_from": "stop", "idle_since": "2027-01-02T04:22:49Z", "record": "turn"}
+{"at": "2027-01-02T04:23:07Z", "detail": "", "digest": "d925a8498d2354ff69aee422f323313c48cb3eb31dd5b3a0c7712fcd55ad3827", "key": "block 3", "outcome": "complete", "record": "attempt", "scope": "review", "ticket": "FEAT-005"}
+{"asof": "2027-01-02", "at": "2027-01-02T04:23:34Z", "file": "sast-FEAT-005.md", "name": "sast-validated-b1e7301eeea4", "record": "receipt", "ticket": "FEAT-005", "tier": "FEATURE"}
+{"at": "2027-01-02T04:24:21Z", "file": "test-green-3.json", "name": "test-green-3.json", "record": "receipt", "sha256": "32d263a91ef363d1ca1fc308d01e174752cdf1654aea6979d5d634ee0906dadc", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:24:21Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "403ce6f09fa7db3d41acc69317a9a2d1a85ec9881945095701ba462f74a6c64d", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:24:22Z", "idle_from": "stop", "idle_since": "2027-01-02T04:23:42Z", "record": "turn"}
+{"at": "2027-01-02T04:24:32Z", "block": "3/3", "phase": "CODE", "record": "block", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:24:32Z", "digest": "d925a8498d23", "name": "review-block-3.md", "record": "evidence", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:25:33Z", "idle_from": "stop", "idle_since": "2027-01-02T04:24:46Z", "record": "turn"}
+{"at": "2027-01-02T04:25:50Z", "file": "tests-FEAT-005.md", "name": "tests-validated-20be5423062a", "record": "receipt", "ticket": "FEAT-005", "tier": "FEATURE"}
+{"action": "tres bloques revisados, 419 tests y SAST en verde", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CODE", "ticket": "FEAT-005", "tier": "FEATURE", "timestamp": "2027-01-02T04:25:58Z", "to": "VERIFY", "what": "openspec"}
+{"at": "2027-01-02T04:25:58Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true}, "phase": "VERIFY", "record": "gates", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:26:15Z", "event": "start", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-02T04:26:16Z", "event": "end", "name": "daw-module-verifier", "record": "subagent"}
+{"at": "2027-01-02T04:26:47Z", "file": "test-green-1.json", "name": "test-green-1.json", "record": "receipt", "sha256": "a91fe3fe1bb2cbf7aa9e1d204a87a08032ef7378aea1ddee3b13efb6b3570933", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:26:47Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "af2b428e9a9236e2eef873a7b2d4adf4bf833e1832ec5d6777c2dbe05b550e32", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:27:36Z", "file": "test-green-2.json", "name": "test-green-2.json", "record": "receipt", "sha256": "a372826f0261bef490f1e7b4053686e447b8254232cdf65b0e5439a7b4828719", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:27:36Z", "file": "test-coverage.json", "name": "test-coverage.json", "record": "receipt", "sha256": "aa5890c36630fc0b48ee74bff0d5064eed0154e3dcc7c92b196b82f5ac6c95bb", "ticket": "FEAT-005"}
+{"at": "2027-01-02T04:27:37Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:26:57Z", "record": "turn"}
+{"at": "2027-01-02T04:31:40Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:31:05Z", "record": "turn"}
+{"at": "2027-01-02T04:31:45Z", "idle_from": "stop", "idle_since": "2027-01-02T04:31:44Z", "record": "turn"}
+{"at": "2027-01-02T04:32:06Z", "file": "verify-FEAT-005.md", "name": "verify-validated-a4621bc31d6c", "record": "receipt", "ticket": "FEAT-005", "tier": "FEATURE"}
+{"at": "2027-01-02T04:32:08Z", "idle_from": "last-tool", "idle_since": "2027-01-02T04:32:07Z", "record": "turn"}
+{"action": "verificaci\u00f3n independiente aprobada, 10 criterios y 3 bloques", "autonomy": "minimal", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "VERIFY", "ticket": "FEAT-005", "tier": "FEATURE", "timestamp": "2027-01-02T04:32:20Z", "to": "CLOSEOUT", "what": "openspec"}
+{"at": "2027-01-02T04:32:20Z", "gates": {"define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FEAT-005"}
+{"action": "claim: commit", "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>", "from": "CLOSEOUT", "ticket": "FEAT-005", "tier": "FEATURE", "timestamp": "2027-01-02T04:32:37Z", "to": "CLOSEOUT"}
+{"at": "2027-01-02T04:32:38Z", "gates": {"commit": true, "define": true, "sast": true, "spec": true, "tests": true, "threat": true, "verify": true}, "phase": "CLOSEOUT", "record": "gates", "ticket": "FEAT-005"}

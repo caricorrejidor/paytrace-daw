@@ -1,0 +1,104 @@
+{
+  "tier": "FEATURE",
+  "phase": "CLOSEOUT",
+  "autonomy": "minimal",
+  "gates": {
+    "define": true,
+    "spec": true,
+    "threat": true,
+    "tests": true,
+    "sast": true,
+    "verify": true,
+    "commit": true
+  },
+  "history": [
+    {
+      "timestamp": "2027-01-02T03:12:58Z",
+      "from": "IDLE",
+      "to": "CLASSIFY",
+      "action": "clasificar: seguridad del repositorio (M7, L13)",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "ticket": "FEAT-005"
+    },
+    {
+      "timestamp": "2027-01-02T03:13:22Z",
+      "from": "CLASSIFY",
+      "to": "DEFINE",
+      "action": "FEATURE: suma controles de seguridad nuevos; clasificacion y minimal aprobados por Carina",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-005",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-02T03:17:05Z",
+      "from": "DEFINE",
+      "to": "PLAN",
+      "action": "requisitos validados: 9 reglas, 0 fallas; un solo ticket aprobado por Carina",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-005",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-02T03:36:56Z",
+      "from": "PLAN",
+      "to": "CODE",
+      "action": "spec validada: 15 reglas; amenazas: 7 reglas; decision de Carina sobre las huellas",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-005",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-02T04:25:58Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "tres bloques revisados, 419 tests y SAST en verde",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-005",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-02T04:32:20Z",
+      "from": "VERIFY",
+      "to": "CLOSEOUT",
+      "action": "verificación independiente aprobada, 10 criterios y 3 bloques",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-005",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-02T04:32:37Z",
+      "from": "CLOSEOUT",
+      "to": "CLOSEOUT",
+      "action": "claim: commit",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-005"
+    }
+  ],
+  "config": {
+    "workspace_sha": null,
+    "digest": "9ca9fa7a38ef472ade37ddc7a4f9b15b9c2a83bcda6e993bd6c65b2537853401"
+  },
+  "what": "openspec",
+  "ticket": "FEAT-005",
+  "title": "Seguridad del repositorio: secretos, CodeQL y dependencias (M7, L13)",
+  "owner": {
+    "who": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+    "session": "721fe339-f91b-4c91-b3cb-d43fd5c9d83e",
+    "host": "DESKTOP-BTKDDUU",
+    "pid": 312885,
+    "pid_started": "1798842689",
+    "taken_at": "2027-01-02T03:13:25Z"
+  },
+  "block": "3/3"
+}

@@ -1,0 +1,63 @@
+{
+  "at": "2027-01-02T03:39:57Z",
+  "block": 1,
+  "command": "uv run --locked python scripts/pruebas.py",
+  "duration_s": 38.469,
+  "exit_code": 1,
+  "failing": [
+    "tests/test_seguridad.py::test_check_de_seguridad_faltante",
+    "tests/test_seguridad.py::test_accion_de_seguridad_sin_sha_rechazada",
+    "tests/test_seguridad.py::test_permiso_de_seguridad_no_autorizado",
+    "tests/test_seguridad.py::test_gitleaks_sin_huella_comprobada_rechazado",
+    "tests/test_seguridad.py::test_busqueda_de_secretos_recortada_rechazada",
+    "tests/test_seguridad.py::test_excepcion_de_gitleaks_amplia_rechazada",
+    "tests/test_seguridad.py::test_codigo_excluido_de_codeql_rechazado"
+  ],
+  "result": "red",
+  "runs": [
+    {
+      "duration_s": 17.776,
+      "exit_code": 1,
+      "test": "tests/test_seguridad.py::test_check_de_seguridad_faltante"
+    },
+    {
+      "duration_s": 4.732,
+      "exit_code": 1,
+      "test": "tests/test_seguridad.py::test_accion_de_seguridad_sin_sha_rechazada"
+    },
+    {
+      "duration_s": 4.099,
+      "exit_code": 1,
+      "test": "tests/test_seguridad.py::test_permiso_de_seguridad_no_autorizado"
+    },
+    {
+      "duration_s": 2.624,
+      "exit_code": 1,
+      "test": "tests/test_seguridad.py::test_gitleaks_sin_huella_comprobada_rechazado"
+    },
+    {
+      "duration_s": 2.939,
+      "exit_code": 1,
+      "test": "tests/test_seguridad.py::test_busqueda_de_secretos_recortada_rechazada"
+    },
+    {
+      "duration_s": 3.838,
+      "exit_code": 1,
+      "test": "tests/test_seguridad.py::test_excepcion_de_gitleaks_amplia_rechazada"
+    },
+    {
+      "duration_s": 2.461,
+      "exit_code": 1,
+      "test": "tests/test_seguridad.py::test_codigo_excluido_de_codeql_rechazado"
+    }
+  ],
+  "selection": [
+    "tests/test_seguridad.py::test_check_de_seguridad_faltante",
+    "tests/test_seguridad.py::test_accion_de_seguridad_sin_sha_rechazada",
+    "tests/test_seguridad.py::test_permiso_de_seguridad_no_autorizado",
+    "tests/test_seguridad.py::test_gitleaks_sin_huella_comprobada_rechazado",
+    "tests/test_seguridad.py::test_busqueda_de_secretos_recortada_rechazada",
+    "tests/test_seguridad.py::test_excepcion_de_gitleaks_amplia_rechazada",
+    "tests/test_seguridad.py::test_codigo_excluido_de_codeql_rechazado"
+  ]
+}

@@ -53,6 +53,9 @@ Pendientes que no entraron en su ticket. Ninguno tiene fecha asignada.
 | FEAT-004, A7 | Pruebas E2E con Playwright: visibilidad, anchos de pantalla y navegación. Los tests de `estilos.css` leen el texto de la hoja y no ven la pantalla | Registrada como mejora futura | Carina |
 | FEAT-004, A8 | Garantizar que `ResultadoDiagnostico` tenga exactamente uno de sus dos campos, `diagnostico` o `aviso`. Hoy lo dice su documentación, pero nada lo impide | Resolver al implementar AC01 o AB05 | Carina |
 | FEAT-004, A1 | Comprobar también el formato de las respuestas de `/api/operacion` y `/api/diagnostico` | A1 se limitó a `/api/operaciones`. Conviene evaluarlo con A5 y A6 | Claude, por delegación |
+| FEAT-005, spec | Corregir en DAW el falso positivo de F-SPEC-08: marcó un cuadro documental de la spec como si fuera una base de datos | Se reescribió la frase y la spec pasó, sin modificar los controles de DAW | Carina |
+| FEAT-005, Gitleaks | Gestionar las huellas legítimas de los recibos de DAW sin debilitar Gitleaks. Hoy cada versión nueva de `frontend/src/api.ts` pide sumar su huella en `.gitleaks.toml` | La excepción se limitó a las tres huellas conocidas, en sus rutas | Carina |
+| FEAT-005, Dependabot | Agrupar las versiones mayores de CodeQL. Hoy `init` y `analyze` llegarían en dos Pull Requests, que hay que unir a mano | Las versiones menores y de corrección ya van agrupadas. Cambiarlo exigía modificar la spec aprobada | Claude, por delegación |
 
 A7 y A8 vienen de la [tercera revisión técnica](https://github.com/caricorrejidor/paytrace-daw/pull/7#pullrequestreview-6580075193) del Pull Request #7.
 
