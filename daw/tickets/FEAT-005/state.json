@@ -1,11 +1,13 @@
 {
   "tier": "FEATURE",
-  "phase": "CODE",
+  "phase": "VERIFY",
   "autonomy": "minimal",
   "gates": {
     "define": true,
     "spec": true,
-    "threat": true
+    "threat": true,
+    "tests": true,
+    "sast": true
   },
   "history": [
     {
@@ -43,6 +45,17 @@
       "from": "PLAN",
       "to": "CODE",
       "action": "spec validada: 15 reglas; amenazas: 7 reglas; decision de Carina sobre las huellas",
+      "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
+      "tier": "FEATURE",
+      "ticket": "FEAT-005",
+      "autonomy": "minimal",
+      "what": "openspec"
+    },
+    {
+      "timestamp": "2027-01-02T04:25:58Z",
+      "from": "CODE",
+      "to": "VERIFY",
+      "action": "tres bloques revisados, 419 tests y SAST en verde",
       "by": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
       "tier": "FEATURE",
       "ticket": "FEAT-005",
