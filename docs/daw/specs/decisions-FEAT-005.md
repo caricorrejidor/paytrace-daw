@@ -12,6 +12,8 @@ autorizó las decisiones técnicas, no que haya revisado esta.
 | La corrida semanal es los lunes a las 06:17 UTC | Claude, por delegación | 2027-01-02 | 1 |
 | La descarga de Gitleaks reintenta hasta tres veces | Claude, por delegación | 2027-01-02 | 1 |
 | `tests/test_seguridad.py` repite la normalización de `tests/test_ci.py`, que la spec no permite modificar | Claude, por delegación | 2027-01-02 | 1 |
+| Los grupos de Dependabot se llaman `menores-y-correcciones` | Claude, por delegación | 2027-01-02 | 2 |
+| Una versión mayor de CodeQL llegaría en dos Pull Requests y sus checks fallarían: se une a mano en uno. Agruparla pediría cambiar la spec, así que queda como límite documentado | Claude, por delegación | 2027-01-02 | 2 |
 
 ## Incidentes del proceso
 

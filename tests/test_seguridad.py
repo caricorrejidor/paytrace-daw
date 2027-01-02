@@ -7,6 +7,7 @@ import pytest
 RAIZ = Path(__file__).resolve().parent.parent
 WORKFLOW = ".github/workflows/seguridad.yml"
 GITLEAKS = ".gitleaks.toml"
+DEPENDABOT = ".github/dependabot.yml"
 # SHA reemplaza a los 40 caracteres de cada acción, para poder actualizarlas sin tocar el test.
 WORKFLOW_ESPERADO = r"""
 name: Seguridad
@@ -119,7 +120,30 @@ regexes = [
   '''^\s*"frontend/src/api\.ts": "cdc3223bca7c179155843e938f59c1de85774cadf3b0ced317d59d3c1845c8ca",?\s*$''',
 ]
 """  # noqa: E501
-ESPERADOS = {WORKFLOW: WORKFLOW_ESPERADO, GITLEAKS: GITLEAKS_ESPERADO}
+ECOSISTEMAS = {"uv": "/", "npm": "/frontend", "github-actions": "/"}
+DEPENDABOT_ESPERADO = "version: 2\nupdates:\n" + "".join(
+    f"""\
+  - package-ecosystem: {ecosistema}
+    directory: {carpeta}
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "⬆️ chore(deps)"
+    groups:
+      menores-y-correcciones:
+        patterns: ["*"]
+        update-types: [minor, patch]
+"""
+    for ecosistema, carpeta in ECOSISTEMAS.items()
+)
+ESPERADOS = {
+    WORKFLOW: WORKFLOW_ESPERADO,
+    GITLEAKS: GITLEAKS_ESPERADO,
+    DEPENDABOT: DEPENDABOT_ESPERADO,
+}
 
 
 def leer(archivo: str) -> str:
@@ -265,3 +289,26 @@ def test_excepcion_de_gitleaks_amplia_rechazada(original: str, reemplazo: str) -
 )
 def test_codigo_excluido_de_codeql_rechazado(original: str, reemplazo: str) -> None:
     comprobar_rechazo(original, reemplazo)
+
+
+@pytest.mark.parametrize(("ecosistema", "carpeta"), ECOSISTEMAS.items())
+def test_ecosistema_de_dependabot_faltante(ecosistema: str, carpeta: str) -> None:
+    entrada = f"  - package-ecosystem: {ecosistema}\n    directory: {carpeta}\n"
+
+    comprobar_rechazo(entrada, entrada.replace(ecosistema, "docker"), DEPENDABOT)
+    comprobar_rechazo(entrada, entrada.replace(f": {carpeta}\n", ": /app\n"), DEPENDABOT)
+
+
+@pytest.mark.parametrize(
+    ("original", "reemplazo"),
+    [
+        ("interval: weekly", "interval: monthly"),
+        ("    open-pull-requests-limit: 3\n", ""),
+        ("open-pull-requests-limit: 3", "open-pull-requests-limit: 0"),
+        ("    cooldown:\n      default-days: 7\n", ""),
+        ("default-days: 7", "default-days: 1"),
+        ("update-types: [minor, patch]", "update-types: [major, minor, patch]"),
+    ],
+)
+def test_revision_de_dependabot_no_semanal_rechazada(original: str, reemplazo: str) -> None:
+    comprobar_rechazo(original, reemplazo, DEPENDABOT)
