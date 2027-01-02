@@ -92,13 +92,6 @@
   "what": "openspec",
   "ticket": "FEAT-005",
   "title": "Seguridad del repositorio: secretos, CodeQL y dependencias (M7, L13)",
-  "owner": {
-    "who": "Carina Correjidor <732105+caricorrejidor@users.noreply.github.com>",
-    "session": "721fe339-f91b-4c91-b3cb-d43fd5c9d83e",
-    "host": "DESKTOP-BTKDDUU",
-    "pid": 312885,
-    "pid_started": "1798842689",
-    "taken_at": "2027-01-02T03:13:25Z"
-  },
+  "owner": null,
   "block": "3/3"
 }
