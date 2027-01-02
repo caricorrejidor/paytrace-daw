@@ -10,6 +10,7 @@ El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/).
 - [FEAT-002] Pantalla web para consultar transferencias simuladas por ID o desde una lista, ver su recorrido y pedir el diagnóstico con la evidencia señalada. Se inicia con un solo comando.
 - [FEAT-003] Controles automáticos en cada Pull Request con GitHub Actions: tests y cobertura del servidor y de la pantalla, estilo, tipos y compilación. Un solo comando corre los tests de las dos partes.
 - [FEAT-004] Bandeja de investigación: la lista muestra la fecha de inicio, el último evento, los códigos de motivo del recorrido y el estado, con filtros por estado y por código, y orden por inicio o por ID. Si la lista llega con un formato inválido, se ve un mensaje de error en lugar de una pantalla en blanco.
+- [FEAT-005] Controles de seguridad del repositorio: Gitleaks busca credenciales en el historial, CodeQL analiza el código y Dependabot propone actualizaciones semanales. En GitHub quedan activos Secret Scanning, Push Protection y los avisos de dependencias. La evidencia está en la sección L13 de `docs/aprendizajes-m7.md`.
 
 ### Fixed
 
